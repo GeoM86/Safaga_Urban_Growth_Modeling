@@ -1,0 +1,9 @@
+model,zone,observed_growth_px,allocated_px,allocated_TP0_px,hits,misses,false_alarms,FoM
+current (AOI-wide demand),All zones,6125,6125,0,2604,3521,3447,0.272
+current (AOI-wide demand),South,1297,1204,0,566,731,627,0.2942
+current (AOI-wide demand),City,2690,3596,0,1475,1215,2085,0.3089
+current (AOI-wide demand),North-resorts,2138,1325,0,563,1575,735,0.196
+regional demand,All zones,6125,6125,0,2607,3518,3442,0.2725
+regional demand,South,1297,1297,0,603,694,680,0.305
+regional demand,City,2690,2690,0,1242,1448,1428,0.3016
+regional demand,North-resorts,2138,2138,0,762,1376,1334,0.2195

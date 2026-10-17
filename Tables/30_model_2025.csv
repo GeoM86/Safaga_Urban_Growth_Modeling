@@ -1,0 +1,34 @@
+item,value
+model,"2025, A3b pipeline (CLAUDE.md consistency rule)"
+features,"SR_B1, SR_B2, SR_B3, SR_B4, SR_B5, SR_B7, NDVI, NDBI, MNDWI, BSI, Slope"
+classifier,"smileRandomForest {'numberOfTrees': 700, 'minLeafPopulation': 2, 'bagFraction': 0.7, 'seed': 42}"
+review labels U / N / X,104 / 66 / 22
+Step 29d samples removed by the review,36
+grey-plain points dropped (< 90 m),2
+reviewed samples urban / non-urban,192 / 294
+balanced training samples urban / non-urban,192 / 192
+"CV OA mean +/- SD (reviewed samples, n = 486)",0.8244 +/- 0.0698
+"CV Kappa mean +/- SD (reviewed samples, n = 486)",0.6357 +/- 0.1396
+"CV Precision mean +/- SD (reviewed samples, n = 486)",0.7797 +/- 0.1108
+"CV Recall mean +/- SD (reviewed samples, n = 486)",0.7901 +/- 0.0663
+"CV F1 mean +/- SD (reviewed samples, n = 486)",0.7826 +/- 0.0778
+"CV IoU mean +/- SD (reviewed samples, n = 486)",0.6478 +/- 0.0985
+commission desert_bright (%),7.7
+commission desert_dark (%),19.3
+commission gravel_plain (%),8.8
+commission grey_plain (%),29.7
+commission rock_mountain (%),0.0
+commission sabkha (%),27.3
+commission sea_deep (%),0.0
+commission sea_nearshore (%),0.0
+commission sea_shallow (%),0.0
+commission vegetation_garden (%),10.5
+commission water_aoi (%),0.0
+urban recall South,6/11
+urban recall City,109/136
+urban recall North-resorts,37/45
+urban 2025 (km2),17.1792
+"urban > 300 m from GHSL 2015/2020 built (km2; sanity, includes post-2020 growth)",0.9828
+garden candidates mapped urban,5/138
+review points mapped urban (U / N / X),"U 103/104, N 23/66, X 13/22"
+status,provisional; frozen only after the author's approval

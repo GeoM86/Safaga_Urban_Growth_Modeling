@@ -1,0 +1,29 @@
+# Conda environment for the Safaga urban growth modeling project (MSc thesis).
+# Versions follow the environment used in the thesis (Anaconda, Python 3.14);
+# the full record of that environment is in requirements_used.txt.
+#   conda env create -f environment.yml
+#   conda activate safaga
+#   earthengine authenticate                  # once, for the Earth Engine steps
+#   python -m playwright install chromium     # once, for the Arabic charts in thesis_figures/
+name: safaga
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - numpy=2.4          # thesis: 2.4.6
+  - scipy=1.18         # thesis: 1.18.0
+  - scikit-learn=1.9   # thesis: 1.9.x; Steps 24-35 reproduced pixel-identically with 1.9.1
+  - pandas
+  - openpyxl
+  - tifffile
+  - pillow
+  - pip
+  - pip:
+      - earthengine-api==1.7.48
+      - rasterio==1.5.2
+      - geopandas==1.2.0
+      - pyogrio==0.13.0
+      - shapely==2.2.0
+      - pyproj==3.8.0
+      - matplotlib==3.11.0
+      - playwright        # optional: Arabic charts (Figures 3, 5, 7, 10, 12) and Figure 1

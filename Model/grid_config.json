@@ -1,0 +1,39 @@
+{
+  "crs": "EPSG:32636",
+  "crsTransform": [
+    30,
+    0,
+    587565,
+    0,
+    -30,
+    2969835
+  ],
+  "crsTransform_order": "[xScale, xShear, xmin, yShear, yScale(-30), ymax] (Earth Engine crsTransform = rasterio Affine a..f)",
+  "bounds": {
+    "xmin": 587565,
+    "ymin": 2950995,
+    "xmax": 595305,
+    "ymax": 2969835
+  },
+  "ncols": 258,
+  "nrows": 628,
+  "dimensions": "258x628",
+  "pixel_size_m": 30,
+  "alignment": "native Landsat C2 grid: pixel edges at 15 m offsets (30k + 15), pixel centres on multiples of 30 m",
+  "snapping": "AOI bounds snapped outward onto the Landsat lattice (floor of minima, ceil of maxima)",
+  "extended_sides": [],
+  "landsat_check": "Tables/01_landsat_native_grid_check.csv",
+  "aoi": {
+    "source": "AOI/Safaga_AOI.shp",
+    "dissolved": "AOI/Safaga_AOI_dissolved_32636.gpkg",
+    "bounds": {
+      "xmin": 587572.088,
+      "ymin": 2951023.336,
+      "xmax": 595291.997,
+      "ymax": 2969832.988
+    },
+    "area_m2_planar": 103408637.36,
+    "area_km2_planar": 103.408637
+  },
+  "created_by": "scripts/01_setup_grid.py"
+}

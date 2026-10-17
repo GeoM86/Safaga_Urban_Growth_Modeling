@@ -1,0 +1,70 @@
+metric,A,A2
+samples urban / non-urban,199 / 246,199 / 302
+grey-plain labels U / N / X (X discarded),-,0 / 56 / 1
+"OA mean, CV on own samples",0.8553,0.8412
+"OA SD, CV on own samples",0.0489,0.0488
+"Kappa mean, CV on own samples",0.7056,0.6611
+"Kappa SD, CV on own samples",0.1032,0.1086
+"Precision mean, CV on own samples",0.8521,0.8412
+"Precision SD, CV on own samples",0.0739,0.0822
+"Recall mean, CV on own samples",0.8194,0.7442
+"Recall SD, CV on own samples",0.083,0.0962
+"F1 mean, CV on own samples",0.8333,0.7863
+"F1 SD, CV on own samples",0.0657,0.0754
+"IoU mean, CV on own samples",0.7185,0.6528
+"IoU SD, CV on own samples",0.0931,0.1007
+"OA mean, same 501 samples",0.8186,0.8412
+"OA SD, same 501 samples",0.0545,0.0488
+"Kappa mean, same 501 samples",0.6284,0.6611
+"Kappa SD, same 501 samples",0.1106,0.1086
+"Precision mean, same 501 samples",0.7536,0.8412
+"Precision SD, same 501 samples",0.0923,0.0822
+"Recall mean, same 501 samples",0.8194,0.7442
+"Recall SD, same 501 samples",0.083,0.0962
+"F1 mean, same 501 samples",0.7813,0.7863
+"F1 SD, same 501 samples",0.0695,0.0754
+"IoU mean, same 501 samples",0.6453,0.6528
+"IoU SD, same 501 samples",0.0932,0.1007
+"pooled TP, same 501 samples",163,148
+"pooled FP, same 501 samples",56,29
+"pooled FN, same 501 samples",36,51
+"pooled TN, same 501 samples",246,273
+"pooled OA, same 501 samples",0.8164,0.8403
+"pooled Kappa, same 501 samples",0.623,0.6601
+"pooled Precision, same 501 samples",0.7443,0.8362
+"pooled Recall, same 501 samples",0.8191,0.7437
+"pooled F1, same 501 samples",0.7799,0.7872
+"pooled IoU, same 501 samples",0.6392,0.6491
+commission desert_bright (% predicted urban),5.0 (1/20),0.0 (0/20)
+commission desert_dark (% predicted urban),15.6 (17/109),9.2 (10/109)
+commission gravel_plain (% predicted urban),17.0 (8/47),10.6 (5/47)
+commission grey_plain (% predicted urban),48.2 (27/56),14.3 (8/56)
+commission rock_mountain (% predicted urban),0.0 (0/30),0.0 (0/30)
+commission sabkha (% predicted urban),0.0 (0/10),10.0 (1/10)
+commission sea_deep (% predicted urban),0.0 (0/8),0.0 (0/8)
+commission sea_nearshore (% predicted urban),0.0 (0/8),0.0 (0/8)
+commission sea_shallow (% predicted urban),0.0 (0/8),0.0 (0/8)
+commission vegetation_garden (% predicted urban),60.0 (3/5),100.0 (5/5)
+commission water_aoi (% predicted urban),0.0 (0/1),0.0 (0/1)
+urban recall South,0.875 (7/8),0.625 (5/8)
+urban recall City,0.828 (130/157),0.764 (120/157)
+urban recall North-resorts,0.765 (26/34),0.676 (23/34)
+urban area (km2),14.86,8.636
+urban % of AOI,14.37,8.35
+candidate false-alarm area > 300 m (km2),0.662,0.247
+candidate false alarms % of urban,4.45,2.86
+candidate false-alarm area South (km2),0.04,0.04
+candidate false-alarm area City (km2),0.382,0.137
+candidate false-alarm area North-resorts (km2),0.238,0.069
+urban area in the grey-plain window (km2),2.873,1.214
+urban % of the grey-plain window,32.47,13.72
+existing urban samples inside the grey-plain window,33,33
+urban inside GHSL persistent cells >= 0.2034 (km2; sanity reference),3.488,3.098
+urban % of GHSL persistent-cell pixels,82.75,73.5
+A -> A2 no longer urban / newly urban (km2),-,6.432 / 0.209
+model A reproduces Step 9 per-fold counts,PASS,-
+GHSL 2000 building surface (km2),2.058,2.058
+GHSL 2000 extent of cells with any building (km2),14.82,14.82
+GHSL 2005 building surface (km2),2.348,2.348
+GHSL 2005 extent of cells with any building (km2),16.36,16.36
+GHSL extent of persistent cells >= 0.2034 (km2),4.26,4.26

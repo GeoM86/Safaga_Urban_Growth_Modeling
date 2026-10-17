@@ -1,0 +1,10 @@
+stratum,n,jm_6_key_features,jm_NDBI,jm_BSI,jm_MNDWI,jm_NDVI,jm_SR_B5,jm_SR_B7
+sabkha,10,n/a,n/a,n/a,n/a,n/a,n/a,n/a
+desert_bright,20,1.933,0.531,1.048,0.543,0.757,1.617,1.647
+desert_dark,109,1.444,0.192,0.083,0.33,0.315,0.326,0.335
+rock_mountain,30,1.673,0.527,0.441,0.646,0.079,0.517,0.558
+vegetation_garden,5,n/a,n/a,n/a,n/a,n/a,n/a,n/a
+water_aoi,1,n/a,n/a,n/a,n/a,n/a,n/a,n/a
+sea_nearshore,8,n/a,n/a,n/a,n/a,n/a,n/a,n/a
+sea_shallow,8,n/a,n/a,n/a,n/a,n/a,n/a,n/a
+sea_deep,8,n/a,n/a,n/a,n/a,n/a,n/a,n/a

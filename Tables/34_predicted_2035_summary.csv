@@ -1,0 +1,19 @@
+item,unit,value
+recalibrated RF reproduced (Step 33 P_RF map),,True
+CA parameters (Step 33 selection),,"N 5, alpha 0.0, epsilon 0.0"
+demand 2025 -> 2035 (BAU),px,6687
+demand rate (observed 2014-2025),px/yr,668.7
+eligible cells 2025 -> 2035,px,90030
+growth allocated with TP = 0,px,0
+total AOI: urban 2025 / 2035 / change,km2,17.1792 / 23.1975 / 6.0183
+total South: urban 2025 / 2035 / change,km2,2.4381 / 3.4614 / 1.0233
+total City: urban 2025 / 2035 / change,km2,9.8109 / 13.5882 / 3.7773
+total North-resorts: urban 2025 / 2035 / change,km2,4.9302 / 6.1479 / 1.2177
+civilian AOI: urban 2025 / 2035 / change,km2,15.4161 / 21.4344 / 6.0183
+civilian South: urban 2025 / 2035 / change,km2,2.4381 / 3.4614 / 1.0233
+civilian City: urban 2025 / 2035 / change,km2,9.8109 / 13.5882 / 3.7773
+civilian North-resorts: urban 2025 / 2035 / change,km2,3.1671 / 4.3848 / 1.2177
+urban 2035 total (ee.Image.pixelArea),km2,23.2112
+"change 2025 -> 2035, civilian",%,39.0
+map,,2035/Safaga_Urban_2035_Predicted.tif
+SHA-256,,d27e320c91ab9d1d1faa52533e7f0b7e2ba725f8b84499a92c71f711070285b7

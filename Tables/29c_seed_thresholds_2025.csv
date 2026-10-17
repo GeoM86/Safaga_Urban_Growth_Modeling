@@ -1,0 +1,11 @@
+parameter,value,unit,method,reference_population,n_reference
+T_ghsl,0.2043,fraction,Otsu threshold (kept by the 90% block rule),persistent built fraction of AOI cells > 0,2162
+T_s,8.075,degrees,99th percentile,slope of pixels in persistent built cells (f >= T_ghsl),7838
+T_v,0.1789,NDVI,maximum,"bare steep terrain (slope > T_s, >= 100 m from built cells)",21224
+T_w,0.0372,MNDWI,maximum,"bare steep terrain (slope > T_s, >= 100 m from built cells)",21224
+E_sea,7.45,m (SRTM),maximum,"elevation of AOI water pixels (MNDWI > T_w, slope <= T_s)",55
+D_ns,60.0,m,maximum,distance to land of AOI water pixels (near-shore band),55
+T_vis,0.0894,(B1+B2)/2,Otsu threshold,blue-green reflectance of 3x3-pure sea pixels beyond D_ns,9313
+MARGIN_M,15,m,"fixed: >= Landsat T1 RMSE (12 m), half a pixel",geometry,
+FAR_M,100,m,fixed: one GHSL cell; > TM adjacency + geolocation,geometry,
+PURITY,3x3,pixels,fixed: pixel and its 8 neighbours in the same stratum,"gardens, water",

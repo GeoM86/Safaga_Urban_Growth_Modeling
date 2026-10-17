@@ -1,0 +1,3 @@
+model,N,alpha,epsilon,FoM,hits,misses,false_alarms,note
+RF-CA selected,3,0.0,0.0,0.272,2604.0,3521.0,3447.0,calibration fit 2003->2014 (mean over replicates)
+baseline P_RF only,,,,0.2738,2610,3515,3409,"top 6,125 eligible cells by P_RF"

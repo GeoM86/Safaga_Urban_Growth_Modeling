@@ -1,0 +1,42 @@
+metric,A3,A3b
+samples urban / non-urban,142 / 295,142 / 142
+evaluation set (same for both),"A3 samples, n = 437",
+OA mean,0.8546,0.8472
+OA SD,0.0509,0.069
+Kappa mean,0.645,0.6567
+Kappa SD,0.1352,0.1648
+Precision mean,0.8422,0.7384
+Precision SD,0.1051,0.1258
+Recall mean,0.6704,0.81
+Recall SD,0.1151,0.1195
+F1 mean,0.7443,0.7709
+F1 SD,0.1034,0.1173
+IoU mean,0.6015,0.6387
+IoU SD,0.1341,0.1512
+pooled TP,95,116
+pooled FP,17,41
+pooled FN,47,26
+pooled TN,278,254
+pooled OA,0.8535,0.8467
+pooled Kappa,0.6468,0.6598
+pooled Precision,0.8482,0.7389
+pooled Recall,0.669,0.8169
+pooled F1,0.748,0.7759
+pooled IoU,0.5975,0.6339
+commission desert_bright (% predicted urban),0.0 (0/20),0.0 (0/20)
+commission desert_dark (% predicted urban),5.5 (6/109),13.8 (15/109)
+commission gravel_plain (% predicted urban),8.5 (4/47),19.1 (9/47)
+commission grey_plain (% predicted urban),4.1 (2/49),20.4 (10/49)
+commission rock_mountain (% predicted urban),0.0 (0/30),3.3 (1/30)
+commission sabkha (% predicted urban),10.0 (1/10),10.0 (1/10)
+commission sea_deep (% predicted urban),0.0 (0/8),0.0 (0/8)
+commission sea_nearshore (% predicted urban),0.0 (0/8),0.0 (0/8)
+commission sea_shallow (% predicted urban),0.0 (0/8),0.0 (0/8)
+commission vegetation_garden (% predicted urban),80.0 (4/5),100.0 (5/5)
+commission water_aoi (% predicted urban),0.0 (0/1),0.0 (0/1)
+urban recall South,0.500 (2/4),1.000 (4/4)
+urban recall City,0.690 (78/113),0.832 (94/113)
+urban recall North-resorts,0.600 (15/25),0.720 (18/25)
+A3 reproduces Step 13,PASS,-
+decision rule,mean urban F1 A3 - A3b = -0.0266 (<= 0.03) -> final model A3b,
+final model,A3b,

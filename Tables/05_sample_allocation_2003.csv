@@ -1,0 +1,13 @@
+group,stratum,pct_inside_urban_envelope,thinned_pool,target,selected,spacing_conflicts
+urban North-resorts,urban,89.3,34,63,34,0
+urban South,urban,89.3,8,30,8,0
+urban City,urban,89.3,301,157,157,0
+water (AOI),water_aoi,0.0,1,1,1,0
+water (sea),sea_nearshore,0.0,179,8,8,0
+water (sea),sea_shallow,0.0,559,8,8,0
+water (sea),sea_deep,0.0,1997,8,8,0
+gardens,vegetation_garden,0.0,5,5,5,0
+land hard negative,sabkha,4.5,213,10,10,0
+land hard negative,desert_bright,9.1,3613,20,20,1
+land hard negative,desert_dark,48.1,1063,109,109,0
+land hard negative,rock_mountain,13.1,1904,30,30,1

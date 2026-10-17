@@ -1,0 +1,56 @@
+metric,A,A2,A3,A3b,A3c
+training rows urban / non-urban,199 / 246,199 / 302,142 / 295,142 / 142,295 / 295
+evaluation set (same for all),"A3 samples, n = 437",,,,
+OA mean,0.8232,0.8617,0.8546,0.8472,0.8404
+OA SD,0.0594,0.0699,0.0509,0.069,0.0579
+Kappa mean,0.6113,0.6778,0.645,0.6567,0.6147
+Kappa SD,0.1235,0.1704,0.1352,0.1648,0.1595
+Precision mean,0.7017,0.796,0.8422,0.7384,0.7851
+Precision SD,0.0892,0.1356,0.1051,0.1258,0.1147
+Recall mean,0.8019,0.7652,0.6704,0.81,0.6795
+Recall SD,0.0986,0.1236,0.1151,0.1195,0.143
+F1 mean,0.7456,0.7781,0.7443,0.7709,0.7265
+F1 SD,0.081,0.1223,0.1034,0.1173,0.1238
+IoU mean,0.5999,0.65,0.6015,0.6387,0.5822
+IoU SD,0.1067,0.1662,0.1341,0.1512,0.1511
+pooled TP,114,109,95,116,97
+pooled FP,51,28,17,41,25
+pooled FN,28,33,47,26,45
+pooled TN,244,267,278,254,270
+pooled OA,0.8192,0.8604,0.8535,0.8467,0.8398
+pooled Kappa,0.6045,0.6789,0.6468,0.6598,0.621
+pooled Precision,0.6909,0.7956,0.8482,0.7389,0.7951
+pooled Recall,0.8028,0.7676,0.669,0.8169,0.6831
+pooled F1,0.7427,0.7814,0.748,0.7759,0.7348
+pooled IoU,0.5907,0.6412,0.5975,0.6339,0.5808
+commission desert_bright (% predicted urban),5.0,0.0,0.0,0.0,0.0
+commission desert_dark (% predicted urban),15.6,9.2,5.5,13.8,9.2
+commission gravel_plain (% predicted urban),17.0,10.6,8.5,19.1,8.5
+commission grey_plain (% predicted urban),44.9,14.3,4.1,20.4,12.2
+commission rock_mountain (% predicted urban),0.0,0.0,0.0,3.3,0.0
+commission sabkha (% predicted urban),0.0,10.0,10.0,10.0,10.0
+commission sea_deep (% predicted urban),0.0,0.0,0.0,0.0,0.0
+commission sea_nearshore (% predicted urban),0.0,0.0,0.0,0.0,0.0
+commission sea_shallow (% predicted urban),0.0,0.0,0.0,0.0,0.0
+commission vegetation_garden (% predicted urban),60.0,100.0,80.0,100.0,80.0
+commission water_aoi (% predicted urban),0.0,0.0,0.0,0.0,0.0
+urban recall South,4/4,4/4,2/4,4/4,3/4
+urban recall City,91/113,88/113,78/113,94/113,80/113
+urban recall North-resorts,19/25,17/25,15/25,18/25,14/25
+urban area (km2),14.86,8.636,6.504,11.851,8.081
+urban % of AOI,14.37,8.35,6.29,11.46,7.81
+urban area South (km2),2.058,1.185,0.893,2.02,1.13
+urban area City (km2),9.338,5.208,4.139,6.865,4.881
+urban area North-resorts (km2),3.463,2.243,1.472,2.966,2.071
+candidate false-alarm area > 300 m (km2),0.662,0.247,0.177,0.631,0.308
+urban in the grey-plain window (km2),2.873,1.214,0.828,1.732,1.027
+urban in the east strip (km2),1.572,0.816,0.631,1.026,0.712
+urban in the east strip north of 2957.5 km (km2),1.063,0.493,0.356,0.646,0.411
+garden candidates mapped urban (of 21),4,4,4,14,4
+GHSL persistent built cells mapped urban (%),82.75,73.5,65.81,78.62,69.85
+review points labelled U mapped urban,41/41,40/41,40/41,41/41,41/41
+review points labelled N mapped urban,14/30,6/30,4/30,5/30,4/30
+review points labelled X mapped urban,54/57,47/57,34/57,46/57,38/57
+rule (1) F1 A3b - A3c,+0.0444,,,,NOT satisfied
+garden rule (A3c),,,,,not needed
+rule (2) visual review,,,,,pending (author)

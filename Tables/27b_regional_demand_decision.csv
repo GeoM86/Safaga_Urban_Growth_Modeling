@@ -1,0 +1,2 @@
+FoM_current,FoM_regional,gain,threshold,decision,note
+0.272,0.2725,0.0005,0.03,KEEP the current model (AOI-wide demand),"only improvement round; calibration 2003->2014 only; N 3, alpha 0, epsilon 0 frozen"

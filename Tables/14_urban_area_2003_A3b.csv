@@ -1,0 +1,6 @@
+item,pixels,count_x900_m2,count_x900_km2,pixelArea_m2,pixelArea_km2,pct_of_AOI_or_zone
+urban,13168,11851200.0,11.8512,11858183.3,11.8582,11.461
+AOI,114896,103406400.0,103.4064,103468046.6,103.468,100.0
+urban South,2244,2019600.0,2.0196,,,9.858
+urban City,7628,6865200.0,6.8652,,,19.243
+urban North-resorts,3296,2966400.0,2.9664,,,6.279

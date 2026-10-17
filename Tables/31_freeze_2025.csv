@@ -1,0 +1,7 @@
+item,value
+frozen map,2025/Safaga_Urban_2025_Observed.tif
+source,2025/Safaga_Urban_2025_provisional.tif
+urban pixels,19088
+"urban area (km2, pixel count x 900 m2)",17.1792
+SHA-256,c0aa9523020330f97540022ed97f6e681ddca36f7736d406db3bf2ea3f521e6c
+known partial-commission zone,"west junction area: pixel centres x 588.5-590.4 km, y 2958.8-2960.8 km"

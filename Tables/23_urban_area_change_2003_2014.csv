@@ -1,0 +1,9 @@
+scope,zone,urban_2003_km2,urban_2014_map_km2,urban_2014_with_persistence_km2,raw_growth_km2,raw_growth_pixels,persistence_rule_km2,persistence_rule_pixels,change_pct_2003_to_2014_persistence,pixelArea_2003_km2,pixelArea_2014_persistence_km2
+total,AOI,11.8512,15.9381,20.0511,8.1999,9111,4.113,4570,69.2,11.8582,20.063
+total,South,2.0196,2.403,3.2805,1.2609,1401,0.8775,975,62.4,,
+total,City,6.8652,7.1712,9.4635,2.5983,2887,2.2923,2547,37.8,,
+total,North-resorts,2.9664,6.3639,7.3071,4.3407,4823,0.9432,1048,146.3,,
+civilian,AOI,10.782,13.8438,17.9433,7.1613,7957,4.0995,4555,66.4,10.7883,17.9539
+civilian,South,2.0196,2.403,3.2805,1.2609,1401,0.8775,975,62.4,,
+civilian,City,6.8652,7.1712,9.4635,2.5983,2887,2.2923,2547,37.8,,
+civilian,North-resorts,1.8972,4.2696,5.1993,3.3021,3669,0.9297,1033,174.1,,

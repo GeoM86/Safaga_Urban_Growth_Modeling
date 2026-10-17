@@ -1,0 +1,39 @@
+metric,value,unit
+collection,LANDSAT/LC08/C02/T1_L2 + LANDSAT/LC09/C02/T1_L2,
+date_window,2025-06-01 to 2025-11-01 (end exclusive),
+aoi_pixels,114896,pixels (centre inside AOI)
+n_scenes,38,scenes
+n_dates,19,dates
+native_grid_check,PASS,38 scenes x 8 bands
+scenes_Jun,8,scenes
+dates_Jun,4,dates
+scenes_Jul,8,scenes
+dates_Jul,4,dates
+scenes_Aug,8,scenes
+dates_Aug,4,dates
+scenes_Sep,6,scenes
+dates_Sep,3,dates
+scenes_Oct,8,scenes
+dates_Oct,4,dates
+scenes_LC08,20,scenes
+scenes_LC09,18,scenes
+clear_obs_dates_min,17,observations
+clear_obs_dates_mean,18.999,observations
+clear_obs_dates_max,19,observations
+clear_obs_dates_lt3_pixels,0,pixels
+clear_obs_dates_lt3_pct,0.000,%
+clear_obs_dates_hist_17,14,pixels
+clear_obs_dates_hist_18,63,pixels
+clear_obs_dates_hist_19,114819,pixels
+clear_obs_scenes_min,33,observations
+clear_obs_scenes_mean,37.996,observations
+clear_obs_scenes_max,38,observations
+clear_obs_scenes_lt3_pixels,0,pixels
+clear_obs_scenes_lt3_pct,0.000,%
+clear_obs_scenes_hist_33,1,pixels
+clear_obs_scenes_hist_34,13,pixels
+clear_obs_scenes_hist_36,63,pixels
+clear_obs_scenes_hist_37,286,pixels
+clear_obs_scenes_hist_38,114533,pixels
+radsat_value_64_B7,4,pixel-scenes
+radsat_value_96_B6+B7,4,pixel-scenes

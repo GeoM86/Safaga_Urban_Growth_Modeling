@@ -1,0 +1,20 @@
+parameter,value,unit
+crs,EPSG:32636,
+pixel_size,30,m
+grid_alignment,native Landsat C2 grid (edges at 30k+15 m; centres at 30k m),
+grid_ncols,258,pixels
+grid_nrows,628,pixels
+grid_cells,162024,pixels
+grid_xmin,587565,m
+grid_ymin,2950995,m
+grid_xmax,595305,m
+grid_ymax,2969835,m
+grid_area,145.8216,km2
+aoi_area_planar_utm,103.4086,km2
+aoi_perimeter_planar_utm,54.353,km
+aoi_area_wgs84_ellipsoid,103.4698,km2
+aoi_area_ee_geodesic,103.6527,km2
+aoi_centroid_lat,26.76955,deg N
+aoi_centroid_lon,33.91436,deg E
+ee_aoi_roundtrip_check,PASS,
+landsat_native_grid_check,PASS,

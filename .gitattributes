@@ -1,0 +1,3 @@
+# Store every file byte-for-byte (no CRLF/LF conversion): outputs are compared byte-exactly by the
+# scripts' overwrite guards, and source data (e.g. the AOI shapefile) must not be altered.
+* -text

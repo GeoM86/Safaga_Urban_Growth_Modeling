@@ -1,0 +1,39 @@
+metric,baseline,A,B
+samples urban / non-urban,199 / 199,199 / 246,199 / 246
+features,11,11,14
+OA mean,0.8776,0.8553,0.8577
+OA SD,0.0692,0.0489,0.0439
+Kappa mean,0.7554,0.7056,0.7107
+Kappa SD,0.1385,0.1032,0.0947
+Precision mean,0.8721,0.8521,0.8496
+Precision SD,0.0572,0.0739,0.0673
+Recall mean,0.8846,0.8194,0.83
+Recall SD,0.1206,0.083,0.0999
+F1 mean,0.8754,0.8333,0.8365
+F1 SD,0.0795,0.0657,0.0634
+IoU mean,0.7851,0.7185,0.7229
+IoU SD,0.1178,0.0931,0.0892
+commission desert_bright (% predicted urban),15.0 (3/20),5.0 (1/20),5.0 (1/20)
+commission desert_dark (% predicted urban),16.5 (18/109),15.6 (17/109),15.6 (17/109)
+commission gravel_plain (% predicted urban),29.8 (14/47),17.0 (8/47),14.9 (7/47)
+commission rock_mountain (% predicted urban),0.0 (0/30),0.0 (0/30),0.0 (0/30)
+commission sabkha (% predicted urban),10.0 (1/10),0.0 (0/10),10.0 (1/10)
+commission sea_deep (% predicted urban),0.0 (0/8),0.0 (0/8),0.0 (0/8)
+commission sea_nearshore (% predicted urban),0.0 (0/8),0.0 (0/8),0.0 (0/8)
+commission sea_shallow (% predicted urban),0.0 (0/8),0.0 (0/8),0.0 (0/8)
+commission vegetation_garden (% predicted urban),80.0 (4/5),60.0 (3/5),80.0 (4/5)
+commission water_aoi (% predicted urban),0.0 (0/1),0.0 (0/1),0.0 (0/1)
+urban recall South,0.875,0.875,0.875
+urban recall City,0.892,0.828,0.847
+urban recall North-resorts,0.853,0.765,0.735
+urban area (km2),24.854,14.86,14.617
+urban % of AOI,24.04,14.37,14.14
+candidate false-alarm area > 300 m (km2),2.775,0.662,0.697
+candidate false alarms % of urban,11.16,4.45,4.77
+GHSL 2000 building surface (km2),2.058,2.058,2.058
+GHSL 2000 extent of cells with any building (km2),14.82,14.82,14.82
+GHSL 2005 building surface (km2),2.348,2.348,2.348
+GHSL 2005 extent of cells with any building (km2),16.36,16.36,16.36
+GHSL extent of persistent cells >= 0.2034 (km2),4.26,4.26,4.26
+decision rule,false-alarm reduction B vs A = -5.3% (< 30%) and mean urban F1 drop A - B = -0.0032 (<= 0.03),,
+decision,choose A (simpler),,

@@ -1,0 +1,25 @@
+analysis,setting,stratum,class,in_aoi,n
+urban_funnel,pixel centre in a persistent built cell,urban,1,1,4683
+urban_funnel,square + 15 m inside persistent built cells,urban,1,1,3056
+urban_funnel,slope <= T_s (8.63 deg),urban,1,1,3041
+urban_funnel,NDVI <= T_v (0.140),urban,1,1,2941
+urban_funnel,MNDWI <= T_w (0.102),urban,1,1,2941
+main,"T_ghsl=0.2034, FAR_M=100",urban,1,1,2941
+main,"T_ghsl=0.2034, FAR_M=100",desert_bare,0,1,51192
+sensitivity_FAR_M,FAR_M=200,desert_bare,0,1,42092
+sensitivity_FAR_M,FAR_M=300,desert_bare,0,1,35690
+main,"T_ghsl=0.2034, FAR_M=100",rock_mountain,0,1,21101
+sensitivity_FAR_M,FAR_M=200,rock_mountain,0,1,17688
+sensitivity_FAR_M,FAR_M=300,rock_mountain,0,1,14275
+main,"T_ghsl=0.2034, FAR_M=100",sabkha,0,1,1896
+sensitivity_FAR_M,FAR_M=200,sabkha,0,1,1009
+sensitivity_FAR_M,FAR_M=300,sabkha,0,1,429
+main,"T_ghsl=0.2034, FAR_M=100",vegetation_garden,0,1,21
+main,"T_ghsl=0.2034, FAR_M=100",water_aoi,0,1,4
+main,"T_ghsl=0.2034, FAR_M=100",sea_nearshore,0,0,442
+main,"T_ghsl=0.2034, FAR_M=100",sea_shallow,0,0,5594
+main,"T_ghsl=0.2034, FAR_M=100",sea_deep,0,0,24374
+sensitivity_T_ghsl,T_ghsl=0.1,urban,1,1,4523
+sensitivity_T_ghsl,T_ghsl=0.3,urban,1,1,1809
+sensitivity_T_ghsl,T_ghsl=0.4,urban,1,1,766
+sensitivity_T_ghsl,T_ghsl=0.5,urban,1,1,63

@@ -1,0 +1,19 @@
+domain,model,zone,observed_growth,predicted_growth,hits,misses,false_alarms,FoM
+full domain,RF-CA,South,1367,1267,456,911,811,0.209366
+full domain,RF-CA,City,4533,2965,1477,3056,1488,0.245308
+full domain,RF-CA,North-resorts,1456,1830,455,1001,1375,0.160721
+full domain,P_RF only,South,1367,1083,362,1005,721,0.173372
+full domain,P_RF only,City,4533,2653,1167,3366,1486,0.193886
+full domain,P_RF only,North-resorts,1456,2302,396,1060,1906,0.117787
+full domain,no change,South,1367,0,0,1367,0,0.0
+full domain,no change,City,4533,0,0,4533,0,0.0
+full domain,no change,North-resorts,1456,0,0,1456,0,0.0
+without west junction area,RF-CA,South,1367,1267,456,911,811,0.209366
+without west junction area,RF-CA,City,3307,2826,1398,1909,1428,0.295248
+without west junction area,RF-CA,North-resorts,1456,1830,455,1001,1375,0.160721
+without west junction area,P_RF only,South,1367,1083,362,1005,721,0.173372
+without west junction area,P_RF only,City,3307,2503,1098,2209,1405,0.233022
+without west junction area,P_RF only,North-resorts,1456,2302,396,1060,1906,0.117787
+without west junction area,no change,South,1367,0,0,1367,0,0.0
+without west junction area,no change,City,3307,0,0,3307,0,0.0
+without west junction area,no change,North-resorts,1456,0,0,1456,0,0.0

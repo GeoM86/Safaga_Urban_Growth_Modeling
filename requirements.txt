@@ -1,0 +1,18 @@
+# Python 3.14 - package versions used in the thesis (full record: requirements_used.txt)
+#   pip install -r requirements.txt
+earthengine-api==1.7.48
+numpy==2.4.6
+scipy==1.18.0
+scikit-learn==1.9.1
+rasterio==1.5.2
+geopandas==1.2.0
+pyogrio==0.13.0
+shapely==2.2.0
+pyproj==3.8.0
+matplotlib==3.11.0
+pandas
+openpyxl
+tifffile
+pillow
+# optional: Arabic charts and Figure 1 (thesis_figures/); then run: python -m playwright install chromium
+playwright

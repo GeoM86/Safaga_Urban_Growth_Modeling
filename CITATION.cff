@@ -1,0 +1,39 @@
+# TODO before publishing: complete the author's family name, ORCID (optional), university / faculty /
+# department, supervisors and the repository URL; then check the file at https://citation-file-format.github.io
+cff-version: 1.2.0
+message: "If you use this code or documentation, please cite it as below."
+title: "Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt (2003-2035): code and documentation"
+type: software
+authors:
+  - given-names: "Mohamed"
+    family-names: "FAMILY-NAME"
+    affiliation: "UNIVERSITY - FACULTY - DEPARTMENT"
+version: "1.0.0"
+date-released: "2026-10-16"
+keywords:
+  - urban growth
+  - Random Forest
+  - cellular automata
+  - RF-CA
+  - Landsat
+  - Google Earth Engine
+  - Safaga
+  - Red Sea
+  - Egypt
+abstract: >-
+  Code and documentation of the urban growth modeling chapter of an MSc thesis on Safaga City (Red Sea, Egypt):
+  30 m urban maps for 2003, 2014 and 2025 from Landsat in Google Earth Engine (Random Forest, spatial
+  cross-validation, blind expert review), a hybrid Random Forest - Cellular Automata (RF-CA) growth model calibrated
+  on 2003-2014 and validated against the observed 2025 map, recalibration on 2014-2025 and three 2035 scenarios
+  (business as usual, compact and planned growth).
+repository-code: "https://github.com/GeoM86/Safaga_Urban_Growth_Modeling"
+preferred-citation:
+  type: thesis
+  thesis-type: "MSc thesis"
+  title: "Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt"
+  authors:
+    - given-names: "Mohamed"
+      family-names: "FAMILY-NAME"
+  institution:
+    name: "UNIVERSITY"
+  year: 2026

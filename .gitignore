@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------- OS / Python / editors
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.venv/
+*.log
+
+# ---------------------------------------------------------------- large or regenerable data (kept by the author)
+# composites, urban maps, samples, candidates, review sheets and quicklooks
+2003/*.tif
+2014/*.tif
+2025/*.tif
+2003/*.gpkg
+2014/*.gpkg
+2025/*.gpkg
+*/quicklooks/
+*/labelling/*.pdf
+2035/
+Drivers/
+Model/*.tif
+Final_Products/*.tif
+Revision_TerrainRule/*.tif
+Revision_TerrainRule/ArcGIS_Layers/*
+!Revision_TerrainRule/ArcGIS_Layers/README_ArcGIS.md
+thesis_figures/output/
+
+# GIS side files
+*.aux.xml
+*.ovr
+*.gpkg-wal
+*.gpkg-shm
+*.lock
+
+# thesis documents and internal project files
+Thesis/
+CLAUDE.md
+
+# internal mask of the restricted special-use area (never published)
+local/

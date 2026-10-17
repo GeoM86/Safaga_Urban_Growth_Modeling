@@ -1,0 +1,19 @@
+domain,model,resolution_m,agreement,total_dis,quantity_dis,allocation_dis,agreement_no_change,better_than_no_change
+full domain,RF-CA,30,0.906815,0.093185,0.013953,0.079232,0.920681,no
+full domain,RF-CA,90,0.911818,0.088182,0.013953,0.074229,0.920681,no
+full domain,RF-CA,150,0.916519,0.083481,0.013953,0.069528,0.920681,no
+full domain,P_RF only,30,0.897089,0.102911,0.014212,0.0887,0.920681,no
+full domain,P_RF only,90,0.906491,0.093509,0.014212,0.079297,0.920681,no
+full domain,P_RF only,150,0.912336,0.087664,0.014212,0.073453,0.920681,no
+full domain,no change,30,0.920681,0.079319,0.079319,0.0,0.920681,no
+full domain,no change,90,0.920681,0.079319,0.079319,0.0,0.920681,no
+full domain,no change,150,0.920681,0.079319,0.079319,0.0,0.920681,no
+without west junction area,RF-CA,30,0.916259,0.083741,0.002331,0.081409,0.930958,no
+without west junction area,RF-CA,90,0.921012,0.078988,0.002331,0.076656,0.930958,no
+without west junction area,RF-CA,150,0.925608,0.074392,0.002331,0.072061,0.930958,no
+without west junction area,P_RF only,30,0.906449,0.093551,0.002726,0.090825,0.930958,no
+without west junction area,P_RF only,90,0.915662,0.084338,0.002726,0.081612,0.930958,no
+without west junction area,P_RF only,150,0.921497,0.078503,0.002726,0.075778,0.930958,no
+without west junction area,no change,30,0.930958,0.069042,0.069042,0.0,0.930958,no
+without west junction area,no change,90,0.930958,0.069042,0.069042,0.0,0.930958,no
+without west junction area,no change,150,0.930958,0.069042,0.069042,0.0,0.930958,no

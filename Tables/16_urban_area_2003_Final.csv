@@ -1,0 +1,10 @@
+item,pixels,count_x900_km2,pixelArea_km2,pct_of_AOI_or_zone
+urban (total),13168,11.8512,11.8582,11.461
+"urban (civilian, excluding the restricted special-use area)",11980,10.782,10.7883,10.427
+urban South (total),2244,2.0196,2.0208,9.858
+urban South (civilian),2244,2.0196,2.0208,9.858
+urban City (total),7628,6.8652,6.8692,19.243
+urban City (civilian),7628,6.8652,6.8692,19.243
+urban North-resorts (total),3296,2.9664,2.9682,6.279
+urban North-resorts (civilian),2108,1.8972,1.8983,4.016
+AOI,114896,103.4064,103.468,100.0

@@ -1,0 +1,18 @@
+item,unit,RF_CA_predicted_2025,PRF_only_reference_2025
+Step 26 RF refit identical to Model/Safaga_PRF_2003_2014.tif,,True,True
+"eligible cells 2014 -> 2025 (civilian, not urban 2014, not water 2014)",px,93082,93082
+"urban 2014 (start), total",km2,15.9381,15.9381
+"urban 2014 (start), civilian",km2,12.681,12.681
+"demand: civilian growth 2014 -> 2025 (BAU, linear)",px,6125,6125
+demand rate (2003-2014 civilian rate),px/yr,556.8,556.8
+predicted growth South,px,1278,1089
+predicted growth City,px,2981,2678
+predicted growth North-resorts,px,1866,2358
+growth cells allocated with TP = 0 (pixel-index tie-break),px,0,
+growth cells common to both predictions,px,3751,3751
+"urban 2025 predicted, total (pixel count x 900 m2)",km2,21.4506,21.4506
+"urban 2025 predicted, total (ee.Image.pixelArea)",km2,21.4633,21.4633
+"urban 2025 predicted, civilian",km2,18.1935,18.1935
+"change 2014 -> 2025, total",%,34.6,34.6
+frozen map,,2025/Safaga_Urban_2025_Predicted.tif,Model/Safaga_Predicted_2025_PRFonly.tif
+SHA-256 of the frozen map,,d843c520fd192698ba026f06faefe95239a43cfd8f5901c96e975b23f23e2284,5a300ec205aaafaea7c3baf0327c77167aa2613fd1ce09333e9b071fe94a968e

@@ -1,0 +1,29 @@
+item,value
+model,A3b
+features,"SR_B1, SR_B2, SR_B3, SR_B4, SR_B5, SR_B7, NDVI, NDBI, MNDWI, BSI, Slope"
+classifier,"smileRandomForest {'numberOfTrees': 700, 'minLeafPopulation': 2, 'bagFraction': 0.7, 'seed': 42}"
+training samples urban / non-urban,142 / 142
+samples desert_bright,10
+samples desert_dark,51
+samples gravel_plain,23
+samples grey_plain,24
+samples rock_mountain,14
+samples sabkha,5
+samples sea_deep,4
+samples sea_nearshore,4
+samples sea_shallow,4
+samples urban,142
+samples vegetation_garden,2
+samples water_aoi,1
+"CV OA mean +/- SD (A3 reviewed samples, n = 437)",0.8472 +/- 0.0690
+"CV Kappa mean +/- SD (A3 reviewed samples, n = 437)",0.6567 +/- 0.1648
+"CV Precision mean +/- SD (A3 reviewed samples, n = 437)",0.7384 +/- 0.1258
+"CV Recall mean +/- SD (A3 reviewed samples, n = 437)",0.8100 +/- 0.1195
+"CV F1 mean +/- SD (A3 reviewed samples, n = 437)",0.7709 +/- 0.1173
+"CV IoU mean +/- SD (A3 reviewed samples, n = 437)",0.6387 +/- 0.1512
+"urban area (pixel count x 900 m2, km2)",11.8512
+"urban area (pixelArea cross-check, km2)",11.8582
+urban % of AOI,11.461
+candidate false alarms > 300 m from GHSL built (km2; sanity),0.6309
+GHSL persistent built cells mapped urban (%; sanity),78.62
+status,"candidate, not approved (CLAUDE.md: decision (b) -> A3c test, Step 15)"

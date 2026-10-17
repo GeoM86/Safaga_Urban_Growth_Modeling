@@ -1,0 +1,4 @@
+scenario,urban_2035_total_km2,urban_2035_civilian_km2,civilian_South_km2,civilian_City_km2,civilian_North-resorts_km2,new_px,overlap_with_BAU_growth_pct,growth_on_slope_gt_Ts_px,growth_within_200m_sea_px,growth_in_wadi_flood_zone_px,dist_to_urban2025_p50_m,dist_to_urban2025_p90_m,dist_to_urban2025_max_m,new_patches,mean_patch_px,growth_in_2025_infill_cells_pct
+BAU,23.1975,21.4344,3.4614,13.5882,4.3848,6687,100.0,4,505,2512,30.0,42.4,108.2,617,10.8,41.9
+Compact,23.1975,21.4344,3.4551,13.5207,4.4586,6687,87.9,27,633,2652,30.0,42.4,94.9,602,11.1,44.4
+Planned,23.1975,21.4344,3.6072,13.6881,4.1391,6687,60.4,0,0,0,30.0,60.0,180.0,400,16.7,24.0

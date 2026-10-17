@@ -1,0 +1,58 @@
+feature_set,section,item,n,value,percent
+all12,pooled_confusion,reference urban -> predicted urban,,181,
+all12,pooled_confusion,reference urban -> predicted non-urban,,18,
+all12,pooled_confusion,reference non-urban -> predicted urban,,22,
+all12,pooled_confusion,reference non-urban -> predicted non-urban,,177,
+all12,stratum_predicted_urban,desert_bright,20,1,5.0
+all12,stratum_predicted_urban,desert_dark,109,14,12.8
+all12,stratum_predicted_urban,rock_mountain,30,0,0.0
+all12,stratum_predicted_urban,sabkha,10,2,20.0
+all12,stratum_predicted_urban,sea_deep,8,0,0.0
+all12,stratum_predicted_urban,sea_nearshore,8,0,0.0
+all12,stratum_predicted_urban,sea_shallow,8,0,0.0
+all12,stratum_predicted_urban,vegetation_garden,5,5,100.0
+all12,stratum_predicted_urban,water_aoi,1,0,0.0
+all12,zone_urban_recall,South,8,8,100.0
+all12,zone_urban_recall,City,157,142,90.4
+all12,zone_urban_recall,North-resorts,34,31,91.2
+all12,feature_importance,Elevation,,345.9714,19.06
+all12,feature_importance,SR_B1,,157.2307,8.66
+all12,feature_importance,BSI,,152.9701,8.43
+all12,feature_importance,NDBI,,148.6014,8.19
+all12,feature_importance,Slope,,145.4188,8.01
+all12,feature_importance,SR_B7,,135.4439,7.46
+all12,feature_importance,NDVI,,135.2351,7.45
+all12,feature_importance,SR_B5,,133.2361,7.34
+all12,feature_importance,SR_B4,,127.7924,7.04
+all12,feature_importance,SR_B3,,116.4996,6.42
+all12,feature_importance,MNDWI,,116.0022,6.39
+all12,feature_importance,SR_B2,,101.1026,5.57
+all12,out_of_bag_error,all samples (not spatial),398,0.0804,
+noElevation,pooled_confusion,reference urban -> predicted urban,,176,
+noElevation,pooled_confusion,reference urban -> predicted non-urban,,23,
+noElevation,pooled_confusion,reference non-urban -> predicted urban,,26,
+noElevation,pooled_confusion,reference non-urban -> predicted non-urban,,173,
+noElevation,stratum_predicted_urban,desert_bright,20,3,15.0
+noElevation,stratum_predicted_urban,desert_dark,109,18,16.5
+noElevation,stratum_predicted_urban,rock_mountain,30,0,0.0
+noElevation,stratum_predicted_urban,sabkha,10,1,10.0
+noElevation,stratum_predicted_urban,sea_deep,8,0,0.0
+noElevation,stratum_predicted_urban,sea_nearshore,8,0,0.0
+noElevation,stratum_predicted_urban,sea_shallow,8,0,0.0
+noElevation,stratum_predicted_urban,vegetation_garden,5,4,80.0
+noElevation,stratum_predicted_urban,water_aoi,1,0,0.0
+noElevation,zone_urban_recall,South,8,7,87.5
+noElevation,zone_urban_recall,City,157,140,89.2
+noElevation,zone_urban_recall,North-resorts,34,29,85.3
+noElevation,feature_importance,BSI,,285.717,11.99
+noElevation,feature_importance,Slope,,261.2294,10.96
+noElevation,feature_importance,NDBI,,255.3611,10.72
+noElevation,feature_importance,SR_B1,,243.6566,10.23
+noElevation,feature_importance,SR_B7,,222.44,9.34
+noElevation,feature_importance,NDVI,,199.3225,8.37
+noElevation,feature_importance,SR_B4,,192.2793,8.07
+noElevation,feature_importance,SR_B3,,190.6546,8.0
+noElevation,feature_importance,MNDWI,,186.8592,7.84
+noElevation,feature_importance,SR_B5,,181.2703,7.61
+noElevation,feature_importance,SR_B2,,163.9992,6.88
+noElevation,out_of_bag_error,all samples (not spatial),398,0.1055,

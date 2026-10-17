@@ -1,0 +1,8 @@
+section,item,pixels,count_x900_m2,count_x900_km2,pixelArea_m2,pixelArea_km2,pct_of_AOI
+area,urban,27616,24854400.0,24.8544,24869101.2,24.8691,24.036
+area,AOI,114896,103406400.0,103.4064,103468046.6,103.468,100.0
+ghsl_reference,GHSL 2000 building surface (sum of built_surface),,,2.0581,,,
+ghsl_reference,GHSL 2000 extent of cells with any building,,,14.82,,,
+ghsl_reference,GHSL 2005 building surface (sum of built_surface),,,2.3476,,,
+ghsl_reference,GHSL 2005 extent of cells with any building,,,16.36,,,
+ghsl_reference,GHSL 2000-2005 extent of persistent cells >= T_ghsl (0.2034),,,4.26,,,

@@ -1,0 +1,22 @@
+metric,T_otsu=0.1979,T_alt=0.3
+T_ghsl,0.1979,0.3
+T_s (deg),8.375,8.879
+qualifying GHSL cells (centre in AOI),619,373
+urban seeds,4117,2286
+GHSL cells contributing seeds,610,370
+clusters (8-connected),71,58
+clusters >= 10 px,16,14
+largest cluster (% of seeds),64.0,23.6
+1-km blocks with seeds,39,27
+1-km blocks with GHSL built-up,91,91
+block retention vs Otsu (%),100.0,69.2
+South: share of GHSL built-up pixels (%),15.1,15.1
+South: urban seeds,40,8
+South: share of urban seeds (%),1.0,0.3
+City: share of GHSL built-up pixels (%),58.0,58.0
+City: urban seeds,3791,2119
+City: share of urban seeds (%),92.1,92.7
+North-resorts: share of GHSL built-up pixels (%),26.9,26.9
+North-resorts: urban seeds,286,159
+North-resorts: share of urban seeds (%),6.9,7.0
+selected,yes,no

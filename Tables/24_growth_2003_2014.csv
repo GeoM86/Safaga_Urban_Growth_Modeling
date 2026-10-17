@@ -1,0 +1,15 @@
+item,total,civilian
+"urban 2003 (frozen), total / civilian (km2)",11.8512,10.782
+"urban 2014 (frozen), total / civilian (km2)",15.9381,12.681
+"R03 roads, total / civilian (km2)",0.486,0.4743
+"R14 roads, total / civilian (km2)",0.7407,0.6597
+"raw growth U14 AND NOT U03, total / civilian (km2)",8.1999,5.9985
+"  of which R14 road pixels, total / civilian (km2)",0.5643,0.486
+"growth U14 AND NOT U03 AND NOT R14, total / civilian (km2)",7.6356,5.5125
+"growth pixels, total / civilian",8484,6125
+"persistence pixels (U03 AND NOT U14), excluded (km2)",4.113,4.0995
+"calibration domain (civilian, not U03, not R14) (km2)",,85.2237
+growth share of the calibration domain (%),,6.47
+"growth South, total / civilian (km2)",1.1673,1.1673
+"growth City, total / civilian (km2)",2.421,2.421
+"growth North-resorts, total / civilian (km2)",4.0473,1.9242

@@ -1,0 +1,10 @@
+metric,all12_mean,all12_sd,all12_pooled,noElevation_mean,noElevation_sd,noElevation_pooled,difference_noElevation_minus_all12
+OA,0.9,0.0411,0.8995,0.8776,0.0692,0.8769,-0.0224
+Kappa,0.8002,0.0822,0.799,0.7554,0.1385,0.7538,-0.0448
+Precision,0.8938,0.0463,0.8916,0.8721,0.0572,0.8713,-0.0217
+Recall,0.9096,0.0677,0.9095,0.8846,0.1206,0.8844,-0.025
+F1,0.9003,0.0435,0.9005,0.8754,0.0795,0.8778,-0.0248
+IoU,0.8209,0.0719,0.819,0.7851,0.1178,0.7822,-0.0358
+urban_F1_drop,0.0248,,,,,,
+rule,drop <= 0.03: drop Elevation; drop > 0.03: keep Elevation and report as limitation,,,,,,
+decision,the final model drops Elevation (11 features),,,,,,

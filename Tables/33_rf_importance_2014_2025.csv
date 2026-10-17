@@ -1,0 +1,6 @@
+driver,perm_auc_decrease_mean,perm_auc_decrease_sd,impurity_importance_final
+slope,0.1139,0.0177,0.2603
+dist_urban_2014,0.0904,0.0268,0.2167
+dist_port,0.052,0.0139,0.1963
+dist_coast,0.0215,0.0038,0.1713
+dist_roads_2014,0.0085,0.0034,0.1553

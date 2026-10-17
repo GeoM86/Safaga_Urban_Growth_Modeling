@@ -1,0 +1,35 @@
+metric,value,unit
+collection,LANDSAT/LC08/C02/T1_L2,
+date_window,2014-06-01 to 2014-11-01 (end exclusive),
+aoi_pixels,114896,pixels (centre inside AOI)
+n_scenes,20,scenes
+n_dates,10,dates
+native_grid_check,PASS,20 scenes x 8 bands
+scenes_Jun,4,scenes
+dates_Jun,2,dates
+scenes_Jul,4,scenes
+dates_Jul,2,dates
+scenes_Aug,4,scenes
+dates_Aug,2,dates
+scenes_Sep,4,scenes
+dates_Sep,2,dates
+scenes_Oct,4,scenes
+dates_Oct,2,dates
+clear_obs_dates_min,8,observations
+clear_obs_dates_mean,9.958,observations
+clear_obs_dates_max,10,observations
+clear_obs_dates_lt3_pixels,0,pixels
+clear_obs_dates_lt3_pct,0.000,%
+clear_obs_dates_hist_8,7,pixels
+clear_obs_dates_hist_9,4789,pixels
+clear_obs_dates_hist_10,110100,pixels
+clear_obs_scenes_min,16,observations
+clear_obs_scenes_mean,19.868,observations
+clear_obs_scenes_max,20,observations
+clear_obs_scenes_lt3_pixels,0,pixels
+clear_obs_scenes_lt3_pct,0.000,%
+clear_obs_scenes_hist_16,7,pixels
+clear_obs_scenes_hist_17,30,pixels
+clear_obs_scenes_hist_18,4759,pixels
+clear_obs_scenes_hist_19,5558,pixels
+clear_obs_scenes_hist_20,104542,pixels

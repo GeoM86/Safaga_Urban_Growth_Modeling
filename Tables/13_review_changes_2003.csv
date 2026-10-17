@@ -1,0 +1,129 @@
+code,source,id,x,y,previous,review,action,new_class,selection
+C001,step5_urban,6,594330.0,2968680.0,U,U,kept (confirmed),1,low_ghsl
+C002,grey_plain,9,592800.0,2959380.0,N,N,unchanged,0,east_strip
+C003,step5_urban,30,592800.0,2963940.0,U,X,removed (X),,low_ghsl
+C004,step5_urban,166,593070.0,2956890.0,U,U,kept (confirmed),1,east_strip
+C005,step5_urban,107,594480.0,2958930.0,U,X,removed (X),,low_ghsl
+C006,step5_urban,171,592830.0,2956770.0,U,X,removed (X),,east_strip
+C007,grey_plain,16,592500.0,2959080.0,N,N,unchanged,0,east_strip
+C008,grey_plain,15,592200.0,2959080.0,N,N,unchanged,0,east_strip
+C009,step5_urban,143,593130.0,2958120.0,U,U,kept (confirmed),1,east_strip
+C010,step5_urban,158,593160.0,2957070.0,U,X,removed (X),,east_strip
+C011,grey_plain,7,592200.0,2959380.0,N,N,unchanged,0,east_strip
+C012,step5_urban,67,594060.0,2960130.0,U,X,removed (X),,low_ghsl
+C013,step5_urban,142,593040.0,2958120.0,U,U,kept (confirmed),1,east_strip
+C014,grey_plain,55,592500.0,2956380.0,N,X,removed (X),,east_strip
+C015,step5_urban,144,592920.0,2958090.0,U,X,removed (X),,east_strip
+C016,step5_urban,131,592890.0,2958330.0,U,X,removed (X),,east_strip
+C017,step5_urban,196,592710.0,2953110.0,U,X,removed (X),,low_ghsl
+C018,grey_plain,56,592500.0,2956080.0,N,X,removed (X),,east_strip
+C019,grey_plain,51,592200.0,2956980.0,N,N,unchanged,0,east_strip
+C020,step5_urban,186,592950.0,2956440.0,U,U,kept (confirmed),1,east_strip
+C021,step5_urban,194,593190.0,2953380.0,U,X,removed (X),,low_ghsl
+C022,step5_urban,157,593640.0,2957130.0,U,X,removed (X),,low_ghsl
+C023,step5_urban,74,593940.0,2960100.0,U,X,removed (X),,low_ghsl
+C024,step5_urban,170,593220.0,2956800.0,U,U,kept (confirmed),1,east_strip
+C025,step5_urban,190,592260.0,2956350.0,U,X,removed (X),,east_strip+low_ghsl
+C026,step5_urban,145,593760.0,2958060.0,U,X,removed (X),,low_ghsl
+C027,step5_urban,52,591360.0,2960340.0,U,X,removed (X),,low_ghsl
+C028,grey_plain,48,592500.0,2957280.0,N,N,unchanged,0,east_strip
+C029,step5_urban,179,593100.0,2956590.0,U,U,kept (confirmed),1,east_strip
+C030,step5_desert_dark,250,592410.0,2957340.0,N,N,kept (confirmed),0,east_strip
+C031,step5_urban,125,592560.0,2958510.0,U,X,removed (X),,east_strip+low_ghsl
+C032,step5_urban,25,593460.0,2964330.0,U,X,removed (X),,low_ghsl
+C033,step5_urban,121,592740.0,2958570.0,U,X,removed (X),,east_strip+low_ghsl
+C034,step5_urban,198,593160.0,2953110.0,U,U,kept (confirmed),1,low_ghsl
+C035,step5_urban,129,592620.0,2958420.0,U,X,removed (X),,east_strip
+C036,step5_desert_dark,248,592230.0,2957370.0,N,N,kept (confirmed),0,east_strip
+C037,step5_urban,148,592770.0,2957970.0,U,X,removed (X),,east_strip
+C038,step5_urban,184,592710.0,2956470.0,U,X,removed (X),,east_strip
+C039,grey_plain,52,592500.0,2956980.0,N,N,unchanged,0,east_strip
+C040,step5_urban,136,593190.0,2958240.0,U,U,kept (confirmed),1,east_strip
+C041,step5_urban,92,593670.0,2959770.0,U,U,kept (confirmed),1,low_ghsl
+C042,step5_urban,127,592980.0,2958450.0,U,X,removed (X),,east_strip
+C043,step5_urban,54,593790.0,2960340.0,U,U,kept (confirmed),1,low_ghsl
+C044,step5_urban,147,592890.0,2958000.0,U,X,removed (X),,east_strip
+C045,step5_urban,167,593190.0,2956890.0,U,U,kept (confirmed),1,east_strip
+C046,grey_plain,23,592500.0,2958780.0,N,N,unchanged,0,east_strip
+C047,step5_urban,139,593250.0,2958150.0,U,U,kept (confirmed),1,east_strip
+C048,grey_plain,17,592800.0,2959080.0,N,N,unchanged,0,east_strip
+C049,grey_plain,57,592800.0,2956080.0,X,X,removed (X),,east_strip
+C050,step5_urban,133,593010.0,2958300.0,U,U,kept (confirmed),1,east_strip
+C051,step5_urban,178,592860.0,2956590.0,U,U,kept (confirmed),1,east_strip
+C052,step5_urban,149,592980.0,2957970.0,U,X,removed (X),,east_strip
+C053,step5_urban,172,593010.0,2956740.0,U,U,kept (confirmed),1,east_strip
+C054,grey_plain,35,592200.0,2958180.0,N,N,unchanged,0,east_strip
+C055,step5_urban,95,593790.0,2959290.0,U,X,removed (X),,low_ghsl
+C056,step5_urban,191,592950.0,2956260.0,U,U,kept (confirmed),1,east_strip
+C057,step5_desert_dark,253,592410.0,2957040.0,N,N,kept (confirmed),0,east_strip
+C058,step5_urban,122,592980.0,2958570.0,U,U,kept (confirmed),1,east_strip
+C059,step5_urban,87,593790.0,2959920.0,U,N,removed (contradicted),,low_ghsl
+C060,step5_urban,78,592890.0,2960010.0,U,U,kept (confirmed),1,low_ghsl
+C061,step5_urban,123,592890.0,2958540.0,U,X,removed (X),,east_strip
+C062,step5_urban,40,593610.0,2960730.0,U,U,kept (confirmed),1,low_ghsl
+C063,step5_urban,164,593280.0,2956920.0,U,U,kept (confirmed),1,east_strip
+C064,grey_plain,46,592800.0,2957580.0,N,N,unchanged,0,east_strip
+C065,step5_urban,31,592920.0,2963850.0,U,X,removed (X),,low_ghsl
+C066,step5_urban,176,592950.0,2956620.0,U,U,kept (confirmed),1,east_strip
+C067,step5_urban,187,592830.0,2956380.0,U,U,kept (confirmed),1,east_strip
+C068,step5_urban,138,592920.0,2958180.0,U,X,removed (X),,east_strip
+C069,step5_urban,34,593010.0,2963280.0,U,X,removed (X),,low_ghsl
+C070,step5_urban,150,593220.0,2957970.0,U,X,removed (X),,east_strip+low_ghsl
+C071,grey_plain,8,592500.0,2959380.0,N,N,unchanged,0,east_strip
+C072,step5_urban,126,592860.0,2958450.0,U,X,removed (X),,east_strip
+C073,step5_urban,168,592800.0,2956860.0,U,X,removed (X),,east_strip
+C074,step5_urban,155,593550.0,2957670.0,U,X,removed (X),,low_ghsl
+C075,step5_urban,188,593040.0,2956380.0,U,U,kept (confirmed),1,east_strip
+C076,step5_urban,189,593160.0,2956380.0,U,U,kept (confirmed),1,east_strip
+C077,step5_urban,47,593700.0,2960430.0,U,U,kept (confirmed),1,low_ghsl
+C078,step5_urban,161,593130.0,2956980.0,U,X,removed (X),,east_strip
+C079,step5_urban,3,594360.0,2968770.0,U,U,kept (confirmed),1,low_ghsl
+C080,step5_urban,101,594210.0,2959080.0,U,X,removed (X),,low_ghsl
+C081,step5_urban,93,593850.0,2959740.0,U,N,removed (contradicted),,low_ghsl
+C082,step5_urban,141,592770.0,2958120.0,U,X,removed (X),,east_strip+low_ghsl
+C083,grey_plain,54,592500.0,2956680.0,N,X,removed (X),,east_strip
+C084,step5_urban,192,593100.0,2955540.0,U,X,removed (X),,low_ghsl
+C085,step5_urban,156,593040.0,2957130.0,U,X,removed (X),,east_strip+low_ghsl
+C086,grey_plain,44,592200.0,2957580.0,N,N,unchanged,0,east_strip
+C087,step5_urban,63,592470.0,2960190.0,U,U,kept (confirmed),1,low_ghsl
+C088,step5_urban,97,593580.0,2959170.0,U,U,kept (confirmed),1,low_ghsl
+C089,grey_plain,31,592200.0,2958480.0,N,N,unchanged,0,east_strip
+C090,step5_urban,103,593640.0,2958990.0,U,X,removed (X),,low_ghsl
+C091,step5_urban,2,594270.0,2968830.0,U,X,removed (X),,low_ghsl
+C092,step5_urban,160,593010.0,2957040.0,U,X,removed (X),,east_strip
+C093,grey_plain,45,592500.0,2957580.0,N,N,unchanged,0,east_strip
+C094,step5_urban,51,594000.0,2960370.0,U,U,kept (confirmed),1,low_ghsl
+C095,step5_urban,174,592860.0,2956680.0,U,X,removed (X),,east_strip
+C096,step5_urban,120,592500.0,2958600.0,U,N,removed (contradicted),,east_strip
+C097,step5_urban,8,594180.0,2968620.0,U,X,removed (X),,low_ghsl
+C098,step5_urban,1,592500.0,2969640.0,U,N,removed (contradicted),,low_ghsl
+C099,step5_urban,94,593670.0,2959680.0,U,U,kept (confirmed),1,low_ghsl
+C100,step5_urban,128,592530.0,2958420.0,U,X,removed (X),,east_strip+low_ghsl
+C101,step5_urban,180,593190.0,2956560.0,U,U,kept (confirmed),1,east_strip
+C102,step5_urban,197,592800.0,2953110.0,U,X,removed (X),,low_ghsl
+C103,step5_urban,85,593490.0,2959920.0,U,U,kept (confirmed),1,low_ghsl
+C104,step5_urban,64,592140.0,2960160.0,U,X,removed (X),,low_ghsl
+C105,grey_plain,22,592200.0,2958780.0,N,N,unchanged,0,east_strip
+C106,step5_urban,169,592890.0,2956860.0,U,X,removed (X),,east_strip
+C107,step5_urban,183,592560.0,2956470.0,U,X,removed (X),,east_strip
+C108,grey_plain,36,592500.0,2958180.0,N,X,removed (X),,east_strip
+C109,step5_urban,185,593100.0,2956470.0,U,U,kept (confirmed),1,east_strip
+C110,step5_urban,37,593490.0,2961240.0,U,X,removed (X),,low_ghsl
+C111,grey_plain,53,592800.0,2956980.0,N,X,removed (X),,east_strip
+C112,grey_plain,49,592800.0,2957280.0,N,N,unchanged,0,east_strip
+C113,step5_urban,9,592530.0,2968050.0,U,N,removed (contradicted),,low_ghsl
+C114,step5_urban,109,594030.0,2958870.0,U,U,kept (confirmed),1,low_ghsl
+C115,step5_urban,62,593190.0,2960220.0,U,U,kept (confirmed),1,low_ghsl
+C116,step5_urban,182,592860.0,2956500.0,U,U,kept (confirmed),1,east_strip
+C117,step5_urban,177,593280.0,2956620.0,U,U,kept (confirmed),1,east_strip+low_ghsl
+C118,grey_plain,39,592200.0,2957880.0,N,N,unchanged,0,east_strip
+C119,step5_urban,79,593700.0,2960010.0,U,N,removed (contradicted),,low_ghsl
+C120,step5_urban,175,592770.0,2956650.0,U,U,kept (confirmed),1,east_strip
+C121,grey_plain,41,592800.0,2957880.0,N,X,removed (X),,east_strip
+C122,grey_plain,40,592500.0,2957880.0,N,X,removed (X),,east_strip
+C123,step5_urban,119,592320.0,2958600.0,U,N,removed (contradicted),,east_strip
+C124,step5_urban,19,593820.0,2964600.0,U,X,removed (X),,low_ghsl
+C125,step5_urban,163,592980.0,2956920.0,U,U,kept (confirmed),1,east_strip
+C126,step5_urban,116,592890.0,2958630.0,U,N,removed (contradicted),,east_strip
+C127,step5_urban,132,593130.0,2958330.0,U,U,kept (confirmed),1,east_strip
+C128,grey_plain,24,592800.0,2958780.0,N,N,unchanged,0,east_strip

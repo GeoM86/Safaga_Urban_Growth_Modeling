@@ -1,0 +1,33 @@
+item,value
+model,"2014, A3b pipeline (CLAUDE.md consistency rule)"
+features,"SR_B1, SR_B2, SR_B3, SR_B4, SR_B5, SR_B7, NDVI, NDBI, MNDWI, BSI, Slope"
+classifier,"smileRandomForest {'numberOfTrees': 700, 'minLeafPopulation': 2, 'bagFraction': 0.7, 'seed': 42}"
+review labels U / N / X,51 / 66 / 64
+Step 20 samples removed by the review,71
+grey-plain points dropped (< 90 m),3
+reviewed samples urban / non-urban,141 / 305
+balanced training samples urban / non-urban,141 / 141
+"CV OA mean +/- SD (reviewed samples, n = 446)",0.8480 +/- 0.0575
+"CV Kappa mean +/- SD (reviewed samples, n = 446)",0.6655 +/- 0.1154
+"CV Precision mean +/- SD (reviewed samples, n = 446)",0.7534 +/- 0.1600
+"CV Recall mean +/- SD (reviewed samples, n = 446)",0.8303 +/- 0.0805
+"CV F1 mean +/- SD (reviewed samples, n = 446)",0.7762 +/- 0.0777
+"CV IoU mean +/- SD (reviewed samples, n = 446)",0.6394 +/- 0.1013
+commission desert_bright (%),4.5
+commission desert_dark (%),15.7
+commission gravel_plain (%),8.5
+commission grey_plain (%),25.0
+commission rock_mountain (%),0.0
+commission sabkha (%),17.4
+commission sea_deep (%),0.0
+commission sea_nearshore (%),0.0
+commission sea_shallow (%),0.0
+commission vegetation_garden (%),35.3
+commission water_aoi (%),0.0
+urban recall South,4/6
+urban recall City,91/106
+urban recall North-resorts,21/29
+urban 2014 (km2),15.9381
+candidate false alarms (km2; sanity),1.8378
+garden candidates mapped urban,15/84
+status,provisional; frozen only after the author's approval
