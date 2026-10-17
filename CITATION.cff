@@ -1,13 +1,11 @@
-# TODO before publishing: complete the author's family name, ORCID (optional), university / faculty /
-# department, supervisors and the repository URL; then check the file at https://citation-file-format.github.io
 cff-version: 1.2.0
 message: "If you use this code or documentation, please cite it as below."
 title: "Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt (2003-2035): code and documentation"
 type: software
 authors:
   - given-names: "Mohamed"
-    family-names: "FAMILY-NAME"
-    affiliation: "UNIVERSITY - FACULTY - DEPARTMENT"
+    family-names: "Abdelraheem"
+    affiliation: "Department of Geography and Geographic Information Systems, Faculty of Arts, Qena University"
 version: "1.0.0"
 date-released: "2026-10-16"
 keywords:
@@ -33,7 +31,11 @@ preferred-citation:
   title: "Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt"
   authors:
     - given-names: "Mohamed"
-      family-names: "FAMILY-NAME"
+      family-names: "Abdelraheem"
+      affiliation: "Department of Geography and Geographic Information Systems, Faculty of Arts, Qena University"
+  department: "Department of Geography and Geographic Information Systems, Faculty of Arts"
   institution:
-    name: "UNIVERSITY"
+    name: "Qena University"
+    city: "Qena"
+    country: "EG"
   year: 2026
