@@ -1,0 +1,4 @@
+year,civilian_urban_px_terrain_ring,road_layer_px,urban_on_road_px,removed_px,removed_on_road_px,removed_within_45m_px,removed_km2,removed_pct,urban_after_px,urban_after_km2
+2003,10887,438,425,678,422,256,0.6102,6.2,10209,9.1881
+2014,12439,642,552,807,546,261,0.7263,6.5,11632,10.4688
+2025,15041,577,566,828,563,265,0.7452,5.5,14213,12.7917

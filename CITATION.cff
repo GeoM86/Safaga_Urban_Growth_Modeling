@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this code or documentation, please cite it as below."
-title: "Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt (2003-2035): code and documentation"
+title: "Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt (2003-2045): code and documentation"
 type: software
 authors:
   - given-names: "Mohamed"
     family-names: "Abdelraheem"
     affiliation: "Department of Geography and Geographic Information Systems, Faculty of Arts, Qena University"
-version: "1.0.0"
-date-released: "2026-10-16"
+version: "1.1.0"
+date-released: "2026-11-26"
 keywords:
   - urban growth
   - Random Forest
@@ -15,6 +15,8 @@ keywords:
   - RF-CA
   - Landsat
   - Google Earth Engine
+  - Google Colab
+  - geology
   - Safaga
   - Red Sea
   - Egypt
@@ -22,8 +24,9 @@ abstract: >-
   Code and documentation of the urban growth modeling chapter of an MSc thesis on Safaga City (Red Sea, Egypt):
   30 m urban maps for 2003, 2014 and 2025 from Landsat in Google Earth Engine (Random Forest, spatial
   cross-validation, blind expert review), a hybrid Random Forest - Cellular Automata (RF-CA) growth model calibrated
-  on 2003-2014 and validated against the observed 2025 map, recalibration on 2014-2025 and three 2035 scenarios
-  (business as usual, compact and planned growth).
+  on 2003-2014 and validated against the observed 2025 map, recalibration on 2014-2025, terrain and geological drivers (SRTM elevation, TPI, distance to wadi zones,
+  rock-unit groups), and three scenarios (business as usual, compact and planned growth) to 2035 and 2045, run in
+  Google Colab.
 repository-code: "https://github.com/GeoM86/Safaga_Urban_Growth_Modeling"
 preferred-citation:
   type: thesis

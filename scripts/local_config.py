@@ -29,3 +29,13 @@ def restricted_boxes():
     if not boxes or any(len(b) != 4 for b in boxes):
         raise SystemExit("\n[STOP] local/restricted_area.json: each box must be [xmin, xmax, ymin, ymax].")
     return tuple(tuple(float(v) for v in b) for b in boxes)
+
+
+def protect_boxes_km():
+    """Boxes (km, EPSG:32636) of the compact built-up facility in the north-west that the display clean-up keeps
+    (Steps 41-51). They lie next to the internal mask, so they are read from the same local file:
+    local/restricted_area.json -> "protect_boxes_km": [[xmin, xmax, ymin, ymax], ...]. Missing key -> no protection."""
+    if not LOCAL_FILE.exists():
+        return []
+    boxes = json.loads(LOCAL_FILE.read_text(encoding="utf-8")).get("protect_boxes_km", [])
+    return [tuple(float(v) for v in b) for b in boxes]

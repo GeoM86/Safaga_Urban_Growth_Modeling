@@ -56,6 +56,9 @@
 | Pontius, R. G., Jr., Huffaker, D., & Denman, K. (2004). Useful techniques of validation for spatially explicit land-change models. *Ecological Modelling, 179*(4), 445–461. https://doi.org/10.1016/j.ecolmodel.2004.05.010 | التطابق متعدد الدقات ودقة التعادل | ✅ |
 | Pontius, R. G., Jr., et al. (2008). Comparing the input, output, and validation maps for several models of land change. *The Annals of Regional Science, 42*(1), 11–37. https://doi.org/10.1007/s00168-007-0138-2 | مؤشر FoM | ✅ (تُنقل قيم FoM من جدول الورقة قبل الاقتباس) |
 | Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns, 4*(9), 100804. https://doi.org/10.1016/j.patter.2023.100804 | منع تسرب البيانات | ✅ |
+| De Reu, J., et al. (2013). Application of the topographic position index to heterogeneous landscapes. *Geomorphology, 186*, 39–49. https://doi.org/10.1016/j.geomorph.2012.12.015 | محرك TPI (الخطوة 63) | ✅ |
+| Snyder, J. P. (1987). *Map projections: A working manual* (USGS Professional Paper 1395). https://doi.org/10.3133/pp1395 | تحويل UTM العكسي في نقل الخريطة الجيولوجية (63a) | ✅ |
+| Bisong, E. (2019). *Building machine learning and deep learning models on Google Cloud Platform*. Apress. https://doi.org/10.1007/978-1-4842-4470-8 | بيئة Google Colab | ✅ |
 
 ## التشريع
 

@@ -1,0 +1,5 @@
+channel,band,lo_p2,hi_p98,n_pooled_pixels
+R,SR_B3,0.133420,0.382450,344688
+G,SR_B2,0.110832,0.305065,344688
+B,SR_B1,0.079465,0.213105,344688
+method,"8-bit = round(1 + 254 * clip((v - lo) / (hi - lo), 0, 1)); 0 = NoData outside the AOI; percentiles: numpy linear, AOI pixels of the 2003, 2014 and 2025 composites pooled",,,

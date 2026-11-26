@@ -1,0 +1,5 @@
+candidate,role,n_scenes,n_dates,first_date,last_date,dates_ge90_clear,C1,clear_obs_min,clear_obs_mean,clear_obs_max,C2,C3_automatic,C3_visual,C4
+L5_2003,2003 base,13,7,2003-06-23,2003-10-13,6,PASS,5,6.73,7,PASS,PASS,pending (author),PASS
+L7_2003,2003 fallback (SLC-on),16,8,2003-01-06,2003-04-28,7,PASS,1,7.11,8,FAIL,PASS,pending (author),PASS
+L8_2014,2014,20,10,2014-06-05,2014-10-27,10,PASS,8,9.96,10,PASS,PASS,pending (author),PASS
+L89_2025,2025,38,19,2025-06-03,2025-10-25,19,PASS,17,19.0,19,PASS,PASS,pending (author),PASS

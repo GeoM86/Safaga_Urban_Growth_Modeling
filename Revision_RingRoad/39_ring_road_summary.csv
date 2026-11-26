@@ -1,0 +1,14 @@
+item,original (no rule),terrain rule (Step 38),terrain + ring-road rule (Step 39)
+civilian urban 2003 / 2014 / 2025 (km2),10.78 / 12.68 / 15.42,10.22 / 11.60 / 14.98,9.80 / 11.20 / 13.54
+terrain-mask commission 2003 / 2014 / 2025 (km2),0.00 / 0.00 / 0.00,0.57 / 1.08 / 0.44,0.98 / 1.49 / 1.88
+growth 2003-2014 (px / km2),6125 / 5.51,5265 / 4.74,4978 / 4.48
+growth 2014-2025 (px / km2),7356 / 6.62,7128 / 6.42,5773 / 5.20
+RF AUC 2003-2014 / 2014-2025,0.790 / 0.846,0.831 / 0.863,0.856 / 0.892
+"CA calibration: selected (N, alpha, eps) FoM; P_RF only","(3, 0.0, 0.0) 0.2720; 0.2738","(3, 0.0, 0.0) 0.2866; 0.3051","(7, 0.5, 0.0) 0.2860; 0.2855"
+validation 2025 FoM RF-CA / P_RF only,0.217 / 0.168,0.223 / 0.191,0.254 / 0.189
+validation 2025 FoM without west junction,0.237,0.245,0.254
+quantity / allocation disagreement (%),1.40 / 7.92,2.03 / 6.31,0.86 / 5.90
+"recalibration: selected (N, alpha, eps) FoM; P_RF only","(5, 0.0, 0.0) 0.2903; 0.3409","(5, 0.0, 0.0) 0.2869; 0.3403","(7, 0.0, 0.0) 0.3036; 0.3197"
+demand 2025-2035 (px),6687,6480,5248
+"2035 civilian urban, all scenarios (km2)",21.43,20.81,18.26
+"BAU growth in wadi / flood zone (px, % of demand)",2512 (37.6%),2454 (37.9%),2016 (38.4%)

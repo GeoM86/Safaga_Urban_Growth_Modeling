@@ -1,0 +1,44 @@
+
+=== M0: drivers 5 + []
+  [RF 2003-2014] samples: growth 5263 -> 1378 | no growth 90121 -> 7685 -> 1378; 126 blocks; AUC 0.831 +/- 0.024; F1 0.768 +/- 0.011
+  [CA 2003-2014] CA selected N 3 alpha 0.0 eps 0.0 FoM 0.2866 (H 2332 M 2933 FA 2873); P_RF only 0.3051
+  validation 2025 FoM RF-CA 0.2234; P_RF only 0.1915; without junction 0.2448
+  [RF 2014-2025] samples: growth 7128 -> 1519 | no growth 86834 -> 7428 -> 1519; 126 blocks; AUC 0.863 +/- 0.022; F1 0.797 +/- 0.032
+  [CA 2014-2025] CA selected N 5 alpha 0.0 eps 0.0 FoM 0.2869 (H 3169 M 3959 FA 3918); P_RF only 0.3403
+  2035 civilian km2: BAU 20.81, Compact 20.81, Planned 20.81 | 2045: BAU 26.64, Compact 26.64, Planned 26.64
+
+=== M1: drivers 5 + ['elevation', 'tpi', 'dist_wadi']
+  [RF 2003-2014] samples: growth 5263 -> 1378 | no growth 90121 -> 7685 -> 1378; 126 blocks; AUC 0.832 +/- 0.020; F1 0.771 +/- 0.010
+  [CA 2003-2014] CA selected N 3 alpha 0.0 eps 0.0 FoM 0.2869 (H 2334 M 2931 FA 2871); P_RF only 0.3249
+  validation 2025 FoM RF-CA 0.2253; P_RF only 0.1980; without junction 0.2488
+  [RF 2014-2025] samples: growth 7128 -> 1519 | no growth 86834 -> 7428 -> 1519; 126 blocks; AUC 0.870 +/- 0.018; F1 0.808 +/- 0.028
+  [CA 2014-2025] CA selected N 5 alpha 0.0 eps 0.0 FoM 0.2910 (H 3204 M 3924 FA 3884); P_RF only 0.3648
+  2035 civilian km2: BAU 20.81, Compact 20.81, Planned 20.81 | 2045: BAU 26.64, Compact 26.64, Planned 26.64
+
+ADOPTION (pre-registered, post-validation): candidates {'M1': 0.22527527031048508}; adopted M1
+
+=== M0: drivers 5 + []
+  [RF 2003-2014] samples: growth 5263 -> 1378 | no growth 90121 -> 7685 -> 1378; 126 blocks; AUC 0.831 +/- 0.024; F1 0.768 +/- 0.011
+  [CA 2003-2014] CA selected N 3 alpha 0.0 eps 0.0 FoM 0.2866 (H 2332 M 2933 FA 2873); P_RF only 0.3051
+  validation 2025 FoM RF-CA 0.2234; P_RF only 0.1915; without junction 0.2448
+  [RF 2014-2025] samples: growth 7128 -> 1519 | no growth 86834 -> 7428 -> 1519; 126 blocks; AUC 0.863 +/- 0.022; F1 0.797 +/- 0.032
+  [CA 2014-2025] CA selected N 5 alpha 0.0 eps 0.0 FoM 0.2869 (H 3169 M 3959 FA 3918); P_RF only 0.3403
+  2035 civilian km2: BAU 20.81, Compact 20.81, Planned 20.81 | 2045: BAU 26.64, Compact 26.64, Planned 26.64
+
+=== M1: drivers 5 + ['elevation', 'tpi', 'dist_wadi']
+  [RF 2003-2014] samples: growth 5263 -> 1378 | no growth 90121 -> 7685 -> 1378; 126 blocks; AUC 0.832 +/- 0.020; F1 0.771 +/- 0.010
+  [CA 2003-2014] CA selected N 3 alpha 0.0 eps 0.0 FoM 0.2869 (H 2334 M 2931 FA 2871); P_RF only 0.3249
+  validation 2025 FoM RF-CA 0.2253; P_RF only 0.1980; without junction 0.2488
+  [RF 2014-2025] samples: growth 7128 -> 1519 | no growth 86834 -> 7428 -> 1519; 126 blocks; AUC 0.870 +/- 0.018; F1 0.808 +/- 0.028
+  [CA 2014-2025] CA selected N 5 alpha 0.0 eps 0.0 FoM 0.2910 (H 3204 M 3924 FA 3884); P_RF only 0.3648
+  2035 civilian km2: BAU 20.81, Compact 20.81, Planned 20.81 | 2045: BAU 26.64, Compact 26.64, Planned 26.64
+
+=== M2: drivers 5 + ['elevation', 'tpi', 'dist_wadi', 'geo_G1_coastal', 'geo_G2_wadi', 'geo_G3_sedimentary', 'geo_G4_basement']
+  [RF 2003-2014] samples: growth 5263 -> 1378 | no growth 90121 -> 7685 -> 1378; 126 blocks; AUC 0.833 +/- 0.018; F1 0.772 +/- 0.008
+  [CA 2003-2014] CA selected N 7 alpha 0.0 eps 0.0 FoM 0.2855 (H 2329 M 2936 FA 2892); P_RF only 0.3253
+  validation 2025 FoM RF-CA 0.2285; P_RF only 0.1998; without junction 0.2588
+  [RF 2014-2025] samples: growth 7128 -> 1519 | no growth 86834 -> 7428 -> 1519; 126 blocks; AUC 0.873 +/- 0.017; F1 0.810 +/- 0.025
+  [CA 2014-2025] CA selected N 5 alpha 0.0 eps 0.0 FoM 0.2907 (H 3201 M 3927 FA 3883); P_RF only 0.3725
+  2035 civilian km2: BAU 20.81, Compact 20.81, Planned 20.81 | 2045: BAU 26.64, Compact 26.64, Planned 26.64
+
+ADOPTION (pre-registered, post-validation): candidates {'M1': 0.22527527031048508, 'M2': 0.22847780756627942}; adopted M2

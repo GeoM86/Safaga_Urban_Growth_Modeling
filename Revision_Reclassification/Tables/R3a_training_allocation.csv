@@ -1,0 +1,37 @@
+year,stratum,stratum_name,eligible_pixels,quota,selected,shortfall
+2003,W,water,32357,20,20,0
+2003,Q,phosphate quay,379,30,30,0
+2003,RB,ring-road box,9106,40,40,0
+2003,GP,grey plain,9611,40,40,0
+2003,KC,known commission (roads / clean-up),1647,40,40,0
+2003,TR,terrain (massifs + low hills),27472,40,40,0
+2003,VG,vegetation,238,40,40,0
+2003,SB,sabkha / coastal flat,7915,40,40,0
+2003,US,old urban South,1440,90,90,0
+2003,UC,old urban City,3326,270,270,0
+2003,UN,old urban North-resorts,209,90,41,49
+2003,OT,other,45836,110,110,0
+2014,W,water,13549,20,20,0
+2014,Q,phosphate quay,380,30,30,0
+2014,RB,ring-road box,9106,40,40,0
+2014,GP,grey plain,9611,40,40,0
+2014,KC,known commission (roads / clean-up),1861,40,40,0
+2014,TR,terrain (massifs + low hills),27425,40,40,0
+2014,VG,vegetation,725,40,40,0
+2014,SB,sabkha / coastal flat,9518,40,40,0
+2014,US,old urban South,1121,90,90,0
+2014,UC,old urban City,3585,270,270,0
+2014,UN,old urban North-resorts,411,90,87,3
+2014,OT,other,43429,110,110,0
+2025,W,water,13070,20,20,0
+2025,Q,phosphate quay,381,30,30,0
+2025,RB,ring-road box,9106,40,40,0
+2025,GP,grey plain,9611,40,40,0
+2025,KC,known commission (roads / clean-up),2021,40,40,0
+2025,TR,terrain (massifs + low hills),27501,40,40,0
+2025,VG,vegetation,1084,40,40,0
+2025,SB,sabkha / coastal flat,9252,40,40,0
+2025,US,old urban South,1806,90,90,0
+2025,UC,old urban City,5087,270,270,0
+2025,UN,old urban North-resorts,525,90,90,0
+2025,OT,other,40784,110,110,0

@@ -1,0 +1,6 @@
+driver,dist_urban,dist_roads,dist_coast,slope,dist_port
+dist_urban,1.0,0.694,0.591,0.328,0.414
+dist_roads,0.694,1.0,0.542,0.247,0.288
+dist_coast,0.591,0.542,1.0,0.224,0.237
+slope,0.328,0.247,0.224,1.0,-0.102
+dist_port,0.414,0.288,0.237,-0.102,1.0

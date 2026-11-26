@@ -1,0 +1,55 @@
+{
+ "ind35": {
+  "BAU": {
+   "civil_px": 20050,
+   "South": 3019,
+   "City": 13099,
+   "North-resorts": 3932,
+   "flood_px": 1325,
+   "coast_px": 300
+  },
+  "Compact": {
+   "civil_px": 20050,
+   "South": 3007,
+   "City": 13100,
+   "North-resorts": 3943,
+   "flood_px": 1328,
+   "coast_px": 281
+  },
+  "Planned": {
+   "civil_px": 20050,
+   "South": 2983,
+   "City": 13302,
+   "North-resorts": 3765,
+   "flood_px": 0,
+   "coast_px": 0
+  }
+ },
+ "ind45": {
+  "BAU": {
+   "civil_px": 23461,
+   "South": 3463,
+   "City": 15129,
+   "North-resorts": 4869,
+   "flood_px": 1201,
+   "coast_px": 238
+  },
+  "Compact": {
+   "civil_px": 23461,
+   "South": 3475,
+   "City": 15161,
+   "North-resorts": 4825,
+   "flood_px": 1290,
+   "coast_px": 324
+  },
+  "Planned": {
+   "civil_px": 23461,
+   "South": 3567,
+   "City": 15461,
+   "North-resorts": 4433,
+   "flood_px": 0,
+   "coast_px": 0
+  }
+ },
+ "demand": 3411
+}
