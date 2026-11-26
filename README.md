@@ -4,6 +4,8 @@
 
 **Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt**
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GeoM86/Safaga_Urban_Growth_Modeling/blob/main/Safaga_Chapter5_Colab.ipynb)
+
 **الباحث:** Mohamed Abdelraheem — قسم الجغرافيا ونظم المعلومات الجغرافية، كلية الآداب، جامعة قنا
 
 مستودع خاص مرافق لرسالة ماجستير. يضم كل السكربتات التي بُني بها فصل النمذجة المكانية للنمو العمراني، وشرحاً تفصيلياً لكل خطوة، والجداول الناتجة، وطريقة إعادة إنتاج النتائج، على نمط مستودعات الأكواد المرافقة للأبحاث المنشورة.
@@ -112,7 +114,7 @@ Safaga_Urban_Growth_Modeling/
 
 ## البدء السريع
 
-**في Google Colab (البيئة المعتمدة الآن):** افتح ‎`Safaga_Chapter5_Colab.ipynb`‎ في Colab، وشغّل الخلايا بالترتيب؛ تربط الكراسة Google Drive، وتنسخ المشروع إلى مجلد عمل، وتستدعي Earth Engine، وتعيد التصنيف (الخطوات 01–31) ثم تتحقق من البصمات، وتشغّل النمذجة (32–38) ثم المحركات الطبيعية والأشكال (63a–66).
+**في Google Colab (البيئة المعتمدة الآن):** اضغط زر **Open in Colab** أعلى الصفحة (أو افتح ‎`Safaga_Chapter5_Colab.ipynb`‎ في Colab)، وشغّل الخلايا بالترتيب؛ تربط الكراسة Google Drive، وتنسخ المشروع إلى مجلد عمل وتحدّث سكربتاته من هذا المستودع (المستودع خاص: أضف رمز GitHub في أسرار Colab باسم ‎`GITHUB_TOKEN`‎)، وتستدعي Earth Engine، وتعيد التصنيف (الخطوات 01–31) ثم تتحقق من البصمات، وتشغّل النمذجة (32–38) ثم المحركات الطبيعية والأشكال (63a–66).
 
 **محلياً:**
 
