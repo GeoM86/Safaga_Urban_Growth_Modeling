@@ -1,0 +1,4 @@
+scenario,scenario_ar,civilian_px,civilian_km2,South_km2,City_km2,North_resorts_km2,new_growth_px,growth_in_wadi_zone_px,growth_in_200m_shore_setback_px,growth_on_slope_gt_8.08deg_px,new_patches,infill_pct,net_demand_civilian_km2,net_demand_South_km2
+BAU,استمرار الاتجاه,23119,20.81,3.1,13.39,4.32,6480,2461,532,13,619,43.7,18.04,2.72
+Compact,النمو المدمج,23119,20.81,3.12,13.36,4.33,6480,2545,617,30,604,45.5,18.04,2.71
+Planned,النمو المخطط,23119,20.81,3.18,13.62,4.01,6480,0,0,0,365,25.2,18.04,2.68
