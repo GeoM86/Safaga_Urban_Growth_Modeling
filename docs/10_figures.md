@@ -123,4 +123,20 @@ python thesis_figures/patch_fig1_flowchart.py <صورة المخطط الأصل�
 
 والدليل التفصيلي مع عدد الخلايا في كل فئة للتأكد من المطابقة في ‎`Revision_TerrainRule/ArcGIS_Layers/README_ArcGIS.md`‎.
 
+## أشكال الفصل الخامس بترقيمه النهائي (نوفمبر 2026)
+
+| الملف في ‎`docs/figures/ch5/`‎ | الشكل في الرسالة |
+|---|---|
+| ‎`Fig_5-01_workflow.png`‎ | شكل (5-1) المخطط المنهجي |
+| ‎`Fig_5-04_terrain_geology_drivers.png`‎ | شكل (5-4) المحركات الطبيعية |
+| ‎`Fig_5-05_driver_importance.png`‎ | شكل (5-5) أهمية المحركات |
+| ‎`Fig_5-06_probability_prediction_2025.png`‎ | شكل (5-6) الاحتمالية والتنبؤ بعام 2025 |
+| ‎`Fig_5-07_validation_2025.png`‎ | شكل (5-7) التحقق |
+| ‎`Fig_5-08_scenarios_2035.png`‎ | شكل (5-8) سيناريوهات 2035 |
+| ‎`Fig_5-09_scenarios_2035_2045.png`‎ | شكل (5-9) سيناريوهات 2035 و2045 |
+| ‎`Fig_5-10_civilian_area_2003_2045.png`‎ | شكل (5-10) تطور المساحة |
+| ‎`App_5-13_model_performance.png`‎ | ملحق (5-13) أداء النماذج |
+
+تُنتجها الخطوة 64، وطبقاتها للإخراج في ArcGIS Pro تُنتجها الخطوة 66.
+
 </div>

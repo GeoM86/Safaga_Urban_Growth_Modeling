@@ -1,0 +1,1292 @@
+{
+ "mask_px": 40708,
+ "frozen_total_2003": 13168,
+ "frozen_civil_2003": 11980,
+ "terrain_commission_civil_2003": 1093,
+ "civil_2003": 10887,
+ "civil_2003_South": 1999,
+ "civil_2003_City": 6855,
+ "civil_2003_North-resorts": 2033,
+ "frozen_total_2014": 17709,
+ "frozen_civil_2014": 14090,
+ "terrain_commission_civil_2014": 1651,
+ "civil_2014": 12439,
+ "civil_2014_South": 1907,
+ "civil_2014_City": 7184,
+ "civil_2014_North-resorts": 3348,
+ "frozen_total_2025": 19088,
+ "frozen_civil_2025": 17129,
+ "terrain_commission_civil_2025": 2088,
+ "civil_2025": 15041,
+ "civil_2025_South": 2394,
+ "civil_2025_City": 9160,
+ "civil_2025_North-resorts": 3487,
+ "new1": 5371,
+ "road1": 393,
+ "growth1": 4978,
+ "incons1": 3819,
+ "calib_domain": 95933,
+ "new2": 6076,
+ "growth2": 5773,
+ "incons2": 3474,
+ "junction_growth2": 0,
+ "growth1_South": 740,
+ "growth2_South": 1243,
+ "new2_South": 1271,
+ "incons2_South": 784,
+ "growth1_City": 2182,
+ "growth2_City": 3088,
+ "new2_City": 3179,
+ "incons2_City": 1203,
+ "growth1_North-resorts": 2056,
+ "growth2_North-resorts": 1442,
+ "new2_North-resorts": 1626,
+ "incons2_North-resorts": 1487,
+ "leapfrog1": [
+  [
+   "3x3",
+   877,
+   4978
+  ],
+  [
+   "5x5",
+   524,
+   4978
+  ],
+  [
+   "7x7",
+   422,
+   4978
+  ]
+ ],
+ "leapfrog2": [
+  [
+   "3x3",
+   1114,
+   5773
+  ],
+  [
+   "5x5",
+   594,
+   5773
+  ],
+  [
+   "7x7",
+   528,
+   5773
+  ]
+ ],
+ "rf1": {
+  "growth_samples": 1267,
+  "blocks": 125,
+  "cv_mean_AUC_F1_P_R": [
+   0.8561031736128184,
+   0.7986506542832292,
+   0.7592940601249392,
+   0.8427267645117469
+  ],
+  "cv_sd_AUC_F1_P_R": [
+   0.011664334453716122,
+   0.014280362578420405,
+   0.020659407461726457,
+   0.018486968063744384
+  ],
+  "importance_mean_sd": {
+   "dist_urban": [
+    0.19405304050269742,
+    0.021778543326806694
+   ],
+   "dist_roads": [
+    0.007413441082378724,
+    0.0053672931408733325
+   ],
+   "dist_coast": [
+    0.016327482682796497,
+    0.0036060832508357506
+   ],
+   "slope": [
+    0.016778447209583196,
+    0.007859624461507583
+   ],
+   "dist_port": [
+    0.015614183127463502,
+    0.004963889084804863
+   ]
+  }
+ },
+ "rf2": {
+  "growth_samples": 1337,
+  "blocks": 125,
+  "cv_mean_AUC_F1_P_R": [
+   0.8923953475943207,
+   0.8257979806536386,
+   0.7950067753363419,
+   0.8634599057319358
+  ],
+  "cv_sd_AUC_F1_P_R": [
+   0.006042677763930225,
+   0.013740257217274818,
+   0.03407874622496126,
+   0.06293774323005287
+  ],
+  "importance_mean_sd": {
+   "dist_urban": [
+    0.14254150665704893,
+    0.022102598248532158
+   ],
+   "dist_roads": [
+    0.008704270804969138,
+    0.005258632522250462
+   ],
+   "dist_coast": [
+    0.04330332369906535,
+    0.006156348813726955
+   ],
+   "slope": [
+    0.03731966595739093,
+    0.011238628284453695
+   ],
+   "dist_port": [
+    0.027002235022247613,
+    0.006641184575874361
+   ]
+  }
+ },
+ "ca_grid_2003_2014": [
+  [
+   3,
+   0.0,
+   0.0,
+   1,
+   0.2843,
+   0.0,
+   2190.0,
+   2788.0,
+   2725.0
+  ],
+  [
+   3,
+   0.0,
+   0.1,
+   1,
+   0.2843,
+   0.0,
+   2190.0,
+   2788.0,
+   2725.0
+  ],
+  [
+   3,
+   0.5,
+   0.0,
+   5,
+   0.2766,
+   0.0027,
+   2143.0,
+   2835.0,
+   2769.2
+  ],
+  [
+   3,
+   0.5,
+   0.1,
+   5,
+   0.2766,
+   0.0027,
+   2143.0,
+   2835.0,
+   2769.2
+  ],
+  [
+   3,
+   1.0,
+   0.0,
+   5,
+   0.2638,
+   0.0045,
+   2064.2,
+   2913.8,
+   2846.2
+  ],
+  [
+   3,
+   1.0,
+   0.1,
+   5,
+   0.2638,
+   0.0045,
+   2064.2,
+   2913.8,
+   2846.2
+  ],
+  [
+   5,
+   0.0,
+   0.0,
+   1,
+   0.2841,
+   0.0,
+   2195.0,
+   2783.0,
+   2747.0
+  ],
+  [
+   5,
+   0.0,
+   0.1,
+   1,
+   0.2841,
+   0.0,
+   2195.0,
+   2783.0,
+   2747.0
+  ],
+  [
+   5,
+   0.5,
+   0.0,
+   5,
+   0.2849,
+   0.0021,
+   2198.6,
+   2779.4,
+   2739.8
+  ],
+  [
+   5,
+   0.5,
+   0.1,
+   5,
+   0.2849,
+   0.0021,
+   2198.6,
+   2779.4,
+   2739.8
+  ],
+  [
+   5,
+   1.0,
+   0.0,
+   5,
+   0.2766,
+   0.0011,
+   2147.2,
+   2830.8,
+   2785.0
+  ],
+  [
+   5,
+   1.0,
+   0.1,
+   5,
+   0.2766,
+   0.0012,
+   2147.4,
+   2830.6,
+   2785.0
+  ],
+  [
+   7,
+   0.0,
+   0.0,
+   1,
+   0.2854,
+   0.0,
+   2203.0,
+   2775.0,
+   2742.0
+  ],
+  [
+   7,
+   0.0,
+   0.1,
+   1,
+   0.2854,
+   0.0,
+   2203.0,
+   2775.0,
+   2742.0
+  ],
+  [
+   7,
+   0.5,
+   0.0,
+   5,
+   0.286,
+   0.0021,
+   2206.8,
+   2771.2,
+   2737.4
+  ],
+  [
+   7,
+   0.5,
+   0.1,
+   5,
+   0.286,
+   0.0021,
+   2206.8,
+   2771.2,
+   2737.4
+  ],
+  [
+   7,
+   1.0,
+   0.0,
+   5,
+   0.2776,
+   0.0025,
+   2154.4,
+   2823.6,
+   2781.6
+  ],
+  [
+   7,
+   1.0,
+   0.1,
+   5,
+   0.2776,
+   0.0025,
+   2154.4,
+   2823.6,
+   2781.6
+  ]
+ ],
+ "ca_selected_2003_2014": [
+  7,
+  0.5,
+  0.0,
+  5,
+  0.286,
+  0.0021,
+  2206.8,
+  2771.2,
+  2737.4
+ ],
+ "prf_only_2003_2014": {
+  "FoM": 0.28549121665582305,
+  "hits": 2194,
+  "misses": 2784,
+  "false_alarms": 2707
+ },
+ "regional_demand": [
+  [
+   "current (AOI-wide demand)",
+   "All zones",
+   4978,
+   4978,
+   2218,
+   2760,
+   2729,
+   0.2878
+  ],
+  [
+   "current (AOI-wide demand)",
+   "South",
+   740,
+   1170,
+   495,
+   245,
+   664,
+   0.3526
+  ],
+  [
+   "current (AOI-wide demand)",
+   "City",
+   2182,
+   2934,
+   1288,
+   894,
+   1629,
+   0.338
+  ],
+  [
+   "current (AOI-wide demand)",
+   "North-resorts",
+   2056,
+   874,
+   435,
+   1621,
+   436,
+   0.1746
+  ],
+  [
+   "regional demand",
+   "All zones",
+   4978,
+   4978,
+   2138,
+   2840,
+   2799,
+   0.2749
+  ],
+  [
+   "regional demand",
+   "South",
+   740,
+   740,
+   379,
+   361,
+   356,
+   0.3458
+  ],
+  [
+   "regional demand",
+   "City",
+   2182,
+   2182,
+   1065,
+   1117,
+   1109,
+   0.3236
+  ],
+  [
+   "regional demand",
+   "North-resorts",
+   2056,
+   2056,
+   694,
+   1362,
+   1334,
+   0.2047
+  ]
+ ],
+ "regional_gain": -0.0129,
+ "ca_grid_2014_2025": [
+  [
+   3,
+   0.0,
+   0.0,
+   1,
+   0.2934,
+   0.0,
+   2608.0,
+   3165.0,
+   3115.0
+  ],
+  [
+   3,
+   0.0,
+   0.1,
+   1,
+   0.2934,
+   0.0,
+   2608.0,
+   3165.0,
+   3115.0
+  ],
+  [
+   3,
+   0.5,
+   0.0,
+   5,
+   0.2901,
+   0.0026,
+   2583.2,
+   3189.8,
+   3132.2
+  ],
+  [
+   3,
+   0.5,
+   0.1,
+   5,
+   0.2901,
+   0.0026,
+   2583.2,
+   3189.8,
+   3132.2
+  ],
+  [
+   3,
+   1.0,
+   0.0,
+   5,
+   0.2777,
+   0.0024,
+   2494.6,
+   3278.4,
+   3209.6
+  ],
+  [
+   3,
+   1.0,
+   0.1,
+   5,
+   0.2777,
+   0.0024,
+   2494.6,
+   3278.4,
+   3209.6
+  ],
+  [
+   5,
+   0.0,
+   0.0,
+   1,
+   0.3029,
+   0.0,
+   2676.0,
+   3097.0,
+   3063.0
+  ],
+  [
+   5,
+   0.0,
+   0.1,
+   1,
+   0.3029,
+   0.0,
+   2676.0,
+   3097.0,
+   3063.0
+  ],
+  [
+   5,
+   0.5,
+   0.0,
+   5,
+   0.2934,
+   0.0025,
+   2610.8,
+   3162.2,
+   3125.4
+  ],
+  [
+   5,
+   0.5,
+   0.1,
+   5,
+   0.2934,
+   0.0025,
+   2610.8,
+   3162.2,
+   3125.4
+  ],
+  [
+   5,
+   1.0,
+   0.0,
+   5,
+   0.2823,
+   0.0022,
+   2533.0,
+   3240.0,
+   3200.4
+  ],
+  [
+   5,
+   1.0,
+   0.1,
+   5,
+   0.2823,
+   0.0023,
+   2532.8,
+   3240.2,
+   3200.4
+  ],
+  [
+   7,
+   0.0,
+   0.0,
+   1,
+   0.3036,
+   0.0,
+   2683.0,
+   3090.0,
+   3064.0
+  ],
+  [
+   7,
+   0.0,
+   0.1,
+   1,
+   0.3036,
+   0.0,
+   2683.0,
+   3090.0,
+   3064.0
+  ],
+  [
+   7,
+   0.5,
+   0.0,
+   5,
+   0.2975,
+   0.0021,
+   2641.0,
+   3132.0,
+   3103.8
+  ],
+  [
+   7,
+   0.5,
+   0.1,
+   5,
+   0.2975,
+   0.0021,
+   2641.0,
+   3132.0,
+   3103.8
+  ],
+  [
+   7,
+   1.0,
+   0.0,
+   5,
+   0.2869,
+   0.0022,
+   2566.8,
+   3206.2,
+   3174.4
+  ],
+  [
+   7,
+   1.0,
+   0.1,
+   5,
+   0.2869,
+   0.0022,
+   2567.0,
+   3206.0,
+   3174.0
+  ]
+ ],
+ "ca_selected_2014_2025": [
+  7,
+  0.0,
+  0.0,
+  1,
+  0.3036,
+  0.0,
+  2683.0,
+  3090.0,
+  3064.0
+ ],
+ "prf_only_2014_2025": {
+  "FoM": 0.31968250316346486,
+  "hits": 2779,
+  "misses": 2994,
+  "false_alarms": 2920
+ },
+ "predicted_2025": {
+  "eligible": 94733,
+  "outside_training_range_pct": [
+   0.010555983659337296,
+   0.2111196731867459,
+   0.0179451722208734,
+   0.2216756568460832,
+   0.020056368952740863
+  ],
+  "total_px": 21036,
+  "civil_px": 17417,
+  "common_with_PRF_only_px": 2871,
+  "new_by_zone_px": [
+   912,
+   2647,
+   1419
+  ]
+ },
+ "validation": {
+  "full domain|RF-CA": {
+   "N_domain": 94431,
+   "observed_growth": 5773,
+   "predicted_growth": 4962,
+   "hits": 2176,
+   "misses": 3597,
+   "false_alarms": 2786,
+   "correct_rejections": 85872,
+   "FoM": 0.25423530786306814,
+   "precision": 0.4385328496573962,
+   "recall": 0.37692707431144984,
+   "F1": 0.40540288775034933,
+   "OA": 0.9324056718662304,
+   "Kappa": 0.3697856736327844,
+   "quantity_dis": 0.008588281390645021,
+   "allocation_dis": 0.05900604674312461,
+   "total_dis": 0.06759432813376963
+  },
+  "full domain|P_RF only": {
+   "N_domain": 94431,
+   "observed_growth": 5773,
+   "predicted_growth": 4920,
+   "hits": 1703,
+   "misses": 4070,
+   "false_alarms": 3217,
+   "correct_rejections": 85441,
+   "FoM": 0.18943270300333703,
+   "precision": 0.3461382113821138,
+   "recall": 0.29499393729430107,
+   "F1": 0.31852613859534273,
+   "OA": 0.9228325443974966,
+   "Kappa": 0.2779025473914268,
+   "quantity_dis": 0.009033050587201236,
+   "allocation_dis": 0.06813440501530219,
+   "total_dis": 0.07716745560250342
+  },
+  "full domain|no change": {
+   "N_domain": 94431,
+   "observed_growth": 5773,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 5773,
+   "false_alarms": 0,
+   "correct_rejections": 88658,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.9388654149590706,
+   "Kappa": 0.0,
+   "quantity_dis": 0.061134585040929355,
+   "allocation_dis": 0.0,
+   "total_dis": 0.061134585040929355
+  },
+  "without west junction area|RF-CA": {
+   "N_domain": 90143,
+   "observed_growth": 5773,
+   "predicted_growth": 4962,
+   "hits": 2176,
+   "misses": 3597,
+   "false_alarms": 2786,
+   "correct_rejections": 81584,
+   "FoM": 0.25423530786306814,
+   "precision": 0.4385328496573962,
+   "recall": 0.37692707431144984,
+   "F1": 0.40540288775034933,
+   "OA": 0.9291902865447123,
+   "Kappa": 0.3679847825158808,
+   "quantity_dis": 0.008996816169863439,
+   "allocation_dis": 0.06181289728542427,
+   "total_dis": 0.0708097134552877
+  },
+  "without west junction area|P_RF only": {
+   "N_domain": 90143,
+   "observed_growth": 5773,
+   "predicted_growth": 4920,
+   "hits": 1703,
+   "misses": 4070,
+   "false_alarms": 3217,
+   "correct_rejections": 81153,
+   "FoM": 0.18943270300333703,
+   "precision": 0.3461382113821138,
+   "recall": 0.29499393729430107,
+   "F1": 0.31852613859534273,
+   "OA": 0.9191617762887856,
+   "Kappa": 0.2758491124533579,
+   "quantity_dis": 0.009462742531311361,
+   "allocation_dis": 0.07137548117990304,
+   "total_dis": 0.08083822371121441
+  },
+  "without west junction area|no change": {
+   "N_domain": 90143,
+   "observed_growth": 5773,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 5773,
+   "false_alarms": 0,
+   "correct_rejections": 84370,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.9359573122705035,
+   "Kappa": 0.0,
+   "quantity_dis": 0.06404268772949646,
+   "allocation_dis": 0.0,
+   "total_dis": 0.06404268772949646
+  }
+ },
+ "validation_multires": {
+  "full domain|RF-CA|30": {
+   "agreement": 0.9324056718662304,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|RF-CA|90": {
+   "agreement": 0.935603774184325,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|RF-CA|150": {
+   "agreement": 0.9382723893636623,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|P_RF only|30": {
+   "agreement": 0.9228325443974966,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|P_RF only|90": {
+   "agreement": 0.9315796719297689,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|P_RF only|150": {
+   "agreement": 0.9375946458260529,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|no change|30": {
+   "agreement": 0.9388654149590706,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|no change|90": {
+   "agreement": 0.9388654149590706,
+   "null_agreement": 0.9388654149590706
+  },
+  "full domain|no change|150": {
+   "agreement": 0.9388654149590706,
+   "null_agreement": 0.9388654149590706
+  },
+  "without west junction area|RF-CA|30": {
+   "agreement": 0.9291902865447123,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|RF-CA|90": {
+   "agreement": 0.9325405189532188,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|RF-CA|150": {
+   "agreement": 0.9353360771219064,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|P_RF only|30": {
+   "agreement": 0.9191617762887856,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|P_RF only|90": {
+   "agreement": 0.9283249947305947,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|P_RF only|150": {
+   "agreement": 0.934626094094938,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|no change|30": {
+   "agreement": 0.9359573122705035,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|no change|90": {
+   "agreement": 0.9359573122705035,
+   "null_agreement": 0.9359573122705035
+  },
+  "without west junction area|no change|150": {
+   "agreement": 0.9359573122705035,
+   "null_agreement": 0.9359573122705035
+  }
+ },
+ "validation_by_zone": {
+  "full domain|RF-CA|South": {
+   "N_domain": 20807,
+   "observed_growth": 1243,
+   "predicted_growth": 908,
+   "hits": 424,
+   "misses": 819,
+   "false_alarms": 484,
+   "correct_rejections": 19080,
+   "FoM": 0.24551244933410538,
+   "precision": 0.4669603524229075,
+   "recall": 0.3411102172164119,
+   "F1": 0.39423523942352395,
+   "OA": 0.9373768443312347,
+   "Kappa": 0.36206037902123234,
+   "quantity_dis": 0.01610035084346614,
+   "allocation_dis": 0.04652280482529918,
+   "total_dis": 0.06262315566876532
+  },
+  "full domain|RF-CA|City": {
+   "N_domain": 32364,
+   "observed_growth": 3088,
+   "predicted_growth": 2642,
+   "hits": 1357,
+   "misses": 1731,
+   "false_alarms": 1285,
+   "correct_rejections": 27991,
+   "FoM": 0.3103132860736337,
+   "precision": 0.5136260408781226,
+   "recall": 0.43944300518134716,
+   "F1": 0.4736474694589878,
+   "OA": 0.9068100358422939,
+   "Kappa": 0.4228666817620717,
+   "quantity_dis": 0.013780744036583858,
+   "allocation_dis": 0.07940922012112224,
+   "total_dis": 0.0931899641577061
+  },
+  "full domain|RF-CA|North-resorts": {
+   "N_domain": 41260,
+   "observed_growth": 1442,
+   "predicted_growth": 1412,
+   "hits": 395,
+   "misses": 1047,
+   "false_alarms": 1017,
+   "correct_rejections": 38801,
+   "FoM": 0.16063440422936154,
+   "precision": 0.2797450424929179,
+   "recall": 0.2739251040221914,
+   "F1": 0.27680448493342674,
+   "OA": 0.9499757634512845,
+   "Kappa": 0.25089928354983726,
+   "quantity_dis": 0.0007270964614638875,
+   "allocation_dis": 0.04929714008725158,
+   "total_dis": 0.05002423654871546
+  },
+  "full domain|P_RF only|South": {
+   "N_domain": 20807,
+   "observed_growth": 1243,
+   "predicted_growth": 734,
+   "hits": 334,
+   "misses": 909,
+   "false_alarms": 400,
+   "correct_rejections": 19164,
+   "FoM": 0.20328667072428486,
+   "precision": 0.4550408719346049,
+   "recall": 0.26870474658085275,
+   "F1": 0.33788568538189173,
+   "OA": 0.9370884798385158,
+   "Kappa": 0.3071516760761024,
+   "quantity_dis": 0.02446292113231124,
+   "allocation_dis": 0.03844859902917287,
+   "total_dis": 0.06291152016148412
+  },
+  "full domain|P_RF only|City": {
+   "N_domain": 32364,
+   "observed_growth": 3088,
+   "predicted_growth": 2234,
+   "hits": 988,
+   "misses": 2100,
+   "false_alarms": 1246,
+   "correct_rejections": 28030,
+   "FoM": 0.22796492847254268,
+   "precision": 0.4422560429722471,
+   "recall": 0.31994818652849744,
+   "F1": 0.37128898910184144,
+   "OA": 0.896613521196391,
+   "Kappa": 0.3165413168249246,
+   "quantity_dis": 0.02638734396242739,
+   "allocation_dis": 0.07699913484118157,
+   "total_dis": 0.10338647880360895
+  },
+  "full domain|P_RF only|North-resorts": {
+   "N_domain": 41260,
+   "observed_growth": 1442,
+   "predicted_growth": 1952,
+   "hits": 381,
+   "misses": 1061,
+   "false_alarms": 1571,
+   "correct_rejections": 38247,
+   "FoM": 0.12645204115499503,
+   "precision": 0.19518442622950818,
+   "recall": 0.2642163661581137,
+   "F1": 0.22451384796700058,
+   "OA": 0.9362094037809016,
+   "Kappa": 0.1920329787899536,
+   "quantity_dis": 0.012360639844886088,
+   "allocation_dis": 0.05142995637421231,
+   "total_dis": 0.0637905962190984
+  },
+  "full domain|no change|South": {
+   "N_domain": 20807,
+   "observed_growth": 1243,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 1243,
+   "false_alarms": 0,
+   "correct_rejections": 19564,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.9402604892584226,
+   "Kappa": 0.0,
+   "quantity_dis": 0.05973951074157735,
+   "allocation_dis": 0.0,
+   "total_dis": 0.05973951074157735
+  },
+  "full domain|no change|City": {
+   "N_domain": 32364,
+   "observed_growth": 3088,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 3088,
+   "false_alarms": 0,
+   "correct_rejections": 29276,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.9045853417377333,
+   "Kappa": 0.0,
+   "quantity_dis": 0.09541465826226672,
+   "allocation_dis": 0.0,
+   "total_dis": 0.09541465826226672
+  },
+  "full domain|no change|North-resorts": {
+   "N_domain": 41260,
+   "observed_growth": 1442,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 1442,
+   "false_alarms": 0,
+   "correct_rejections": 39818,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.9650508967523025,
+   "Kappa": 0.0,
+   "quantity_dis": 0.034949103247697524,
+   "allocation_dis": 0.0,
+   "total_dis": 0.034949103247697524
+  },
+  "without west junction area|RF-CA|South": {
+   "N_domain": 20807,
+   "observed_growth": 1243,
+   "predicted_growth": 908,
+   "hits": 424,
+   "misses": 819,
+   "false_alarms": 484,
+   "correct_rejections": 19080,
+   "FoM": 0.24551244933410538,
+   "precision": 0.4669603524229075,
+   "recall": 0.3411102172164119,
+   "F1": 0.39423523942352395,
+   "OA": 0.9373768443312347,
+   "Kappa": 0.36206037902123234,
+   "quantity_dis": 0.01610035084346614,
+   "allocation_dis": 0.04652280482529918,
+   "total_dis": 0.06262315566876532
+  },
+  "without west junction area|RF-CA|City": {
+   "N_domain": 28076,
+   "observed_growth": 3088,
+   "predicted_growth": 2642,
+   "hits": 1357,
+   "misses": 1731,
+   "false_alarms": 1285,
+   "correct_rejections": 23703,
+   "FoM": 0.3103132860736337,
+   "precision": 0.5136260408781226,
+   "recall": 0.43944300518134716,
+   "F1": 0.4736474694589878,
+   "OA": 0.8925772902122809,
+   "Kappa": 0.4142355999185601,
+   "quantity_dis": 0.01588545376834307,
+   "allocation_dis": 0.09153725601937598,
+   "total_dis": 0.10742270978771905
+  },
+  "without west junction area|RF-CA|North-resorts": {
+   "N_domain": 41260,
+   "observed_growth": 1442,
+   "predicted_growth": 1412,
+   "hits": 395,
+   "misses": 1047,
+   "false_alarms": 1017,
+   "correct_rejections": 38801,
+   "FoM": 0.16063440422936154,
+   "precision": 0.2797450424929179,
+   "recall": 0.2739251040221914,
+   "F1": 0.27680448493342674,
+   "OA": 0.9499757634512845,
+   "Kappa": 0.25089928354983726,
+   "quantity_dis": 0.0007270964614638875,
+   "allocation_dis": 0.04929714008725158,
+   "total_dis": 0.05002423654871546
+  },
+  "without west junction area|P_RF only|South": {
+   "N_domain": 20807,
+   "observed_growth": 1243,
+   "predicted_growth": 734,
+   "hits": 334,
+   "misses": 909,
+   "false_alarms": 400,
+   "correct_rejections": 19164,
+   "FoM": 0.20328667072428486,
+   "precision": 0.4550408719346049,
+   "recall": 0.26870474658085275,
+   "F1": 0.33788568538189173,
+   "OA": 0.9370884798385158,
+   "Kappa": 0.3071516760761024,
+   "quantity_dis": 0.02446292113231124,
+   "allocation_dis": 0.03844859902917287,
+   "total_dis": 0.06291152016148412
+  },
+  "without west junction area|P_RF only|City": {
+   "N_domain": 28076,
+   "observed_growth": 3088,
+   "predicted_growth": 2234,
+   "hits": 988,
+   "misses": 2100,
+   "false_alarms": 1246,
+   "correct_rejections": 23742,
+   "FoM": 0.22796492847254268,
+   "precision": 0.4422560429722471,
+   "recall": 0.31994818652849744,
+   "F1": 0.37128898910184144,
+   "OA": 0.8808234791280809,
+   "Kappa": 0.30732916606475424,
+   "quantity_dis": 0.030417438381535832,
+   "allocation_dis": 0.08875908249038325,
+   "total_dis": 0.11917652087191907
+  },
+  "without west junction area|P_RF only|North-resorts": {
+   "N_domain": 41260,
+   "observed_growth": 1442,
+   "predicted_growth": 1952,
+   "hits": 381,
+   "misses": 1061,
+   "false_alarms": 1571,
+   "correct_rejections": 38247,
+   "FoM": 0.12645204115499503,
+   "precision": 0.19518442622950818,
+   "recall": 0.2642163661581137,
+   "F1": 0.22451384796700058,
+   "OA": 0.9362094037809016,
+   "Kappa": 0.1920329787899536,
+   "quantity_dis": 0.012360639844886088,
+   "allocation_dis": 0.05142995637421231,
+   "total_dis": 0.0637905962190984
+  },
+  "without west junction area|no change|South": {
+   "N_domain": 20807,
+   "observed_growth": 1243,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 1243,
+   "false_alarms": 0,
+   "correct_rejections": 19564,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.9402604892584226,
+   "Kappa": 0.0,
+   "quantity_dis": 0.05973951074157735,
+   "allocation_dis": 0.0,
+   "total_dis": 0.05973951074157735
+  },
+  "without west junction area|no change|City": {
+   "N_domain": 28076,
+   "observed_growth": 3088,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 3088,
+   "false_alarms": 0,
+   "correct_rejections": 24988,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.8900128223393646,
+   "Kappa": 0.0,
+   "quantity_dis": 0.10998717766063541,
+   "allocation_dis": 0.0,
+   "total_dis": 0.10998717766063541
+  },
+  "without west junction area|no change|North-resorts": {
+   "N_domain": 41260,
+   "observed_growth": 1442,
+   "predicted_growth": 0,
+   "hits": 0,
+   "misses": 1442,
+   "false_alarms": 0,
+   "correct_rejections": 39818,
+   "FoM": 0.0,
+   "precision": NaN,
+   "recall": 0.0,
+   "F1": 0.0,
+   "OA": 0.9650508967523025,
+   "Kappa": 0.0,
+   "quantity_dis": 0.034949103247697524,
+   "allocation_dis": 0.0,
+   "total_dis": 0.034949103247697524
+  }
+ },
+ "demand_2025_2035": 5248,
+ "eligible_2025": 92118,
+ "eligible_planned": 41744,
+ "outside_training_range_2035_pct": [
+  0.014112334180073384,
+  0.0,
+  0.28333224776916566,
+  0.0618771575587833,
+  0.3061290952908226
+ ],
+ "scenarios_2035": [
+  {
+   "scenario": "BAU",
+   "total": 22248,
+   "civilian": 20289,
+   "South": 3347,
+   "City": 12430,
+   "North-resorts": 4512,
+   "new_px": 5248,
+   "overlap_bau": 100.0,
+   "slope_px": 7,
+   "coast_px": 494,
+   "flood_px": 2016,
+   "d_p90": 42.4,
+   "d_max": 94.9,
+   "patches": 520,
+   "mean_patch": 10.1,
+   "infill_pct": 47.0
+  },
+  {
+   "scenario": "Compact",
+   "total": 22248,
+   "civilian": 20289,
+   "South": 3391,
+   "City": 12367,
+   "North-resorts": 4531,
+   "new_px": 5248,
+   "overlap_bau": 93.3,
+   "slope_px": 9,
+   "coast_px": 519,
+   "flood_px": 2075,
+   "d_p90": 42.4,
+   "d_max": 94.9,
+   "patches": 523,
+   "mean_patch": 10.0,
+   "infill_pct": 48.1
+  },
+  {
+   "scenario": "Planned",
+   "total": 22248,
+   "civilian": 20289,
+   "South": 3483,
+   "City": 12648,
+   "North-resorts": 4158,
+   "new_px": 5248,
+   "overlap_bau": 58.8,
+   "slope_px": 0,
+   "coast_px": 0,
+   "flood_px": 0,
+   "d_p90": 67.1,
+   "d_max": 180.0,
+   "patches": 321,
+   "mean_patch": 16.3,
+   "infill_pct": 27.2
+  }
+ ],
+ "observed_growth2_p90_distance_m": 201.24611797498108,
+ "ring_road_rule": {
+  "box_utm36n_m": [
+   587600.0,
+   590700.0,
+   2958800.0,
+   2961800.0
+  ],
+  "ring_extra_px": 6496,
+  "terrain_px": 34212
+ },
+ "box_counts": {
+  "frozen urban 2003 in box (civilian, after terrain rule)": 463,
+  "remaining urban 2003 in box after ring-road rule": 0,
+  "frozen urban 2014 in box (civilian, after terrain rule)": 448,
+  "remaining urban 2014 in box after ring-road rule": 0,
+  "frozen urban 2025 in box (civilian, after terrain rule)": 1598,
+  "remaining urban 2025 in box after ring-road rule": 0,
+  "observed growth 2014-2025 in box (validation)": 0,
+  "RF-CA predicted 2025 growth in box": 0,
+  "2035 BAU new urban in box": 0,
+  "2035 Compact new urban in box": 0,
+  "2035 Planned new urban in box": 11,
+  "box area in AOI (px)": 9106,
+  "box area overlapping terrain mask (px)": 2610
+ }
+}

@@ -1,0 +1,5 @@
+Share of AOI cells classified as sea on Figure 2-2, by distance inside the AOI edge (m):
+      0-60       41.45 %
+     60-150      30.52 %
+    150-300       0.57 %
+    300-1000000000   0.01 %

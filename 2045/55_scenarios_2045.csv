@@ -1,0 +1,32 @@
+﻿indicator,indicator_ar,unit,BAU,Compact,Planned
+civilian urban 2035 (start),العمران المدني 2035 (البداية),km2,20.8071,20.8071,20.8071
+urban 2045 total,العمران الإجمالي 2045,km2,28.4022,28.4022,28.4022
+urban 2045 civilian,العمران المدني 2045,km2,26.6391,26.6391,26.6391
+civilian 2045 South,منه في الجنوب,km2,3.654,3.8691,3.9672
+civilian 2045 City,منه في المدينة,km2,16.5357,16.6329,16.0857
+civilian 2045 North-resorts,منه في الشمال والمنتجعات,km2,6.4494,6.1371,6.5862
+civilian change 2035-2045,التغير في العمران المدني 2035-2045,%,28.0,28.0,28.0
+new urban 2035-2045,النمو الجديد 2035-2045,px,6480,6480,6480
+overlap with BAU growth 2035-2045,التطابق مع نمو BAU (2035-2045),%,100.0,65.6,20.5
+overlap with BAU growth 2025-2045 (cumulative),التطابق مع نمو BAU التراكمي (2025-2045),%,100.0,88.0,60.0
+growth in wadi / flood zone,النمو داخل نطاق الأودية والسيول,px,2424,2309,0
+growth in wadi / flood zone,النمو داخل نطاق الأودية والسيول,km2,2.1816,2.0781,0.0
+growth within 200 m coastal setback,النمو داخل حرم الشاطئ 200 م,px,624,505,0
+growth within 200 m coastal setback,النمو داخل حرم الشاطئ 200 م,km2,0.5616,0.4545,0.0
+growth on slope > 8.08 deg,النمو على انحدار > 8.08°,px,29,206,0
+growth on slope > 8.08 deg,النمو على انحدار > 8.08°,km2,0.0261,0.1854,0.0
+new patches,عدد البقع الجديدة,count,248,175,201
+mean new patch size,متوسط حجم البقعة,px,26.1,37.0,32.2
+growth in infill cells (5x5 share >= 0.5 in 2035),نسبة الملء الداخلي,%,12.2,11.1,5.6
+"distance to civilian urban 2035, p90",البعد عن عمران 2035 - المئين 90,m,84.9,84.9,134.2
+"distance to civilian urban 2035, max",البعد عن عمران 2035 - الأقصى,m,180.0,169.7,270.0
+eligible cells outside the training range: dist_urban,الاستقراء خارج مدى التدريب: dist_urban,%,0.03,0.03,0.0
+eligible cells outside the training range: dist_roads,الاستقراء خارج مدى التدريب: dist_roads,%,0.0,0.0,0.0
+eligible cells outside the training range: dist_coast,الاستقراء خارج مدى التدريب: dist_coast,%,0.1,0.1,0.22
+eligible cells outside the training range: slope,الاستقراء خارج مدى التدريب: slope,%,0.0,0.0,0.0
+eligible cells outside the training range: dist_port,الاستقراء خارج مدى التدريب: dist_port,%,0.13,0.12,0.28
+eligible land before the 2045 step (2035 state),الأرض المؤهلة قبل خطوة 2045,px,84040,84040,34490
+eligible land before the 2045 step (2035 state),الأرض المؤهلة قبل خطوة 2045,km2,75.636,75.636,31.041
+eligible land after the 2045 step,الأرض المؤهلة بعد خطوة 2045,px,77560,77560,28010
+eligible land after the 2045 step,الأرض المؤهلة بعد خطوة 2045,km2,69.804,69.804,25.209
+growth allocated with TP <= 0,خلايا خُصصت بإمكانية تحول = 0,px,0,0,0

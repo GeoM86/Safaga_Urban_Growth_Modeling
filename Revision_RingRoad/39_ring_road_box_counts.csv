@@ -1,0 +1,14 @@
+item,pixels,km2
+"frozen urban 2003 in box (civilian, after terrain rule)",463,0.417
+remaining urban 2003 in box after ring-road rule,0,0.0
+"frozen urban 2014 in box (civilian, after terrain rule)",448,0.403
+remaining urban 2014 in box after ring-road rule,0,0.0
+"frozen urban 2025 in box (civilian, after terrain rule)",1598,1.438
+remaining urban 2025 in box after ring-road rule,0,0.0
+observed growth 2014-2025 in box (validation),0,0.0
+RF-CA predicted 2025 growth in box,0,0.0
+2035 BAU new urban in box,0,0.0
+2035 Compact new urban in box,0,0.0
+2035 Planned new urban in box,11,0.01
+box area in AOI (px),9106,8.195
+box area overlapping terrain mask (px),2610,2.349

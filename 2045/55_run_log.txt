@@ -1,0 +1,72 @@
+[1/5] Start maps (SHA-256 fixed in 2045/preregistration_2045.md)
+    PASS  Revision_TerrainRule/Safaga_Urban_2035_BAU_terrain.tif
+    PASS  Revision_TerrainRule/Safaga_Urban_2035_Compact_terrain.tif
+    PASS  Revision_TerrainRule/Safaga_Urban_2035_Planned_terrain.tif
+
+[2/5] Step 38 chain re-run with the terrain mask (must reproduce its rasters)
+Step 24: growth 2003-2014 5265 px; calibration domain 95418 px
+  [RF 2003-2014] samples: growth 5263 -> 1378 | no growth 90121 -> 7685 -> 1378; 126 blocks; AUC 0.831 +/- 0.024; F1 0.768 +/- 0.011
+  [CA 2003-2014] CA selected N 3 alpha 0.0 eps 0.0 FoM 0.2866 (H 2332 M 2933 FA 2873); P_RF only 0.3051
+Step 27b: FoM current 0.2866 regional 0.2825 gain -0.0041 -> adopt False
+Step 28: eligible 94285; predicted growth 5265
+Step 32: domain 93962; observed growth 7128; RF-CA FoM 0.2234
+  [RF 2014-2025] samples: growth 7128 -> 1519 | no growth 86834 -> 7428 -> 1519; 126 blocks; AUC 0.863 +/- 0.022; F1 0.797 +/- 0.032
+  [CA 2014-2025] CA selected N 5 alpha 0.0 eps 0.0 FoM 0.2869 (H 3169 M 3959 FA 3918); P_RF only 0.3403
+Step 34: demand 6480; eligible 90520
+Step 35: BAU civilian 20.81 km2, overlap 100.0% | Compact civilian 20.81 km2, overlap 88.9% | Planned civilian 20.81 km2, overlap 59.5%
+    PASS  Growth 2003-2014             (0 px differ)
+    PASS  Growth 2014-2025             (0 px differ)
+    PASS  Predicted 2025 RF-CA         (0 px differ)
+    PASS  Predicted 2025 P_RF only     (0 px differ)
+    PASS  2035 BAU                     (0 px differ)
+    PASS  2035 Compact                 (0 px differ)
+    PASS  2035 Planned                 (0 px differ)
+  recalibration selection (N, alpha, eps) = (5, 0.0, 0.0); demand 2025-2035 = 6480
+
+[3/5] RF-CA 2035 -> 2045 (N 5, alpha 0.0, epsilon 0.0; demand 6,480 px = 648 px/yr x 10)
+  BAU: eligible 84,040 px
+    PASS  6,480 new cells, all eligible; allocated with TP <= 0: 0
+  Compact: eligible 84,040 px
+    PASS  6,480 new cells, all eligible; allocated with TP <= 0: 0
+  Planned: eligible 34,490 px
+    PASS  6,480 new cells, all eligible; allocated with TP <= 0: 0
+
+[4/5] 2045 maps and growth probability (master grid, automatic checks)
+    PASS  grid check, values {0, 1}, identical to the simulation: 2045/Safaga_Urban_2045_BAU.tif, 2045/Safaga_GrowthProbability_2035_2045_BAU.tif
+    PASS  grid check, values {0, 1}, identical to the simulation: 2045/Safaga_Urban_2045_Compact.tif, 2045/Safaga_GrowthProbability_2035_2045_Compact.tif
+    PASS  grid check, values {0, 1}, identical to the simulation: 2045/Safaga_Urban_2045_Planned.tif, 2045/Safaga_GrowthProbability_2035_2045_Planned.tif
+
+[5/5] Indicators (pre-registered list)
+  civilian urban 2035 (start) (km2)                                      20.8071     20.8071     20.8071
+  urban 2045 total (km2)                                                 28.4022     28.4022     28.4022
+  urban 2045 civilian (km2)                                              26.6391     26.6391     26.6391
+  civilian 2045 South (km2)                                                3.654      3.8691      3.9672
+  civilian 2045 City (km2)                                               16.5357     16.6329     16.0857
+  civilian 2045 North-resorts (km2)                                       6.4494      6.1371      6.5862
+  civilian change 2035-2045 (%)                                             28.0        28.0        28.0
+  new urban 2035-2045 (px)                                                  6480        6480        6480
+  overlap with BAU growth 2035-2045 (%)                                    100.0        65.6        20.5
+  overlap with BAU growth 2025-2045 (cumulative) (%)                       100.0        88.0        60.0
+  growth in wadi / flood zone (px)                                          2424        2309           0
+  growth in wadi / flood zone (km2)                                       2.1816      2.0781         0.0
+  growth within 200 m coastal setback (px)                                   624         505           0
+  growth within 200 m coastal setback (km2)                               0.5616      0.4545         0.0
+  growth on slope > 8.08 deg (px)                                             29         206           0
+  growth on slope > 8.08 deg (km2)                                        0.0261      0.1854         0.0
+  new patches (count)                                                        248         175         201
+  mean new patch size (px)                                                  26.1        37.0        32.2
+  growth in infill cells (5x5 share >= 0.5 in 2035) (%)                     12.2        11.1         5.6
+  distance to civilian urban 2035, p90 (m)                                  84.9        84.9       134.2
+  distance to civilian urban 2035, max (m)                                 180.0       169.7       270.0
+  eligible cells outside the training range: dist_urban (%)                 0.03        0.03         0.0
+  eligible cells outside the training range: dist_roads (%)                  0.0         0.0         0.0
+  eligible cells outside the training range: dist_coast (%)                  0.1         0.1        0.22
+  eligible cells outside the training range: slope (%)                       0.0         0.0         0.0
+  eligible cells outside the training range: dist_port (%)                  0.13        0.12        0.28
+  eligible land before the 2045 step (2035 state) (px)                     84040       84040       34490
+  eligible land before the 2045 step (2035 state) (km2)                   75.636      75.636      31.041
+  eligible land after the 2045 step (px)                                   77560       77560       28010
+  eligible land after the 2045 step (km2)                                 69.804      69.804      25.209
+  growth allocated with TP <= 0 (px)                                           0           0           0
+
+STEP 55 COMPLETE: chained 2045 scenarios written to 2045/.

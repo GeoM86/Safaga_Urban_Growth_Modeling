@@ -87,4 +87,10 @@ python -m playwright install chromium
 - قد تُنتج إصدارات مختلفة جذرياً من scikit-learn أشجاراً مختلفة؛ ولذلك يُفضَّل الالتزام بالإصدارات المذكورة أعلاه.
 - مسار مفسر Python المكتوب في تعليمات تشغيل السكربتات (‎`C:/Users/DELL/anaconda3/python.exe`‎) هو مسار جهاز الباحث، ويكفي استخدام ‎`python`‎ من البيئة المفعّلة.
 
+## 5. التحديث: Google Colab وArcGIS Pro (نوفمبر 2026)
+
+- **Google Colab** أصبح بيئة التشغيل المعتمدة: الكراسة ‎`Safaga_Chapter5_Colab.ipynb`‎ تثبت المكتبات الناقصة، وتربط Google Drive، وتصادق على Earth Engine بمعرّف مشروع الباحث، وتشغّل السكربتات نفسها دون تعديل. وقد أُعيد تشغيل السلسلة في بيئة Linux بإصدارات أحدث فطابقت الخرائط خلية بخلية.
+- **ArcGIS Pro (Python المضمنة، ‎`arcpy`‎):** السكربتات 41–44 تُشغَّل من نافذة Python في ArcGIS Pro أو بالأمر ‎`"C:/Program Files/ArcGIS/Pro/bin/Python/Scripts/propy.bat" scripts/41_arcgis_pro_cleanup.py`‎، وتستخدم ‎`arcpy`‎ (قراءة الطبقات وكتابتها وإضافتها للخريطة) مع NumPy وSciPy (‎`label`‎، ‎`binary_opening`‎، ‎`distance_transform_edt`‎، ‎`uniform_filter`‎) لتنظيف طبقات عرض الكتلة العمرانية. والمسار ‎`ROOT`‎ في أعلى كل سكربت هو مسار جهاز الباحث ويُعدَّل عند التشغيل.
+- **مصادر جديدة للبيانات:** SRTM بدقة ثانية قوسية واحدة، وMERIT Hydro (الإصدار 1.0.1)، وشكل الوحدات الصخرية من الفصل الثاني.
+
 </div>

@@ -42,3 +42,17 @@ CLAUDE.md
 
 # internal mask of the restricted special-use area (never published)
 local/
+
+# ---------------------------------------------------------------- Nov 2026 update (terrain/geology drivers, 2045, Colab)
+2045/*.tif
+2045/quicklooks/
+Revision_TerrainDrivers/*.npz
+Revision_TerrainDrivers/*.npy
+Revision_TerrainDrivers/*.tif
+Revision_*/**/*.tif
+Revision_*/**/*.pkl
+Revision_*/ArcGIS_Layers/
+ArcGIS_Pro_Chapter5/
+Thesis_Figures_Colab/
+Thesis_Figures_Final/
+*.kmz
