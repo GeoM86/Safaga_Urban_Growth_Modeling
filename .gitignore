@@ -20,7 +20,8 @@ __pycache__/
 2025/*.gpkg
 */quicklooks/
 */labelling/*.pdf
-2035/
+2035/*.tif
+2035/quicklooks/
 Drivers/
 Model/*.tif
 Final_Products/*.tif
