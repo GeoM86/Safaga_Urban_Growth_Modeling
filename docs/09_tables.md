@@ -1,150 +1,150 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# دليل ملفات الجداول
+# Table file guide
 
-يضم المجلد ‎`Tables/`‎ جداول نتائج كل الخطوات (105 ملفات CSV) وملف ‎`Final_Summary.xlsx`‎. يبدأ اسم كل جدول برقم الخطوة التي أنتجته، وكل الجداول بترميز UTF-8 وبفاصلة عادية.
+The folder `Tables/` contains results for all steps (105 files CSV) and file `Final_Summary.xlsx`. Each filename starts with its generating step number, Tables use encoding UTF-8 and comma delimiters.
 
-> **تنبيه مهم:** جداول الخطوات 24–36 (ومنها ‎`Final_Summary.xlsx`‎) تحمل النتائج **الأصلية** قبل قاعدة التضاريس، ولم تُعدَّل. أما الأرقام المعتمدة في الفصل (النسخة v3) فمصدرها الخطوة 38: ‎`Revision_TerrainRule/38_terrain_rule_summary.csv`‎ (أهم النتائج: الأصلية مقابل المعدلة) و‎`Revision_TerrainRule/38_terrain_rule_numbers.json`‎ (كل رقم ورد في الفصل بعدد الخلايا؛ والمساحة = عدد الخلايا × 0.0009 كم²). وجداول الخطوات 01–23 و29a–31 (خرائط العمران) لم تتأثر بالقاعدة.
+> **Important:** Tables for Steps 24–36 (including `Final_Summary.xlsx`) retain the **original results** before the terrain rule, unchanged. The chapter's adopted figures (version v3) come from Step 38: `Revision_TerrainRule/38_terrain_rule_summary.csv` (key results: original versus revised) and `Revision_TerrainRule/38_terrain_rule_numbers.json` (every chapter estimate in cells, area = cell count × 0.0009 km²). Tables from Steps 01–23 and 29a–31 (Built-up maps) were unaffected by the rule.
 
-> **تحديث نوفمبر 2026:** أرقام النمذجة والإسقاط المعتمدة الآن مصدرها الخطوة 63 (النموذج M2) في ‎`Revision_TerrainDrivers/`‎، انظر القسم الأخير.
+> **November update 2026:** Current modeling and projection results come from Step 63 (model M2) in `Revision_TerrainDrivers/`, see final section.
 
-اصطلاحات الأعمدة المتكررة:
+Common column conventions:
 
-- ‎`class`‎: ‏1 عمران، و0 غير عمران. ‎`zone`‎: ‏‎`South`‎ أو ‎`City`‎ أو ‎`North-resorts`‎. ‎`block`‎: رقم البلوك (1 كم²). ‎`fold`‎: رقم الطية (1–5). ‎`x`‎ و‎`y`‎: إحداثيا مركز الخلية (EPSG:32636)، و‎`row`‎ و‎`col`‎: موقعها في الشبكة المرجعية.
-- ‎`stratum`‎: طبقة العينة: ‎`urban`‎ عمران، و‎`desert_bright`‎ و‎`desert_dark`‎ صحراء ساطعة وداكنة، و‎`rock_mountain`‎ صخور وسفوح، و‎`sabkha`‎ سبخات، و‎`vegetation_garden`‎ حدائق، و‎`water_aoi`‎ مياه داخل المنطقة، و‎`sea_nearshore`‎ و‎`sea_shallow`‎ و‎`sea_deep`‎ مياه البحر القريبة والضحلة والعميقة، و‎`gravel_plain`‎ السهل الحصوي، و‎`grey_plain`‎ نقاط السهل الرمادي.
-- ‎`count_x900_km2`‎: المساحة = عدد الخلايا × 900 م²؛ و‎`pixelArea_km2`‎: المساحة الجيوديسية من Earth Engine للمقارنة.
-- ‎`TP`‎ و‎`FP`‎ و‎`FN`‎ و‎`TN`‎: عناصر مصفوفة الخطأ لفئة العمران (أو النمو).
+- `class`: 1 built-up, and 0 non-built-up. `zone`: `South` or `City` or `North-resorts`. `block`: block ID (1 km²). `fold`: fold ID (1–5). `x` and `y`: cell-center coordinates (EPSG:32636), and `row` and `col`: reference grid indices.
+- `stratum`: sample stratum: `urban` built-up, and `desert_bright` and `desert_dark` bright and dark desert, and `rock_mountain` rocks and slopes, and `sabkha` sabkhas, and `vegetation_garden` gardens, and `water_aoi` inland water, and `sea_nearshore` and `sea_shallow` and `sea_deep` nearshore, shallow and deep marine waters, and `gravel_plain` gravel plain, and `grey_plain` grey plain points.
+- `count_x900_km2`: Area = cell count × 900 m ², and `pixelArea_km2`: geodesic area from Earth Engine for comparison.
+- `TP` and `FP` and `FN` and `TN`: confusion matrix entries for built-up land (or growth).
 
-## المرحلة الأولى: الشبكة المرجعية وخريطة 2003
+## Phase one: Reference grid and map for 2003
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`01_study_area_grid_summary.csv`‎ | معاملات الشبكة المرجعية ومنطقة الدراسة (النظام، والخلية، والأبعاد، والمساحات) |
-| ‎`01_landsat_native_grid_check.csv`‎ | فحص انطباق شبكة مشاهد لاندسات الأصلية في التواريخ الثلاثة على الشبكة المرجعية (PASS) |
-| ‎`02_landsat2003_inventory.csv`‎ | جرد مشاهد Landsat 5 لعام 2003: التاريخ، والمسار والصف، ونسبة السحب، ونسبة التغطية والخلايا الصالحة في منطقة الدراسة |
-| ‎`02_landsat2003_inventory_dates.csv`‎ | الجرد مجمعاً حسب تاريخ الالتقاط |
-| ‎`02_landsat2003_inventory_summary.csv`‎ | ملخص الجرد: عدد المشاهد والتواريخ وتوزيع المشاهدات الصالحة لكل خلية |
-| ‎`03_composite2003_scenes.csv`‎ | المشاهد الداخلة في مركبة 2003 وأولوية كل منها في الفسيفساء |
-| ‎`03_feat2003_stats.csv`‎ | إحصاءات نطاقات مكدس المتغيرات (القيم الصالحة، والحد الأدنى والأقصى، والمئينات، والقيم خارج المدى 0–1) |
-| ‎`04_seed_thresholds.csv`‎ | العتبات المحسوبة لعام 2003 (‎`T_ghsl`‎ و‎`T_s`‎ و‎`T_v`‎ و‎`T_w`‎ و‎`E_sea`‎ و‎`D_ns`‎ و‎`T_vis`‎) والقيم الثابتة وطريقة حساب كل منها |
-| ‎`04_threshold_comparison.csv`‎ | المقارنة بين عتبة أوتسو والعتبة الأشد (0.3) وتطبيق قاعدة 90% من البلوكات |
-| ‎`04_candidate_counts.csv`‎ | أعداد الخلايا المرشحة لكل طبقة، ومراحل تصفية بذور العمران، واختبارات الحساسية لمسافة البعد عن البناء |
-| ‎`04_ghsl_built_fraction_distribution.csv`‎ | توزيع نسبة المسطح المبني في GHSL لكل حقبة |
-| ‎`05_samples_2003.csv`‎ | عينات التدريب الأولى (398 عينة) بإحداثياتها وطبقتها ومنطقتها وبلوكها وطيتها وقيم متغيراتها |
-| ‎`05_sample_allocation_2003.csv`‎ | توزيع عينات غير العمران على الطبقات بقاعدة الغلاف الطيفي للعمران |
-| ‎`05_folds_2003.csv`‎ | تكوين الطيات الخمس (البلوكات والعينات) |
-| ‎`05_separability_2003.csv`‎ | قابلية الفصل (Jeffries–Matusita) بين كل طبقة والعمران |
-| ‎`SpatialCV_2003.csv`‎ | مؤشرات التحقق المكاني لكل طية بمجموعتي المتغيرات (12 متغيراً، ودون الارتفاع) |
-| ‎`06_cv_diagnostics_2003.csv`‎ | تشخيص التحقق المكاني: مصفوفة الخطأ المجمعة، ونسبة التصنيف عمراناً في كل طبقة، واستدعاء العمران حسب المنطقة، وأهمية المتغيرات، وخطأ خارج الحقيبة |
-| ‎`06_cv_predictions_2003.csv`‎ | تنبؤ التحقق المتقاطع لكل عينة بالمجموعتين |
-| ‎`06_elevation_sensitivity_2003.csv`‎ | قاعدة متغير الارتفاع: المتوسط والانحراف والفرق لكل مؤشر |
-| ‎`07_urban_area_2003_provisional.csv`‎ | مساحة العمران في الخريطة المبدئية |
-| ‎`07_map_diagnostics_2003_provisional.csv`‎ | تشخيص الخريطة المبدئية: الإنذارات الكاذبة المرشحة (عمران على بعد يزيد على 300 م من بناء GHSL) حسب المنطقة |
-| ‎`08_gravel_samples_2003.csv`‎ | عينات السهل الحصوي (47 عينة) |
-| ‎`09_experiments_2003.csv`‎ | المقارنة بين النموذج الأساسي والتجربتين A وB وتطبيق قاعدتها |
-| ‎`09_cv_experiments_2003.csv`‎ | مؤشرات كل طية للنماذج الثلاثة |
-| ‎`11_greyplain_samples_2003.csv`‎ | عينات السهل الرمادي (56 عينة) بتسميات الباحث |
-| ‎`11_greyplain_comparison_2003.csv`‎ | المقارنة بين النموذجين A وA2 |
-| ‎`11_cv_greyplain_2003.csv`‎ | مؤشرات كل طية للنموذجين A وA2 |
-| ‎`13_review_changes_2003.csv`‎ | سجل تطبيق المراجعة العمياء (128 نقطة): التسمية السابقة، والمراجعة، والإجراء |
-| ‎`13_samples_A3_2003.csv`‎ | عينات النموذج A3 بعد المراجعة (437 عينة) |
-| ‎`13_comparison_2003.csv`‎ | المقارنة بين النماذج A وA2 وA3 |
-| ‎`13_cv_2003.csv`‎ | مؤشرات كل طية للنماذج الثلاثة |
-| ‎`14_balance_test_2003.csv`‎ | اختبار الموازنة: A3 مقابل A3b وتطبيق القاعدة |
-| ‎`14_cv_balance_2003.csv`‎ | مؤشرات كل طية للنموذجين |
-| ‎`14_model_A3b_2003.csv`‎ | مواصفات النموذج المعتمد A3b: المتغيرات، والمصنِّف ومعاملاته، والعينات لكل طبقة، ومؤشرات التحقق، والمساحة، وفحوص المعقولية |
-| ‎`14_samples_A3b_2003.csv`‎ | عينات النموذج A3b ‏(142 عمران / 142 غير عمران) |
-| ‎`14_urban_area_2003_A3b.csv`‎ | مساحة العمران في خريطة A3b حسب المنطقة |
-| ‎`15_sensitivity_2003.csv`‎ | جدول الحساسية للنماذج الخمسة (A وA2 وA3 وA3b وA3c) على العينات المراجَعة نفسها |
-| ‎`15_cv_sensitivity_2003.csv`‎ | مؤشرات كل طية في تحليل الحساسية |
-| ‎`15_samples_A3c_2003.csv`‎ | عينات النموذج A3c بعد الزيادة العشوائية (العمود ‎`copy`‎: ‏0 للعينة الأصلية و1 للنسخة المكررة) |
-| ‎`16_urban_area_2003_Final.csv`‎ | مساحة خريطة 2003 المجمدة: الإجمالية، والمدنية، وحسب المنطقة |
+| `01_study_area_grid_summary.csv` | Grid and study area parameters (the coordinate system, cell, dimensions, areas) |
+| `01_landsat_native_grid_check.csv` | Check native Landsat alignment against the reference grid for all dates (PASS) |
+| `02_landsat2003_inventory.csv` | Scene inventory for Landsat 5 for 2003: Date, path and row, cloud fraction, coverage and valid cell share within the study area |
+| `02_landsat2003_inventory_dates.csv` | Inventory by acquisition date |
+| `02_landsat2003_inventory_summary.csv` | Inventory summary: Scene and date counts and distribution of valid observations per cell |
+| `03_composite2003_scenes.csv` | Scenes used in the composite for 2003 mosaic priority |
+| `03_feat2003_stats.csv` | Predictor stack band statistics (valid values, minimum and maximum, percentiles, out-of-range values 0–1) |
+| `04_seed_thresholds.csv` | Thresholds computed for 2003 (`T_ghsl` and `T_s` and `T_v` and `T_w` and `E_sea` and `D_ns` and `T_vis`) constants and derivations |
+| `04_threshold_comparison.csv` | Otsu versus stricter threshold (0.3) application of rule 90% of the blocks |
+| `04_candidate_counts.csv` | Candidate cell counts per stratum, built-up seed filtering stages, sensitivity to distance from buildings |
+| `04_ghsl_built_fraction_distribution.csv` | Built-up fraction distribution in GHSL per epoch |
+| `05_samples_2003.csv` | Initial training samples (398 samples) coordinates, stratum, zone, block, fold and predictors |
+| `05_sample_allocation_2003.csv` | Non-built-up sample allocation by built-up spectral envelope |
+| `05_folds_2003.csv` | Five-fold composition (blocks and samples) |
+| `05_separability_2003.csv` | Separability (Jeffries–Matusita) between each stratum and built-up land |
+| `SpatialCV_2003.csv` | Spatial validation by fold for both predictor sets (12 predictors, without elevation) |
+| `06_cv_diagnostics_2003.csv` | Spatial validation diagnostics: pooled confusion matrix, built-up classification rate by stratum, built-up recall by zone, variable importance, out-of-bag error |
+| `06_cv_predictions_2003.csv` | Cross-validated predictions per sample for both sets |
+| `06_elevation_sensitivity_2003.csv` | Elevation decision rule: mean, standard deviation and difference by metric |
+| `07_urban_area_2003_provisional.csv` | Preliminary built-up area |
+| `07_map_diagnostics_2003_provisional.csv` | Preliminary map diagnostics: potential false alarms (built-up cells farther than 300 m from buildings in GHSL) by zone |
+| `08_gravel_samples_2003.csv` | Gravel plain samples (47 samples) |
+| `09_experiments_2003.csv` | Baseline and two experiments A and B decision rule application |
+| `09_cv_experiments_2003.csv` | Fold metrics for three models |
+| `11_greyplain_samples_2003.csv` | Grey plain samples (56 samples) researcher labels |
+| `11_greyplain_comparison_2003.csv` | Two-model comparison A and A2 |
+| `11_cv_greyplain_2003.csv` | Fold metrics for both models A and A2 |
+| `13_review_changes_2003.csv` | Blind-review audit trail (128 points): previous label, review, action |
+| `13_samples_A3_2003.csv` | Model samples A3 after review (437 samples) |
+| `13_comparison_2003.csv` | Model comparison A and A2 and A3 |
+| `13_cv_2003.csv` | Fold metrics for three models |
+| `14_balance_test_2003.csv` | Balancing test: A3 versus A3b rule application |
+| `14_cv_balance_2003.csv` | Fold metrics for both models |
+| `14_model_A3b_2003.csv` | Adopted model specification A3b: predictors, classifier and parameters, sample counts by stratum, validation metrics, area, plausibility checks |
+| `14_samples_A3b_2003.csv` | Model samples A3b (142 built-up / 142 non-built-up) |
+| `14_urban_area_2003_A3b.csv` | Built-up area on map A3b by zone |
+| `15_sensitivity_2003.csv` | Five-model sensitivity table (A and A2 and A3 and A3b and A3c) using identical reviewed samples |
+| `15_cv_sensitivity_2003.csv` | Fold metrics for sensitivity analysis |
+| `15_samples_A3c_2003.csv` | Model samples A3c after random oversampling (column `copy`: 0 for originals and 1 for duplicates) |
+| `16_urban_area_2003_Final.csv` | Mapped area for 2003 frozen: total, civilian, by zone |
 
-## المرحلة الثانية: خريطة 2014
+## Phase two: Map for 2014
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`17_landsat2014_inventory.csv`‎، ‎`_dates.csv`‎، ‎`_summary.csv`‎ | جرد مشاهد Landsat 8 لعام 2014 (البنية نفسها لجداول الخطوة 02) |
-| ‎`18_composite2014_scenes.csv`‎، ‎`18_feat2014_stats.csv`‎ | مشاهد مركبة 2014 وإحصاءات متغيراتها |
-| ‎`19_seed_thresholds_2014.csv`‎، ‎`19_threshold_comparison_2014.csv`‎، ‎`19_candidate_counts_2014.csv`‎، ‎`19_ghsl_built_fraction_distribution_2014.csv`‎ | عتبات 2014 والمرشحات (البنية نفسها لجداول الخطوة 04) |
-| ‎`20_samples_2014.csv`‎، ‎`20_gravel_samples_2014.csv`‎، ‎`20_sample_allocation_2014.csv`‎، ‎`20_folds_2014.csv`‎، ‎`20_separability_2014.csv`‎ | عينات 2014 الأولى (البنية نفسها لجداول الخطوتين 05 و08) |
-| ‎`22_review_changes_2014.csv`‎ | سجل تطبيق المراجعة العمياء لعام 2014 (181 نقطة) |
-| ‎`22_samples_reviewed_2014.csv`‎ | العينات بعد المراجعة (446 عينة) |
-| ‎`22_samples_balanced_2014.csv`‎ | العينات بعد الموازنة A3b ‏(141 / 141) |
-| ‎`22_cv_2014.csv`‎ | مؤشرات التحقق المكاني لكل طية |
-| ‎`22_model_2014.csv`‎ | مواصفات نموذج 2014: نتيجة المراجعة، والعينات، ومؤشرات التحقق، ونسبة التضمين في كل طبقة، واستدعاء العمران حسب المنطقة، والمساحة |
-| ‎`22_urban_area_2003_2014.csv`‎ | مقارنة مساحة العمران بين 2003 و2014 حسب المنطقة |
-| ‎`23_urban_area_change_2003_2014.csv`‎ | التغير 2003–2014 بعد قاعدة ثبات العمران، وحجم عدم الاتساق |
+| `17_landsat2014_inventory.csv`, `_dates.csv`, `_summary.csv` | Scene inventory for Landsat 8 for 2014 (Same structure as tables for Step 02) |
+| `18_composite2014_scenes.csv`, `18_feat2014_stats.csv` | Composite scenes for 2014 predictor statistics |
+| `19_seed_thresholds_2014.csv`, `19_threshold_comparison_2014.csv`, `19_candidate_counts_2014.csv`, `19_ghsl_built_fraction_distribution_2014.csv` | Thresholds for 2014 candidates (Same structure as tables for Step 04) |
+| `20_samples_2014.csv`, `20_gravel_samples_2014.csv`, `20_sample_allocation_2014.csv`, `20_folds_2014.csv`, `20_separability_2014.csv` | 2014 samples initial (Same structure as tables for Steps 05 and 08) |
+| `22_review_changes_2014.csv` | Blind-review log for 2014 (181 points) |
+| `22_samples_reviewed_2014.csv` | Reviewed samples (446 samples) |
+| `22_samples_balanced_2014.csv` | Balanced samples A3b (141 / 141) |
+| `22_cv_2014.csv` | Spatial validation metrics by fold |
+| `22_model_2014.csv` | Model specification for 2014: review outcome, samples, validation metrics, commission rate by stratum, built-up recall by zone, area |
+| `22_urban_area_2003_2014.csv` | Built-up area comparison between 2003 and 2014 by zone |
+| `23_urban_area_change_2003_2014.csv` | Change 2003–2014 after urban persistence rule, magnitude of inconsistency |
 
-## المرحلة الثالثة: المعايرة 2003–2014 (نتائج أصلية)
+## Phase three: Calibration 2003–2014 (original results)
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`24_growth_2003_2014.csv`‎ | الطرق، والنمو، وخلايا عدم الاتساق، ونطاق المعايرة، والنمو حسب المنطقة (إجمالي ومدني) |
-| ‎`25_drivers_2003_stats.csv`‎ | إحصاءات المحركات الستة من حالة 2003 |
-| ‎`25_driver_correlations_2003.csv`‎ | مصفوفة ارتباط سبيرمان بين المحركات |
-| ‎`26_rf_samples_2003_2014.csv`‎ | عينات نموذج احتمالية النمو (الخلية، والفئة، والبلوك، والطية، وقيم المحركات) |
-| ‎`26_rf_cv_2003_2014.csv`‎ | مؤشرات التحقق المكاني لكل طية (AUC وF1 والدقة والاستدعاء عند 0.5) |
-| ‎`26_rf_importance_2003_2014.csv`‎ | أهمية المحركات بالتبديل (انخفاض AUC) وبالنقاء |
-| ‎`27_ca_calibration_grid.csv`‎ | نتائج التركيبات الثماني عشرة للخلايا الذاتية (متوسط FoM وانحرافه والإصابات والإخفاقات والإنذارات الكاذبة) |
-| ‎`27_ca_selected.csv`‎ | التركيبة المختارة ونموذج الاحتمالية وحدها |
-| ‎`27_leapfrog_2003_2014.csv`‎ | نسبة النمو القافز بنوافذ 3 × 3 و5 × 5 و7 × 7 |
-| ‎`27b_regional_demand_sensitivity.csv`‎ | الطلب الموحد مقابل الطلب الإقليمي حسب المنطقة |
-| ‎`27b_regional_demand_decision.csv`‎ | تطبيق قاعدة جولة التحسين الوحيدة |
-| ‎`28_predicted_2025_summary.csv`‎ | ملخص التنبؤ المجمد بعام 2025 ومرجع الاحتمالية وحدها: الخلايا المؤهلة، والطلب، والنمو حسب المنطقة، والمساحات، وبصمة التنبؤ المجمد |
+| `24_growth_2003_2014.csv` | roads, growth, inconsistent cells, calibration domain, growth by zone (total and civilian) |
+| `25_drivers_2003_stats.csv` | Six driver statistics at baseline 2003 |
+| `25_driver_correlations_2003.csv` | Spearman driver correlation matrix |
+| `26_rf_samples_2003_2014.csv` | Growth probability model samples (cell, class, block, fold, driver values) |
+| `26_rf_cv_2003_2014.csv` | Spatial validation metrics by fold (AUC and F1 precision and recall at 0.5) |
+| `26_rf_importance_2003_2014.csv` | Permutation importance of drivers (decrease in AUC) and impurity-based importance |
+| `27_ca_calibration_grid.csv` | Results for eighteen CA parameter combinations (mean FoM standard deviation, hits, misses and false alarms) |
+| `27_ca_selected.csv` | Selected combination and probability-only model |
+| `27_leapfrog_2003_2014.csv` | Leapfrog growth share using windows of 3 × 3 and 5 × 5 and 7 × 7 |
+| `27b_regional_demand_sensitivity.csv` | Pooled versus regional demand by zone |
+| `27b_regional_demand_decision.csv` | Single refinement decision |
+| `28_predicted_2025_summary.csv` | Frozen prediction summary for 2025 probability-only baseline: Eligible cells, demand, growth by zone, areas, frozen prediction checksum |
 
-## المرحلة الرابعة: خريطة 2025 والتحقق
+## Phase four: Map for 2025 and validation
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`29a_landsat2025_inventory.csv`‎، ‎`_dates.csv`‎، ‎`_summary.csv`‎ | جرد مشاهد Landsat 8 و9 لعام 2025 |
-| ‎`29b_composite2025_scenes.csv`‎، ‎`29b_feat2025_stats.csv`‎ | مشاهد مركبة 2025 وإحصاءات متغيراتها |
-| ‎`29c_seed_thresholds_2025.csv`‎، ‎`29c_threshold_comparison_2025.csv`‎، ‎`29c_candidate_counts_2025.csv`‎، ‎`29c_ghsl_built_fraction_distribution_2025.csv`‎ | عتبات 2025 والمرشحات (ومنها ‎`T_s`‎ = 8.075° المستخدم في قاعدة التضاريس) |
-| ‎`29d_samples_2025.csv`‎، ‎`29d_gravel_samples_2025.csv`‎، ‎`29d_sample_allocation_2025.csv`‎، ‎`29d_folds_2025.csv`‎، ‎`29d_separability_2025.csv`‎ | عينات 2025 الأولى |
-| ‎`30_review_changes_2025.csv`‎ | سجل تطبيق المراجعة العمياء لعام 2025 (192 نقطة) |
-| ‎`30_samples_reviewed_2025.csv`‎، ‎`30_samples_balanced_2025.csv`‎ | العينات بعد المراجعة (486) وبعد الموازنة (192 / 192) |
-| ‎`30_cv_2025.csv`‎، ‎`30_model_2025.csv`‎ | مؤشرات التحقق المكاني لكل طية، ومواصفات نموذج 2025 (البنية نفسها لجدول الخطوة 22) |
-| ‎`30_urban_area_2003_2014_2025.csv`‎ | مساحة العمران في التواريخ الثلاثة حسب المنطقة |
-| ‎`31_freeze_2025.csv`‎ | بيانات تجميد خريطة 2025 المرصودة وبصمتها ومنطقة التقاطع الغربي |
-| ‎`32_validation_2025.csv`‎ | التحقق (نتائج أصلية): النماذج الثلاثة بالنطاق الكامل ودون منطقة التقاطع، بكل المؤشرات |
-| ‎`32_validation_multires_2025.csv`‎ | التطابق متعدد الدقات (30 و90 و150 م) مقارنة بالنموذج الصفري |
-| ‎`32_validation_by_zone_2025.csv`‎ | نتائج التحقق حسب المناطق |
+| `29a_landsat2025_inventory.csv`, `_dates.csv`, `_summary.csv` | Scene inventory for Landsat 8 and 9 for 2025 |
+| `29b_composite2025_scenes.csv`, `29b_feat2025_stats.csv` | Composite scenes for 2025 predictor statistics |
+| `29c_seed_thresholds_2025.csv`, `29c_threshold_comparison_2025.csv`, `29c_candidate_counts_2025.csv`, `29c_ghsl_built_fraction_distribution_2025.csv` | Thresholds for 2025 candidates (including `T_s` = 8.075° used in the terrain rule) |
+| `29d_samples_2025.csv`, `29d_gravel_samples_2025.csv`, `29d_sample_allocation_2025.csv`, `29d_folds_2025.csv`, `29d_separability_2025.csv` | samples 2025 initial |
+| `30_review_changes_2025.csv` | Blind-review log for 2025 (192 points) |
+| `30_samples_reviewed_2025.csv`, `30_samples_balanced_2025.csv` | Reviewed samples (486) after balancing (192 / 192) |
+| `30_cv_2025.csv`, `30_model_2025.csv` | Spatial validation metrics by fold, and model specification 2025 (Same structure as table for Step 22) |
+| `30_urban_area_2003_2014_2025.csv` | Built-up area by zone across all three dates |
+| `31_freeze_2025.csv` | Map freeze metadata observed in 2025 map, checksum and western junction |
+| `32_validation_2025.csv` | Validation (original results): Three models with and without the junction, all metrics |
+| `32_validation_multires_2025.csv` | Multiresolution agreement (30, 90 and 150 m) relative to the null model |
+| `32_validation_by_zone_2025.csv` | Validation by zone |
 
-## المرحلة الخامسة: إعادة المعايرة ورؤية 2035 (نتائج أصلية)
+## Phase five: Recalibration and projections for 2035 (original results)
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`33_rf_samples_2014_2025.csv`‎، ‎`33_rf_cv_2014_2025.csv`‎، ‎`33_rf_importance_2014_2025.csv`‎ | نموذج احتمالية النمو للفترة 2014–2025 (البنية نفسها لجداول الخطوة 26) |
-| ‎`33_ca_calibration_grid_2014_2025.csv`‎، ‎`33_ca_selected_2014_2025.csv`‎ | إعادة معايرة الخلايا الذاتية والتركيبة المختارة |
-| ‎`33_leapfrog_2014_2025.csv`‎ | النمو القافز في الفترة الثانية |
-| ‎`34_predicted_2035_summary.csv`‎ | سيناريو استمرار الاتجاه: الطلب، والخلايا المؤهلة، والعمران حسب المنطقة، والبصمة |
-| ‎`35_scenarios_2035.csv`‎ | مقارنة السيناريوهات الثلاثة: المساحات حسب المنطقة، والتطابق مع نمو استمرار الاتجاه، والنمو على الانحدار وفي حرم الشاطئ ونطاق الأودية، والبعد عن عمران 2025، وعدد البقع الجديدة ومتوسط حجمها، والملء الداخلي |
+| `33_rf_samples_2014_2025.csv`, `33_rf_cv_2014_2025.csv`, `33_rf_importance_2014_2025.csv` | Growth probability model for 2014–2025 (Same structure as tables for Step 26) |
+| `33_ca_calibration_grid_2014_2025.csv`, `33_ca_selected_2014_2025.csv` | CA recalibration and selected parameters |
+| `33_leapfrog_2014_2025.csv` | Second-period leapfrog growth |
+| `34_predicted_2035_summary.csv` | Business-as-usual scenario: demand, eligible cells, built-up area by zone, checksum |
+| `35_scenarios_2035.csv` | Three-scenario comparison: areas by zone, overlap with business-as-usual growth, growth on slopes, within coastal setbacks and in wadis, distance to development in 2025, new patch count and mean size, infill |
 
-## الإغلاق
+## Finalization
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`37_intrarater_2003.csv`‎ | (غير موجود في جداول المشروع الحالية) يُنتجه ‎`scripts/37_intrarater_2003.py --score`‎: الاتفاق بين التسمية الأولى وإعادة التسمية لكل نقطة، والنسبة الكلية |
-| ‎`Final_Summary.xlsx`‎ | ملخص مجمع من جداول الخطوات (نتائج أصلية) في سبع أوراق: ‎`Classification_CV`‎، و‎`Urban_areas`‎، و‎`Growth`‎، و‎`RF_growth_model`‎، و‎`CA_calibration`‎، و‎`Validation_2025`‎، و‎`Scenarios_2035`‎؛ وتذكر كل ورقة الجدول الذي نُقلت منه |
+| `37_intrarater_2003.csv` | (absent from current project tables) generated by `scripts/37_intrarater_2003.py --score`: Pointwise agreement between original and repeated labels, overall agreement |
+| `Final_Summary.xlsx` | Summary compiled from step tables (original results) in seven sheets: `Classification_CV`, and `Urban_areas`, and `Growth`, and `RF_growth_model`, and `CA_calibration`, and `Validation_2025`, and `Scenarios_2035`, each sheet identifies its source table |
 
-## نتائج الخطوة 38 (الأرقام المعتمدة)
+## results from Step 38 (Adopted figures)
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`Revision_TerrainRule/38_terrain_rule_summary.csv`‎ | أهم النتائج في عمودين: بعد قاعدة التضاريس، والأصلية |
-| ‎`Revision_TerrainRule/38_terrain_rule_numbers.json`‎ | كل أرقام الفصل v3: المساحات حسب المنطقة، والنمو، والنمو القافز، ونموذجا الغابات العشوائية (AUC وF1 والأهمية)، وشبكتا المعايرة، والتنبؤ بعام 2025، والتحقق بكل صوره، والطلب، والسيناريوهات |
+| `Revision_TerrainRule/38_terrain_rule_summary.csv` | Key results in two columns: after the terrain rule, and original |
+| `Revision_TerrainRule/38_terrain_rule_numbers.json` | All chapter figures v3: areas by zone, growth, leapfrog growth, two random forest models (AUC and F1 importance), two calibration grids, prediction for 2025, all validation variants, demand, and scenarios |
 
-## نتائج الخطوات 63a–65 (الأرقام المعتمدة الآن)
+## Results of Steps 63a–65 (Current adopted figures)
 
-| الملف في ‎`Revision_TerrainDrivers/`‎ | المحتوى |
+| File in `Revision_TerrainDrivers/` | Contents |
 |---|---|
-| ‎`preregistration_terrain_drivers.md`‎ | التسجيل المسبق للمحركات الطبيعية، والتعديلان (أ) و(ب) |
-| ‎`63_numbers_M0.json`‎، ‎`63_numbers_M1.json`‎، ‎`63_numbers_M2.json`‎ | كل أرقام النموذج: AUC وأهمية المحركات، وشبكتا المعايرة، والتحقق (كامل ودون منطقة التقاطع)، وسيناريوهات 2035 و2045 بالمناطق والقيود |
-| ‎`63_adopted.txt`‎ | النموذج المعتمد بقاعدة الاعتماد (M2) |
-| ‎`63_driver_correlations_M2.csv`‎ | مصفوفة ارتباط سبيرمان بين المحركات الاثني عشر (ملحق 5-11) |
-| ‎`63a_geology_units.csv`‎ | الوحدات الصخرية الإحدى عشرة: المجموعة والمساحة والنسبة وخلايا العمران المدني 2025 (ملحق 5-10) |
-| ‎`63a_georef_check.txt`‎ | فحص دقة نقل الخريطة الجيولوجية |
-| ‎`65_net_demand_sensitivity.json`‎ | حساسية 2035 و2045 للطلب الصافي (جدول 5-15) |
-| ‎`63_run_log.txt`‎ | سجل التشغيل |
+| `preregistration_terrain_drivers.md` | Preregistration of physical drivers, and amendments (A) and (B) |
+| `63_numbers_M0.json`, `63_numbers_M1.json`, `63_numbers_M2.json` | All results for model: AUC driver importance, two calibration grids, and validation (full domain and excluding the junction), and scenarios for 2035 and 2045 by zone and constraint |
+| `63_adopted.txt` | Model selected under the adoption rule (M2) |
+| `63_driver_correlations_M2.csv` | Spearman correlation matrix for twelve drivers (Appendix 5-11) |
+| `63a_geology_units.csv` | Eleven rock units: group, area, percentage and civilian built-up cells 2025 (Appendix 5-10) |
+| `63a_georef_check.txt` | Geological map transfer accuracy |
+| `65_net_demand_sensitivity.json` | sensitivity 2035 and 2045 for net demand (table 5-15) |
+| `63_run_log.txt` | Run log |
 
 </div>

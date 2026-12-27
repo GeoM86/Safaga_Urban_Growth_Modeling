@@ -1,81 +1,81 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# حدود الدراسة ومصادر عدم اليقين
+# Limitations and sources of uncertainty
 
-يجب أن تُقرأ النتائج في ضوء الحدود الآتية، وهي الحدود الواردة في الفصل (النسخة v3) في خلاصته وفي مواضعها من النص، مضافاً إليها ما يخص إعادة إنتاج النتائج من هذا المستودع (القسم 8).
+Interpret results in light of the following limitations. These reflect the chapter's discussion (version v3) in the summary and relevant sections, plus repository-specific reproducibility constraints (section 8).
 
-## 1. دقة خرائط العمران
+## 1. Built-up map accuracy
 
-| الحد | التفاصيل | أثره |
+| Limitation | Details | Impact |
 |---|---|---|
-| غياب التقييم المستقل للدقة | صُمم تقييم بعينة طبقية عشوائية لخرائط التواريخ الثلاثة (Olofsson et al., 2014)، بطبقات تشمل السهل الرمادي والطرق الصحراوية والحدائق ومنطقة التقاطع الغربي، لكنه لم يُنفَّذ لضيق الوقت | المساحات الواردة غير مصححة بالخطأ ولا تصحبها فترات ثقة |
-| التحقق المكاني أداة اختيار لا تقدير للدقة | عينات التحقق المتقاطع مختارة من خلايا عالية الثقة، وليست عينة احتمالية ممثلة للخريطة | مؤشرات OA وKappa وF1 وIoU للمقارنة بين النماذج لا لوصف دقة الخريطة كلها |
-| الأهداف العملية للدقة | اقترب F1 ‏(0.771–0.783) وIoU ‏(0.639–0.648) من الهدفين (0.80 و0.65)، بينما قل Kappa ‏(0.636–0.666) عن الهدف (0.80)؛ ولم يُعدَّل النموذج لبلوغها | تتباين صعوبة التصنيف من مكان لآخر، فارتفع الانحراف المعياري بين الطيات (F1 في 2025 بين 0.649 و0.835 بحسب الطية) |
-| حساسية المساحة لتركيب العينات | تراوحت مساحة عمران 2003 بين 6.50 و14.86 كم² بين النماذج المختبرة رغم تقارب F1 فيها (0.727–0.778) | مؤشرات التحقق المتقاطع وحدها لا تكفي للحكم على دقة تقدير المساحة |
+| No independent accuracy assessment | A stratified random assessment was designed for maps of all three years (Olofsson et al., 2014), including grey plain, desert road, garden and western junction strata, time constraints prevented implementation | Reported areas lack error adjustment and confidence intervals |
+| Spatial validation supports model selection rather than accuracy estimation | Cross-validation samples come from high-confidence cells, and do not form a representative probability sample | metrics OA and Kappa F1 and IoU use for model comparisons only |
+| Practical accuracy targets | approached F1 (0.771–0.783) and IoU (0.639–0.648) both targets (0.80 and 0.65), while Kappa (0.636–0.666) fell below target (0.80). No tuning was performed to reach these targets | Classification difficulty varies spatially, increasing standard deviation across folds (F1 in 2025 between 0.649 and 0.835 depending on the fold) |
+| Area sensitivity to sample composition | Built-up area estimates for 2003 between 6.50 and 14.86 km² varied across tested models despite similar F1 scores (0.727–0.778) | Cross-validation metrics alone cannot establish area estimation accuracy |
 
-## 2. عينات التدريب والتسميات
+## 2. Training samples and labels
 
-- **بذور GHSL:** طبقة GHS-BUILT-S تقيس مساحة المباني وحدها، فنسبتها المبنية ليست مقياساً لقاعدة الأغلبية على خلية 30 م.
-- **مفسِّر واحد:** روجعت التسميات بمفسر واحد (الباحث) مع قراءة أولية مساعدة بالذكاء الاصطناعي لصفحات المراجعة العمياء، راجعها الباحث وأكدها.
-- **الاتساق مع النفس:** 81.8% (9 من 11 نقطة) على عينة صغيرة أُعيدت تسميتها بعد مدة قصيرة؛ ومعامل كابا غير معبر لأن التسميات الأولى كلها N، وست من النقاط الإحدى عشرة ظهرت أيضاً في مراجعة الشريط الشرقي.
-- **التعمية الجزئية:** كانت التعمية جزئية لبعض النقاط (43 نقطة منخفضة النسبة المبنية خارج الشريط الشرقي في 2003).
-- **ضعف تمثيل الجنوب:** قلة عينات العمران في منطقة الجنوب لقلة البذور فيها (8 عينات في 2003 بقي منها 4 بعد المراجعة العمياء).
+- **GHSL seeds:** GHS-BUILT-S measures building footprints only, its built-up fraction does not directly represent the 30 m cell majority rule.
+- **Single interpreter:** One interpreter reviewed labels (the researcher) with AI-assisted preliminary readings of blind-review sheets, reviewed and confirmed by the researcher.
+- **Intra-observer consistency:** 81.8% (9 of 11 points) based on a small sample relabeled after a short interval. Kappa is uninformative because every initial label was N, six of eleven points also appeared in the eastern strip review.
+- **Partial blinding:** Blinding was incomplete for some points (43 low built-up fraction points outside the eastern strip in 2003).
+- **Southern underrepresentation:** Few southern built-up samples because seeds were scarce (8 samples in 2003 of which only 4 after blind review).
 
-## 3. أخطاء تصنيف معروفة في الخرائط المجمدة
+## 3. Known classification errors in frozen maps
 
-لم تُعدَّل الخرائط بعد تجميدها، وعولجت أخطاؤها بقواعد موثقة أو سُجلت هنا:
+Maps remained unchanged after freezing, Documented rules address errors or record them below:
 
-| الخطأ | التاريخ | الحجم التقريبي | المعالجة |
+| Error | Date | Approximate magnitude | Processing |
 |---|---|---|---|
-| الإفراط في تصنيف السهل الرمادي عمراناً | 2003 | 1.73 كم² داخل نافذة السهل (8.85 كم²)، و0.65 كم² شمال الشريط الشرقي | مُسجل ضمن الحدود |
-| تصنيف بعض الحدائق عمراناً | 2003 | 14 من 21 نواة حديقة (نحو 0.013 كم²) | مُسجل ضمن الحدود |
-| الطرق الصحراوية وشبكات الطرق المخططة شمال المدينة | 2014 و2025 | — | قاعدة الطرق (الخطوة 24) لما ينطبق عليه تعريفها |
-| التضمين الجزئي في منطقة التقاطع الغربي (البناء على جانبي الطريق فقط) | 2025 | 1,223 خلية من نمو الفترة الثانية | تُعرض النتائج بها وبدونها |
-| خلايا متفرقة على الكتل الجبلية والتلال المنخفضة شمال غرب المدينة | 2003 و2014 و2025 | 0.57 و1.08 و0.44 كم² داخل النطاق المدني | قاعدة التضاريس (الخطوة 38) |
-| أكوام الفوسفات على رصيف الميناء الجنوبي | — | — | مُسجل ضمن الحدود |
-| تصنيف المنطقة ذات الاستخدام الخاص بقعة عمرانية متصلة | — | — | مستبعدة من الأرقام المدنية (قيد على النمو) |
+| Grey plain overclassification as built-up | 2003 | 1.73 km² within the plain window (8.85 km²), and 0.65 km² north of the eastern strip | recorded as a limitation |
+| Some gardens classified as built-up | 2003 | 14 from 21 garden cores (approximately 0.013 km²) | recorded as a limitation |
+| Desert roads and planned networks north of the city | 2014 and 2025 | — | Road rule (Step 24) where its definition applies |
+| Partial commission at the western junction (buildings only along both sides of the road) | 2025 | 1,223 second-period growth cells | results reported with and without the area |
+| Scattered cells on mountain massifs and low northwestern hills | 2003 and 2014 and 2025 | 0.57 and 1.08 and 0.44 km² within the civilian zone | Terrain rule (Step 38) |
+| Phosphate stockpiles on the southern pier | — | — | recorded as a limitation |
+| Special-use area classified as contiguous development | — | — | excluded from civilian estimates (growth constraint) |
 
-## 4. عدم الاتساق بين التصنيفات
+## 4. Classification inconsistency
 
-بلغت مساحة الخلايا المصنفة عمراناً في بداية الفترة وغير عمران في نهايتها 3.76 كم² في الفترة 2003–2014 و3.33 كم² في الفترة 2014–2025. وهذه الخلايا مؤشر على عدم الاتساق بين التصنيفين لا على إزالة عمران، وقد استُبعدت من المعايرة والتحقق، ولذلك يقل صافي التغير كثيراً عن النمو الإجمالي.
+Cells mapped as built-up initially and non-built-up at the end covered 3.76 km² in the period 2003–2014 and 3.33 km² in the period 2014–2025. These indicate inconsistent classification rather than demolition, excluded from calibration and validation, so net change is considerably below gross growth.
 
-## 5. قاعدة التضاريس لاحقة للتحقق
+## 5. Post-validation terrain rule
 
-- أُضيفت القاعدة بعد إتمام التحقق من تنبؤ 2025 وبعد المراجعة البصرية لأشكال الفصل، فهي ليست مسجلة مسبقاً كبقية القواعد.
-- حُددت معاملاتها مرة واحدة بالمطابقة البصرية مع المركبات، ولم تُضبط على أي مؤشر للدقة؛ ويُفصح عن أثرها (FoM للتحقق من 0.217 إلى 0.223).
-- حُددت حدود التلال الشمالية بالتفسير البصري والمعرفة الميدانية، لأن دقة نموذج SRTM لا تكفي لتمييزها.
-- قد يتضمن القناع أو يغفل خلايا قليلة على أطراف الكتل الجبلية.
-- غيّرت القاعدة ترتيب محركات الفترة الثانية (كان الانحدار يتصدرها قبل تطبيقها)، وهو ما يشير إلى حساسية تقدير أهمية المحركات لأخطاء التصنيف.
+- The rule followed validation of the prediction for 2025 and visual review of chapter figures, so it was not preregistered.
+- Its parameters were set once by visual comparison with composites, without tuning to accuracy metrics, its effect is disclosed (FoM for validation from 0.217 to 0.223).
+- Northern hill boundaries reflect visual interpretation and field knowledge, because the resolution of SRTM cannot distinguish them.
+- The mask may incorrectly include or omit a few cells at mountain margins.
+- The rule changed second-period driver rankings (Slope previously ranked first), illustrating the sensitivity of driver importance to classification errors.
 
-## 5ب. المحركات الطبيعية والطلب (نوفمبر 2026)
+## 5 with. Physical drivers and demand (November 2026)
 
-- طبقة الجيولوجيا منقولة من شكل مطبوع بمقياس 1:500,000، بإزاحة تصل إلى نحو 150 م، والوحدات الإحدى عشرة مجمعة في أربع؛ والخلايا الواقعة خارج الشكل (12.7% من منطقة الدراسة) منسوبة إلى أقرب وحدة.
-- قاعدة اعتماد النموذج M2 لاحقة للتحقق، والفرق بين النماذج الثلاثة في FoM صغير (0.2234–0.2285).
-- الطلب الإجمالي (648 خلية في السنة) قرابة ضعف التغير الصافي (341)؛ ولذلك تُعرض الإسقاطات مدى بين التعريفين، و2045 تنبؤ استرشادي متسلسل.
+- The geological layer derives from a printed figure at scale 1:500,000, with displacement up to approximately 150 m, eleven units grouped into four classes, cells outside the figure (12.7% of the study area) assigned to the closest unit.
+- Model selection rule M2 post-validation, differences among the three models in FoM small (0.2234–0.2285).
+- Gross demand (648 cells per year) nearly twice net change (341), projections therefore span the two demand definitions, and 2045 indicative sequential projection.
 
-## 6. المرئيات والمركبات
+## 6. Imagery and composites
 
-- **اختلاف المستشعرات:** TM في 2003 وOLI ‏(وOLI-2 في 2025) في التاريخين الآخرين، دون معاملات تحويل بين المستشعرين؛ وقد خُفف أثر ذلك بتدريب مصنِّف مستقل بعينات مستقلة لكل تاريخ.
-- **عمق المركبات:** تفاوت عدد تواريخ الالتقاط (7 و10 و19)، وإن حظيت كل خلية بخمس مشاهدات صالحة على الأقل حتى في 2003.
-- **السحب الرقيقة:** لم يُستخدم بت السحب الرقيقة (Cirrus) في مرئيات OLI حفاظاً على تطابق قواعد الإخفاء مع TM؛ وأثره محدود في الظروف الصيفية الجافة (متوسط نسبة المشاهدات الصالحة نحو 96% في 2003، وأكثر من 99% في 2014 و2025).
+- **Sensor differences:** TM in 2003 and OLI (and OLI-2 in 2025) for the other two years, without inter-sensor conversion coefficients, Independent classifiers and training samples for each year reduced this effect.
+- **Composite depth:** Acquisition date counts varied (7 and 10 and 19), each cell still had at least five valid observations even in 2003.
+- **Cirrus clouds:** The cirrus bit was omitted (Cirrus) from imagery for OLI to maintain masking consistency with TM. Its impact is limited under dry summer conditions (Mean valid observation share approximately 96% in 2003, and more than 99% in 2014 and 2025).
 
-## 7. النموذج والسيناريوهات
+## 7. Model and scenarios
 
-- **النمو القافز:** لا يعيد النموذج إنتاج النمو المنفصل عن العمران القائم، ولم يكن للحد الأدنى للجوار (ε) أي أثر، رغم أن نحو عُشر النمو المرصود جاء منفصلاً عن العمران (11.7% في الفترة الثانية بنافذة 7 × 7)؛ ويظهر ذلك في ضعف الأداء في منطقة الشمال والمنتجعات (FoM = 0.161).
-- **الاحتمالية وحدها داخل العينة:** تفوق النموذج القائم على الاحتمالية وحدها على نموذج RF–CA داخل العينة (0.305 مقابل 0.287 في المعايرة، و0.340 مقابل 0.287 في إعادة المعايرة)، لكنه أقل منه في التحقق المستقل (0.191 مقابل 0.223)، لأن التقييم داخل العينة يجري على النمو نفسه الذي دُرب عليه النموذج.
-- **الدقة المكانية للتنبؤ:** دقة التعادل بين 90 و150 م، أي أن مهارة النموذج تظهر على مستوى الجوار لا على مستوى الخلية الواحدة، وخطأ التخصيص (6.31%) أكبر من خطأ الكمية (2.03%).
-- **الطلب الخطي:** يفترض استمرار المعدل الحديث (2014–2025)، وقد يكون مبالغاً فيه بما يصل إلى نحو 1,112 خلية بسبب منطقة التقاطع الغربي.
-- **المحركات ثابتة:** لا تتضمن مشروعات أو طرقاً جديدة مخططة بعد 2025.
-- **الاستقراء:** نسبة صغيرة جداً من الخلايا المؤهلة تقع قيمها خارج مدى التدريب (لا تتجاوز 0.13% لأي محرك في تنبؤي 2025 و2035).
-- **قيد الأودية والسيول:** استرشادي على مستوى الفرز الأولي من MERIT Hydro بدقة نحو 90 م، وليس خريطة رسمية لمخاطر السيول.
-- **طبيعة السيناريوهات:** صور بديلة ممكنة لاتجاهات النمو ومواقعه، لا تنبؤات قاطعة بما سيحدث.
+- **Leapfrog growth:** The model fails to reproduce growth detached from existing development. The neighborhood minimum (ε) had no effect, despite roughly one tenth of observed growth being detached (11.7% in the second period with a window of 7 × 7). This contributes to weaker performance in North and resorts (FoM = 0.161).
+- **Probability alone in sample:** The probability-only model outperformed RF–CA in-sample (0.305 versus 0.287 during calibration, and 0.340 versus 0.287 during recalibration), but underperformed in independent validation (0.191 versus 0.223), because in-sample evaluation uses the growth data used for training.
+- **Spatial precision of predictions:** Resolution of agreement between 90 and 150 m, indicating predictive skill at neighborhood scale rather than individual cells, allocation disagreement (6.31%) greater than quantity disagreement (2.03%).
+- **Linear demand:** assumes continuation of the recent rate (2014–2025), potential overestimate of up to approximately 1,112 cells due to the western junction.
+- **Drivers remain fixed:** excluding proposed projects or roads after 2025.
+- **Extrapolation:** Very few eligible cells have values outside the training range (at most 0.13% for any driver in the two projections for 2025 and 2035).
+- **Wadi and flood constraint:** preliminary screening layer derived from MERIT Hydro at approximately 90 m, not an official flood hazard map.
+- **Scenario interpretation:** Plausible alternative growth patterns and locations, without claiming certainty about future outcomes.
 
-## 8. حدود إعادة الإنتاج من المستودع
+## 8. Repository reproducibility limitations
 
-- **البيانات الكبيرة غير مضمنة:** المركبات والخرائط والمحركات وطبقات النموذج تُعاد إنتاجها بالسكربتات أو تُطلب من الباحث (انظر [البيانات ومصادرها](01_data.md)).
-- **الاعتماد على Google Earth Engine:** إعادة تشغيل الخطوات التي تعمل في Earth Engine تفترض بقاء المجموعات نفسها (Landsat Collection 2، وGHSL R2023A، وSRTM، وMERIT Hydro) دون إعادة معالجة، وثبات تنفيذ المصنِّف ‎`smileRandomForest`‎ على الخادم؛ والمرجع المعتمد هو الخرائط المجمدة وبصماتها في ‎`Final_Products/checksums.csv`‎.
-- **إصدارات المكتبات:** قد تُنتج إصدارات مختلفة جذرياً من scikit-learn أو NumPy أشجاراً أو ترتيبات مختلفة؛ وقد أُعيد إنتاج سلسلة الخطوات 24–35 خلية بخلية بالإصدارات المذكورة في [بيئة العمل](02_environment.md).
-- **الأشكال البيانية العربية:** تُرسم بمتصفح Chromium عبر Playwright وبخط DejaVu Sans، وقد يختلف الناتج اختلافاً طفيفاً في البكسلات إذا اختلف الخط أو إصدار المتصفح.
-- **قناع المنطقة ذات الاستخدام الخاص:** قناع داخلي تقريبي يُستخدم في الحساب فقط، ولا يُعرض أو يُصدَّر طبقةً.
+- **Large datasets excluded:** Regenerate composites, maps, drivers and model layers with the scripts or request them from the researcher (see [Data sources](01_data.md)).
+- **Dependence on Google Earth Engine:** Rerunning steps in Earth Engine assumes the same collections remain available (Landsat Collection 2, and GHSL R2023A, and SRTM, and MERIT Hydro) without reprocessing, and the classifier implementation remains consistent `smileRandomForest` on the server, Frozen maps and their checksums serve as the reference in `Final_Products/checksums.csv`.
+- **Library versions:** Substantially different versions of scikit-learn or NumPy different trees or rankings. The workflow was reproduced for Steps 24–35 cell for cell with versions listed in [Environment](02_environment.md).
+- **Arabic charts:** rendered using browser Chromium via Playwright and font DejaVu Sans, Changes in font or browser version may cause small pixel differences.
+- **Special-use area mask:** approximate internal mask used only in calculations, never displayed or exported as a layer.
 
 </div>

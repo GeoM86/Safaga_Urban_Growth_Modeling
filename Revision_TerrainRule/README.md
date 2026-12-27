@@ -1,56 +1,56 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# مراجعة 16 أكتوبر 2026: قاعدة التضاريس (الخطوة 38)
+# Revision 16 October 2026: Terrain rule (Step 38)
 
-## السبب
+## Rationale
 
-كشفت المراجعة البصرية لأشكال الفصل عن خلايا متفرقة مصنفة عمراناً في الخرائط **المجمدة** للأعوام 2003 و2014 و2025، على السفوح الصخرية الداكنة للكتل الجبلية غرب المدينة وجنوبها الغربي، وعلى التلال المنخفضة في صحراء الشمال الغربي، دون أن يقابلها بناء على الأرض. ولم يكشفها التحقق المكاني المتقاطع لأن عيناته من خلايا عالية الثقة. وأكد الباحث أن الحوض بين الجبال جنوب المنطقة جبال وأودية فقط.
+Visual inspection of chapter figures revealed scattered cells classified as built-up on maps **frozen** for 2003 and 2014 and 2025, on dark rocky slopes west and southwest of the city, and low desert hills to the northwest, despite no buildings on the ground. Spatial cross-validation missed these because samples came from high-confidence cells. The researcher confirmed that the southern intermontane basin contains only mountains and wadis.
 
-## القاعدة (اعتمدها الباحث، لاحقة للتحقق ومُفصح عنها في الرسالة)
+## Rule (adopted by the researcher, after validation and disclosed in the thesis)
 
-تُعامل الخلايا العمرانية في الخرائط المجمدة الواقعة داخل قناع التضاريس، وخلايا الطرق داخله، خطأ تضمين (غير عمران) في **كل** خطوات التحليل: النمو، والمحركات، ونموذج الغابات العشوائية، ومعايرة الخلايا الذاتية، والتنبؤ بعام 2025 والتحقق منه، وإعادة المعايرة، وسيناريوهات 2035. ولا تُعدَّل الخرائط المجمدة ولا طبقات الطرق ولا النطاق المدني (المنطق نفسه لقاعدة الطرق الصحراوية).
+Treat frozen built-up cells within the terrain mask, and road cells inside it, as commission errors (non-built-up) in **all** analysis steps: growth, drivers, random forest model, CA calibration, prediction for 2025 and validation, recalibration, and scenarios for 2035. Frozen maps, road layers and the civilian zone remain unchanged (following the desert road rule logic).
 
-قناع التضاريس = الكتل الجبلية ∪ التلال (34,212 خلية = 30.79 كم²):
+Terrain mask = Mountain massifs ∪ Hills (34,212 cells = 30.79 km²):
 
-| الجزء | التعريف | المساحة |
+| Part | Definition | Area |
 |---|---|---|
-| الكتل الجبلية | الانحدار (‎`Drivers/drv2003_slope.tif`‎) أكبر من ‎`T_s`‎ لعام 2025 ‏(8.075°، من ‎`Tables/29c_seed_thresholds_2025.csv`‎)، ثم إغلاق مورفولوجي 5 × 5 (150 م، مع حشو الحواف)، وملء الفجوات، والاحتفاظ بالمكونات المتصلة (اتصال ثماني) التي لا تقل عن 0.5 كم² | 26.76 كم² |
-| التلال | مستطيلان حددهما الباحث (بمراكز الخلايا): x ‏588.70–590.85 / y ‏2961.55–2963.25 كم، وx ‏590.85–591.32 / y ‏2961.65–2962.40 كم (تلال منخفضة داكنة لا يميزها انحدار SRTM) | 4.03 كم² |
+| Mountain massifs | slope (`Drivers/drv2003_slope.tif`) greater than `T_s` for 2025 (8.075°, from `Tables/29c_seed_thresholds_2025.csv`), then morphological closing 5 × 5 (150 m, with edge padding), fill holes, retain connected components (eight-neighbor connectivity) of at least 0.5 km² | 26.76 km² |
+| Hills | Two rectangles delineated by the researcher (using cell centers): x 588.70–590.85 / y 2961.55–2963.25 km, and x 590.85–591.32 / y 2961.65–2962.40 km (dark low hills missed by slope from SRTM) | 4.03 km² |
 
-ثُبِّتت المعاملات مرة واحدة بالمطابقة البصرية مع المرئيات، ولم تُضبط على أي مؤشر للدقة. ولا يتقاطع القناع مع المنطقة ذات الاستخدام الخاص.
+Parameters were fixed once through visual comparison with imagery, without tuning to accuracy metrics. The mask does not overlap the special-use area.
 
-## الأثر الرئيس (الأصلي ← بعد القاعدة)
+## Main effect (Original ← After rule)
 
-| البند | الأصلي | بعد القاعدة |
+| Item | Original | After rule |
 |---|---|---|
-| العمران المدني 2003 / 2014 / 2025 (كم²) | 10.78 / 12.68 / 15.42 | 10.22 / 11.60 / 14.98 |
-| خطأ التضمين المستبعد بالقناع (كم²) | — | 0.57 / 1.08 / 0.44 |
-| النمو 2003–2014 / 2014–2025 (خلية) | 6,125 / 7,356 | 5,265 / 7,128 |
-| AUC لنموذج الغابات العشوائية في الفترتين | 0.790 / 0.846 | 0.831 / 0.863 |
-| المحرك الأهم 2014–2025 | الانحدار | المسافة إلى العمران (والانحدار ثانياً) |
-| معايرة الخلايا الذاتية (N، α، ε) FoM؛ الاحتمالية وحدها | ‏(3، 0، 0) 0.2720؛ 0.274 | ‏(3، 0، 0) 0.2866 (تساوت مع N = 5 عند المنزلة الرابعة فاختير الأصغر)؛ 0.305 |
-| FoM للتحقق 2025: ‏RF–CA / الاحتمالية وحدها | 0.217 / 0.168 | 0.223 / 0.191 |
-| FoM للتحقق دون منطقة التقاطع الغربي | 0.237 | 0.245 |
-| دقة التعادل | أكبر من 150 م | بين 90 و150 م |
-| إعادة المعايرة (N، α، ε) FoM؛ الاحتمالية وحدها | ‏(5، 0، 0) 0.290؛ 0.341 | ‏(5، 0، 0) 0.287؛ 0.340 |
-| الطلب 2025–2035 (خلية) | 6,687 | 6,480 |
-| العمران المدني 2035 (كم²) | 21.43 | 20.81 |
-| نمو استمرار الاتجاه في نطاق الأودية والسيول | 2,512 خلية (نحو 38%) | 2,454 خلية (نحو 38%) |
+| civilian built-up area 2003 / 2014 / 2025 (km²) | 10.78 / 12.68 / 15.42 | 10.22 / 11.60 / 14.98 |
+| Commission errors removed by the mask (km²) | — | 0.57 / 1.08 / 0.44 |
+| growth 2003–2014 / 2014–2025 (cells) | 6,125 / 7,356 | 5,265 / 7,128 |
+| AUC for random forests in both periods | 0.790 / 0.846 | 0.831 / 0.863 |
+| Most important driver 2014–2025 | slope | distance to built-up land (slope ranks second) |
+| Cellular automata calibration (N, α, ε) FoM, probability alone | (3, 0, 0) 0.2720, 0.274 | (3, 0, 0) 0.2866 (tied with N = 5 at four decimal places so the smaller value was chosen), 0.305 |
+| FoM for validation 2025: RF–CA / probability alone | 0.217 / 0.168 | 0.223 / 0.191 |
+| FoM for validation excluding the western junction | 0.237 | 0.245 |
+| Resolution of agreement | greater than 150 m | between 90 and 150 m |
+| Recalibration (N, α, ε) FoM, probability alone | (5, 0, 0) 0.290, 0.341 | (5, 0, 0) 0.287, 0.340 |
+| demand 2025–2035 (cells) | 6,687 | 6,480 |
+| civilian built-up area 2035 (km²) | 21.43 | 20.81 |
+| Business-as-usual growth within wadi and flood corridors | 2,512 cells (approximately 38%) | 2,454 cells (approximately 38%) |
 
-## الملفات
+## Files
 
-في هذا المستودع:
+In this repository:
 
-- ‎`38_terrain_rule_numbers.json`‎: كل رقم ورد في الفصل المعدل (بعدد الخلايا؛ والمساحة = عدد الخلايا × 0.0009 كم²).
-- ‎`38_terrain_rule_summary.csv`‎: أهم النتائج، الأصلية مقابل المعدلة.
-- ‎`ArcGIS_Layers/README_ArcGIS.md`‎: دليل طبقات الإخراج في ArcGIS Pro.
+- `38_terrain_rule_numbers.json`: All revised chapter estimates (in cells, area = cell count × 0.0009 km²).
+- `38_terrain_rule_summary.csv`: key results, original versus revised.
+- `ArcGIS_Layers/README_ArcGIS.md`: Output layer guide for ArcGIS Pro.
 
-ينتجها السكربت ‎`scripts/38_terrain_rule_revision.py`‎ مع الطبقات الآتية (غير مضمنة في المستودع لحجمها):
+generated by script `scripts/38_terrain_rule_revision.py` along with the following layers (excluded because of size):
 
-- ‎`Safaga_TerrainMask.tif`‎: ‏1 الكتل الجبلية، و2 التلال، و0 غير ذلك، و255 خارج منطقة الدراسة.
-- ‎`Safaga_Growth_2003_2014_terrain.tif`‎ و‎`Safaga_Growth_2014_2025_terrain.tif`‎: النمو بعد القاعدة.
-- ‎`Safaga_Predicted_2025_terrain.tif`‎ و‎`Safaga_Predicted_2025_PRFonly_terrain.tif`‎: تنبؤا 2025.
-- ‎`Safaga_Urban_2035_{BAU,Compact,Planned}_terrain.tif`‎: سيناريوهات 2035.
+- `Safaga_TerrainMask.tif`: 1 Mountain massifs, and 2 Hills, and 0 otherwise, and 255 outside the study area.
+- `Safaga_Growth_2003_2014_terrain.tif` and `Safaga_Growth_2014_2025_terrain.tif`: growth after the rule.
+- `Safaga_Predicted_2025_terrain.tif` and `Safaga_Predicted_2025_PRFonly_terrain.tif`: two predictions for 2025.
+- `Safaga_Urban_2035_{BAU,Compact,Planned}_terrain.tif`: Scenarios 2035.
 
 <div dir="ltr">
 
@@ -60,6 +60,6 @@ python scripts/38_terrain_rule_revision.py --check --overwrite
 
 </div>
 
-مع الخيار ‎`--check`‎ يعيد السكربت أولاً تشغيل السلسلة بقناع فارغ ويتحقق من أنها تعيد إنتاج مخرجات الخطوات 24–35 المجمدة خلية بخلية، ثم يشغلها بقاعدة التضاريس. وقد أُنتجت الطبقات في بيئة مستقلة (NumPy 2.5.3، وSciPy 1.18.1، وscikit-learn 1.9.1) بالكود نفسه، وأعادت السلسلة فيها بالقناع الفارغ المخرجات المجمدة بدقة تامة.
+with the option `--check` The script first reruns the workflow with an empty mask to verify reproduction of Steps 24–35 frozen outputs cell for cell, then reruns it with the terrain rule. Layers were generated in an independent environment (NumPy 2.5.3, and SciPy 1.18.1, and scikit-learn 1.9.1) using the same code, and the empty mask reproduced the frozen outputs exactly.
 
 </div>

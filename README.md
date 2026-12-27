@@ -1,177 +1,156 @@
-<div dir="rtl">
-
-# النمذجة المكانية للنمو العمراني بمدينة سفاجا ورؤيتها المستقبلية (2003–2045)
-
-**Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt**
+# Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt (2003–2045)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GeoM86/Safaga_Urban_Growth_Modeling/blob/main/Safaga_Chapter5_Colab.ipynb)
 
-**الباحث:** Mohamed Abdelraheem — قسم الجغرافيا ونظم المعلومات الجغرافية، كلية الآداب، جامعة قنا
+**Researcher** — Mohamed Abdelraheem, Department of Geography and Geographic Information Systems, Faculty of Arts, Qena University
 
-مستودع خاص مرافق لرسالة ماجستير. يضم كل السكربتات التي بُني بها فصل النمذجة المكانية للنمو العمراني، وشرحاً تفصيلياً لكل خطوة، والجداول الناتجة، وطريقة إعادة إنتاج النتائج، على نمط مستودعات الأكواد المرافقة للأبحاث المنشورة.
+This repository accompanies a master's thesis. It contains the scripts, methods, output tables and instructions needed to reproduce the chapter on spatial modeling of urban growth.
 
-## نظرة عامة
+## Overview
 
-يستخرج المشروع خرائط ثنائية للعمران (عمران / غير عمران) لمدينة سفاجا بدقة 30 م من مرئيات لاندسات لثلاثة تواريخ (2003 و2014 و2025)، ويحلل التغير العمراني ومحركاته، ثم يبني نموذجاً هجيناً يجمع الغابات العشوائية والخلايا الذاتية (RF–CA):
+The study maps built-up and non-built-up land in Safaga at 30 m resolution for 2003, 2014 and 2025. It examines where the city grew and which factors influenced growth, then combines random forests and cellular automata (RF–CA) to simulate future development.
 
-1. **قاعدة البيانات:** شبكة مرجعية واحدة (EPSG:32636، خلية 30 م منطبقة على شبكة لاندسات الأصلية)، ومركبات وسيطية موسمية (يونيو–أكتوبر) من Landsat 5 TM و8 OLI و9 OLI-2 في Google Earth Engine.
-2. **خرائط العمران:** تصنيف بالغابات العشوائية بأحد عشر متغيراً، وعينات تدريب من بذور GHSL ومراجعة بصرية عمياء، وتحقق مكاني متقاطع بخمس طيات على بلوكات 1 كم²، ثم تجميد الخريطة لكل تاريخ.
-3. **التغير العمراني:** قواعد موثقة لثبات العمران، والطرق الصحراوية، والنطاق المدني، والتضاريس، ثم حساب النمو ومعدلاته ومحركاته.
-4. **نموذج RF–CA:** معايرة على الفترة 2003–2014 فقط، وتنبؤ بعام 2025 جُمِّد قبل استدعاء أي مرئية لذلك العام، ثم تحقق مستقل مقابل الخريطة المرصودة لعام 2025.
-5. **الرؤية المستقبلية:** إعادة معايرة على 2014–2025، ومحاكاة حتى 2035 ثم 2045 (خطوة متسلسلة) وفق ثلاثة سيناريوهات: استمرار الاتجاه، والنمو المدمج، والنمو المخطط.
-6. **الإطار الطبيعي (تحديث نوفمبر 2026):** أُضيفت إلى محركات النمو خصائص السطح (الارتفاع من SRTM، وموقع الخلية في التضاريس TPI، والبعد عن نطاق الأودية من MERIT Hydro) والتركيب الجيولوجي (أربع مجموعات صخرية منقولة من شكل الفصل الثاني)، واعتُمد النموذج M2 لأنه حقق أعلى FoM في التحقق من 2025، ونُقلت بيئة العمل إلى **Google Colab** (‎`Safaga_Chapter5_Colab.ipynb`‎).
+1. **Data preparation.** Seasonal median composites for June–October use Landsat 5 TM, 8 OLI and 9 OLI-2 imagery in Google Earth Engine. All layers share a 30 m reference grid aligned with the native Landsat grid (EPSG:32636).
+2. **Built-up mapping.** The random forest classifier uses eleven predictors and training samples derived from GHSL seeds and blind visual review. Five-fold spatial cross-validation uses 1 km² blocks. The map for each year is then frozen.
+3. **Urban change.** Documented rules address urban persistence, desert roads, the civilian study area and terrain. The analysis quantifies growth, growth rates and drivers.
+4. **RF–CA validation.** Calibration used only 2003–2014. The 2025 prediction was frozen before any imagery from that year was requested, then evaluated against the independently observed 2025 map.
+5. **Projections.** After recalibration on 2014–2025, simulations project growth to 2035 and then from 2035 to 2045 under three scenarios — business as usual, compact growth and planned growth.
+6. **Physical drivers (November 2026 update).** Additional predictors include SRTM elevation, topographic position index (TPI), distance to drainage corridors derived from MERIT Hydro and four lithological groups digitized from the Chapter 2 map. M2 achieved the highest 2025 validation figure of merit (FoM) and was selected. The workflow now runs in **Google Colab** via `Safaga_Chapter5_Colab.ipynb`.
 
-![المخطط المنهجي](docs/figures/Fig01_workflow.png)
+![Modeling workflow](docs/figures/Fig01_workflow.png)
 
-### أشكال من النتائج
+### Selected figures
 
-| المحركات الطبيعية: الارتفاع والكنتور، وTPI، والبعد عن الأودية، والمجموعات الصخرية | التحقق من تنبؤ 2025 (الإصابات والإخفاقات والإنذارات الكاذبة) |
+| Elevation, contours, TPI, distance to wadis and rock groups | 2025 validation showing hits, misses and false alarms |
 |---|---|
-| ![المحركات الطبيعية](docs/figures/ch5/Fig_5-04_terrain_geology_drivers.png) | ![التحقق 2025](docs/figures/ch5/Fig_5-07_validation_2025.png) |
+| ![Physical drivers](docs/figures/ch5/Fig_5-04_terrain_geology_drivers.png) | ![2025 validation](docs/figures/ch5/Fig_5-07_validation_2025.png) |
 
-![سيناريوهات 2035 و2045](docs/figures/ch5/Fig_5-09_scenarios_2035_2045.png)
+![Scenarios for 2035 and 2045](docs/figures/ch5/Fig_5-09_scenarios_2035_2045.png)
 
-![تطور مساحة العمران المدني 2003–2045](docs/figures/ch5/Fig_5-10_civilian_area_2003_2045.png)
+![Civilian built-up area, 2003–2045](docs/figures/ch5/Fig_5-10_civilian_area_2003_2045.png)
 
-## المبادئ المنهجية الحاكمة
+## Methodological principles
 
-- **شبكة مرجعية واحدة:** كل الطبقات تُصدَّر بنفس ‎`crs`‎ و‎`crsTransform`‎ والأبعاد، وتُفحص آلياً بعد كل تصدير.
-- **منع تسرب البيانات:** لم تُستخدم خريطة 2025 المرصودة في تدريب أو معايرة النموذج المستخدم في التنبؤ بها، والمحركات مشتقة من حالة بداية كل فترة فقط.
-- **التسجيل المسبق لقواعد القرار:** كل عتبة وقاعدة اختيار سُجلت قبل تشغيل الاختبار الذي تحكم عليه، وطُبقت كما هي. الاستثناء الوحيد قاعدة التضاريس (الخطوة 38) التي أُضيفت بعد التحقق، وهو مُفصح عنه.
-- **تجميد الخرائط المعتمدة:** لا تُعدَّل الخرائط بعد تجميدها، وتُعالج أخطاؤها المعروفة بقواعد موثقة في مرحلة التحليل.
-- **قابلية التكرار:** سكربت مرقم لكل خطوة، وبذرة عشوائية ثابتة (42)، وبصمات SHA-256 للمنتجات النهائية، وحماية من الكتابة فوق المخرجات المعتمدة.
+- Every layer uses the same `crs`, `crsTransform` and dimensions. Automated checks follow every export.
+- To prevent leakage, the model predicting 2025 was trained and calibrated without the observed 2025 map. Drivers reflect conditions at the start of each period.
+- Decision rules and thresholds were recorded before their respective tests and applied as specified. The terrain rule in Step 38 was introduced after validation. See the disclosures below for subsequent model selection.
+- Frozen maps remain unchanged. Documented analytical rules handle known errors.
+- Numbered scripts, a fixed random seed (42), SHA-256 checksums and overwrite protection support reproducibility.
 
-## محتويات المستودع
+## Repository contents
 
-<div dir="ltr">
-
-```
+```text
 Safaga_Urban_Growth_Modeling/
-├── README.md                     هذا الملف
-├── docs/                         التوثيق التفصيلي بالعربية
-├── Safaga_Chapter5_Colab.ipynb   كراسة Google Colab تشغّل السلسلة كاملة وتتحقق من البصمات
-├── scripts/                      سكربتات الخطوات 01–66 (ومنها سكربتات arcpy لبرنامج ArcGIS Pro: 41–44)
-├── thesis_figures/               أكواد أشكال الفصل (3–12) وطبقات ArcGIS Pro وتعديل الشكل 1
-├── Tables/                       جداول نتائج كل خطوة (CSV) و Final_Summary.xlsx
-├── AOI/                          حدود منطقة الدراسة (Shapefile و GeoPackage)
-├── Model/grid_config.json        تعريف الشبكة المرجعية
-├── 2003/ 2014/ 2025/labelling/   تسميات المراجعة البصرية العمياء وبروتوكولها (مدخلات من الباحث)
-├── Final_Products/checksums.csv  بصمات SHA-256 للخرائط النهائية
-├── Revision_TerrainRule/         ملخص نتائج قاعدة التضاريس (الخطوة 38) ودليل طبقات ArcGIS
-├── Revision_TerrainDrivers/      المحركات الطبيعية والجيولوجيا (63a–66): التسجيل المسبق، والأرقام، والارتباطات، ونقل الخريطة الجيولوجية
-├── 2035/ 2045/                   الأرقام المعتمدة لكل سيناريو (M2) مع حساسية الطلب الصافي، وتسجيل 2045 المسبق
-├── Revision_RingRoad/ Revision_DesertRoads/ Revision_Cleanup/   مراجعات الإخراج (39–51) بأرقامها
-├── Revision_Reclassification/    مشروع إعادة التصنيف المستقبلي (52–54): البروتوكول ونقاط التدريب
-├── docs/figures/ch5/             أشكال الفصل الخامس بترقيمه النهائي
-├── environment.yml, requirements.txt   بيئة العمل والمكتبات
-├── CITATION.cff                  بيانات الاستشهاد بالمستودع
-└── requirements_used.txt         السجل الكامل لحزم البيئة المستخدمة فعلاً
+├── README.md                     This overview
+├── docs/                         Detailed documentation
+├── Safaga_Chapter5_Colab.ipynb   Colab workflow and checksum verification
+├── scripts/                      Steps 01–66, including ArcGIS Pro arcpy scripts 41–44
+├── thesis_figures/               Figures 3–12, ArcGIS Pro layers and Figure 1 update
+├── Tables/                       Stepwise CSV results and Final_Summary.xlsx
+├── AOI/                          Study boundary in Shapefile and GeoPackage formats
+├── Model/grid_config.json        Reference grid definition
+├── 2003/ 2014/ 2025/labelling/   Researcher's blind-review labels and protocol
+├── Final_Products/checksums.csv  SHA-256 checksums for final maps
+├── Revision_TerrainRule/         Step 38 results and ArcGIS layer guide
+├── Revision_TerrainDrivers/      Steps 63a–66, preregistration, results, correlations and geology transfer
+├── 2035/ 2045/                   M2 scenario results, net-demand sensitivity and 2045 preregistration
+├── Revision_RingRoad/ Revision_DesertRoads/ Revision_Cleanup/   Output revisions 39–51
+├── Revision_Reclassification/    Future reclassification protocol and training points (52–54)
+├── docs/figures/ch5/             Chapter 5 figures with final numbering
+├── environment.yml, requirements.txt   Environment and dependencies
+├── CITATION.cff                  Citation metadata
+└── requirements_used.txt         Full inventory of packages used
 ```
 
-</div>
+Large files such as satellite composites, maps, driver layers and model rasters are excluded. Regenerate them with the scripts or request them from the researcher. See [data sources](docs/01_data.md).
 
-الملفات الكبيرة (المركبات الفضائية، والخرائط، والمحركات، وطبقات النموذج) غير مضمنة، وتُعاد إنتاجها بالسكربتات أو تُطلب من الباحث؛ انظر [البيانات ومصادرها](docs/01_data.md).
+## Workflow and scripts
 
-## مراحل العمل والسكربتات
-
-| المرحلة | السكربتات |
+| Stage | Steps |
 |---|---|
-| الشبكة المرجعية وخريطة 2003 | ‎`01`‎–‎`16`‎ (الشبكة، جرد مشاهد Landsat 5، المركبة، بذور GHSL، العينات، التحقق المكاني، التجارب، المراجعة العمياء، الموازنة، التجميد) |
-| خريطة 2014 | ‎`17`‎–‎`23`‎ (الجرد، المركبة، البذور، العينات، صفحة المراجعة، النموذج، التجميد) |
-| المعايرة 2003–2014 | ‎`24`‎ الطرق والنمو، ‎`25`‎ المحركات، ‎`26`‎ احتمالية النمو (RF)، ‎`27`‎ معايرة الخلايا الذاتية، ‎`27b`‎ اختبار الطلب الإقليمي |
-| التنبؤ بعام 2025 | ‎`28`‎ (جُمِّد قبل استدعاء أي مرئية لعام 2025) |
-| خريطة 2025 | ‎`29a`‎–‎`29e`‎ ثم ‎`30`‎ النموذج و‎`31`‎ التجميد |
-| التحقق | ‎`32`‎ (قواعد مسجلة مسبقاً) |
-| رؤية 2035 | ‎`33`‎ إعادة المعايرة، ‎`34`‎ سيناريو استمرار الاتجاه، ‎`35`‎ سيناريوها النمو المدمج والمخطط |
-| الإغلاق | ‎`36`‎ المنتجات النهائية وجدول الملخص، ‎`37`‎ اتساق المفسِّر مع نفسه |
-| المراجعة | ‎`38`‎ قاعدة التضاريس وإعادة تشغيل الخطوات 24–35 |
-| مراجعات الإخراج | ‎`39`‎–‎`40b`‎ قاعدتا الطريق الدائري والطرق الصحراوية (لم تُعتمدا في الأرقام)، ‎`41`‎–‎`44`‎ تنظيف طبقات العرض في ArcGIS Pro ‏(arcpy)، ‎`45`‎–‎`51`‎ الأشكال النهائية |
-| إعادة التصنيف (مستقبلي) | ‎`52`‎–‎`54`‎ الجرد، والمركبات بالألوان الطبيعية، ونقاط التدريب |
-| 2045 | ‎`55`‎–‎`62`‎ خطوة 2045 الأولى وأشكالها على سلسلة الخطوة 38 |
-| المحركات الطبيعية (النسخة المعتمدة) | ‎`63a`‎ نقل الخريطة الجيولوجية، ‎`63`‎ النماذج M0–M2 والتحقق و2035 و2045، ‎`64`‎ الأشكال، ‎`65`‎ حساسية الطلب الصافي، ‎`66`‎ حزمة ArcGIS Pro |
-| الأشكال | ‎`thesis_figures/`‎ |
+| Reference grid and 2003 map | `01`–`16` Grid, Landsat 5 inventory, composite, GHSL seeds, sampling, spatial validation, experiments, blind review, balancing and map freeze |
+| 2014 map | `17`–`23` Inventory, composite, seeds, samples, review sheet, model and freeze |
+| 2003–2014 calibration | `24` Roads and growth, `25` drivers, `26` RF growth probability, `27` CA calibration, `27b` regional demand test |
+| 2025 prediction | `28` Frozen before retrieving any 2025 imagery |
+| 2025 map | `29a`–`29e`, then `30` modeling and `31` freeze |
+| Validation | `32` Preregistered rules |
+| 2035 projections | `33` Recalibration, `34` business as usual, `35` compact and planned growth |
+| Finalization | `36` Final products and summary table, `37` intra-observer agreement |
+| Revision | `38` Terrain rule and rerun of Steps 24–35 |
+| Output revisions | `39`–`40b` Ring road and desert road rules excluded from reported estimates, `41`–`44` ArcGIS Pro display layer cleanup (arcpy), `45`–`51` final figures |
+| Future reclassification | `52`–`54` Inventory, true-color composites and training points |
+| 2045 | `55`–`62` Initial 2045 projection and figures using Step 38 results |
+| Physical drivers (adopted version) | `63a` Geology transfer, `63` M0–M2 validation and 2035/2045 projections, `64` figures, `65` net-demand sensitivity, `66` ArcGIS Pro package |
+| Figures | `thesis_figures/` |
 
-الشرح التفصيلي لكل خطوة في [شرح الخطوات](docs/03_steps.md).
+See the [step-by-step guide](docs/03_steps.md).
 
-## أهم النتائج (النسخة المعتمدة: النموذج M2 بالمحركات الطبيعية والجيولوجيا)
+## Key results for M2 with terrain and geology
 
-| المؤشر | القيمة |
+| Metric | Value |
 |---|---|
-| مؤشر F1 لفئة العمران (تحقق مكاني) 2003 / 2014 / 2025 | 0.771 / 0.776 / 0.783 |
-| العمران المدني 2003 / 2014 / 2025 | 10.22 / 11.60 / 14.98 كم² |
-| النمو العمراني 2003–2014 / 2014–2025 | 4.74 / 6.42 كم² (5,265 / 7,128 خلية) |
-| AUC لنموذج احتمالية النمو 2003–2014 / 2014–2025 | ‎0.833 ± 0.018 / 0.873 ± 0.017 |
-| FoM في المعايرة 2003–2014 (جوار 7 × 7) | 0.286 |
-| **FoM في التحقق المستقل 2025** | **0.229** (M0 بالمحركات الخمسة 0.223، والاحتمالية وحدها 0.200؛ دون منطقة التقاطع الغربي 0.259) |
-| خطأ الكمية / خطأ التخصيص | 2.01% / 6.26% |
-| العمران المدني المتوقع 2035 / 2045 (الطلب الإجمالي) | 20.81 / 26.64 كم² |
-| حساسية الطلب الصافي 2035 / 2045 | 18.04 / 21.11 كم² |
-| العمران المدني 2025 على الرواسب الساحلية ورواسب الأودية | 91.8% (وهي 60.3% من منطقة الدراسة) |
+| Spatial validation F1 for built-up land in 2003 / 2014 / 2025 | 0.771 / 0.776 / 0.783 |
+| Civilian built-up area in 2003 / 2014 / 2025 | 10.22 / 11.60 / 14.98 km² |
+| Growth in 2003–2014 / 2014–2025 | 4.74 / 6.42 km² (5,265 / 7,128 cells) |
+| Growth probability AUC in 2003–2014 / 2014–2025 | 0.833 ± 0.018 / 0.873 ± 0.017 |
+| Calibration FoM for 2003–2014 (7 × 7 neighborhood) | 0.286 |
+| **Independent 2025 validation FoM** | **0.229** (five-driver M0 0.223, probability alone 0.200, excluding the western junction 0.259) |
+| Quantity / allocation disagreement | 2.01% / 6.26% |
+| Projected civilian built-up area in 2035 / 2045 under gross demand | 20.81 / 26.64 km² |
+| Net-demand sensitivity in 2035 / 2045 | 18.04 / 21.11 km² |
+| Share of 2025 civilian built-up area on coastal and wadi deposits | 91.8% (deposits cover 60.3% of the study area) |
 
-التفاصيل، ومقارنة النماذج M0 وM1 وM2، والمقارنة بالنتائج قبل قاعدة التضاريس في [النتائج الرئيسة](docs/06_results.md).
+[Key results](docs/06_results.md) compares M0, M1 and M2 and reports estimates before the terrain rule.
 
-> جداول الخطوات 24–36 في ‎`Tables/`‎ تحمل النتائج الأصلية قبل قاعدة التضاريس ولم تُعدَّل، أما الأرقام المعتمدة أعلاه فمصدرها الخطوة 38 في ‎`Revision_TerrainRule/`‎ (انظر [دليل الجداول](docs/09_tables.md)).
+> Tables for Steps 24–36 in `Tables/` retain the original results. Step 38 in `Revision_TerrainRule/` provides the terrain-adjusted values. See the [table guide](docs/09_tables.md).
 
-## البدء السريع
+## Quick start
 
-**في Google Colab (البيئة المعتمدة الآن):** اضغط زر **Open in Colab** أعلى الصفحة (أو افتح ‎`Safaga_Chapter5_Colab.ipynb`‎ في Colab)، وشغّل الخلايا بالترتيب؛ تربط الكراسة Google Drive، وتنسخ المشروع إلى مجلد عمل وتحدّث سكربتاته من هذا المستودع (المستودع خاص: أضف رمز GitHub في أسرار Colab باسم ‎`GITHUB_TOKEN`‎)، وتستدعي Earth Engine، وتعيد التصنيف (الخطوات 01–31) ثم تتحقق من البصمات، وتشغّل النمذجة (32–38) ثم المحركات الطبيعية والأشكال (63a–66).
+**Google Colab.** Click **Open in Colab** above or open `Safaga_Chapter5_Colab.ipynb` in Colab. Run the cells in order. The notebook mounts Google Drive, copies the project into a working folder and updates the scripts from GitHub. For private access, store a GitHub token in Colab Secrets as `GITHUB_TOKEN`. The notebook connects to Earth Engine, repeats classification (01–31), verifies checksums, runs the model (32–38) and processes physical drivers and figures (63a–66).
 
-**محلياً:**
-
-<div dir="ltr">
+**Local environment**
 
 ```bash
 conda env create -f environment.yml
 conda activate safaga
-earthengine authenticate            # مرة واحدة (للخطوات التي تستخدم Google Earth Engine)
-python scripts/01_setup_grid.py     # ثم بقية السكربتات بالترتيب
+earthengine authenticate            # Once for steps that use Google Earth Engine
+python scripts/01_setup_grid.py     # Then run the remaining scripts in order
 python scripts/38_terrain_rule_revision.py --check
 python thesis_figures/make_figures.py
 ```
 
-</div>
+Run each script from the repository root. Scripts stop before replacing a different existing output unless you supply `--overwrite`. Exceptions include Step 36 and the `--score` option in Step 37. See the [reproduction guide](docs/07_reproduce.md).
 
-كل سكربت يُشغَّل من جذر المستودع، ويتوقف بدلاً من الكتابة فوق مخرج موجود مختلف إلا مع الخيار ‎`--overwrite`‎ (عدا الخطوة 36 والخيار ‎`--score`‎ في الخطوة 37). الخطوات الكاملة وشروطها في [إعادة إنتاج النتائج](docs/07_reproduce.md).
+> Step 16 onward requires `local/restricted_area.json`, an internal special-use area mask available from the researcher. It is excluded from the repository. See [reproduction requirements](docs/07_reproduce.md).
 
-> تحتاج الخطوات من 16 فما بعدها إلى الملف المحلي ‎`local/restricted_area.json`‎ (قناع المنطقة ذات الاستخدام الخاص)، وهو ملف داخلي لا يُرفع إلى المستودع ويوفره الباحث. انظر [إعادة إنتاج النتائج](docs/07_reproduce.md).
+## Documentation
 
-## التوثيق
-
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| [docs/01_data.md](docs/01_data.md) | مصادر البيانات، والشبكة المرجعية، وما يتضمنه المستودع وما لا يتضمنه |
-| [docs/02_environment.md](docs/02_environment.md) | بيئة العمل، والمكتبات وإصداراتها ووظيفة كل منها |
-| [docs/03_steps.md](docs/03_steps.md) | شرح كل خطوة (01–66): الهدف والمدخلات والمعالجة والمخرجات والنتائج |
-| [docs/04_methods.md](docs/04_methods.md) | المنهجية والمعادلات والعتبات |
-| [docs/05_decisions.md](docs/05_decisions.md) | قواعد القرار المسجلة مسبقاً وسجل القرارات |
-| [docs/06_results.md](docs/06_results.md) | النتائج الرئيسة |
-| [docs/07_reproduce.md](docs/07_reproduce.md) | إعادة إنتاج النتائج خطوة بخطوة |
-| [docs/08_limitations.md](docs/08_limitations.md) | حدود الدراسة ومصادر عدم اليقين |
-| [docs/09_tables.md](docs/09_tables.md) | دليل ملفات الجداول |
-| [docs/10_figures.md](docs/10_figures.md) | أكواد الأشكال وطبقات ArcGIS Pro |
-| [docs/11_references.md](docs/11_references.md) | المراجع المنهجية الرئيسة |
+| [docs/01_data.md](docs/01_data.md) | Data sources, reference grid and included or excluded files |
+| [docs/02_environment.md](docs/02_environment.md) | Environment, library versions and roles |
+| [docs/03_steps.md](docs/03_steps.md) | Objectives, inputs, processing, outputs and results of Steps 01–66 |
+| [docs/04_methods.md](docs/04_methods.md) | Methods, equations and thresholds |
+| [docs/05_decisions.md](docs/05_decisions.md) | Preregistered decision rules and decision log |
+| [docs/06_results.md](docs/06_results.md) | Main results |
+| [docs/07_reproduce.md](docs/07_reproduce.md) | Reproducing the analysis |
+| [docs/08_limitations.md](docs/08_limitations.md) | Limitations and uncertainty |
+| [docs/09_tables.md](docs/09_tables.md) | Table inventory |
+| [docs/10_figures.md](docs/10_figures.md) | Figure scripts and ArcGIS Pro layers |
+| [docs/11_references.md](docs/11_references.md) | Key methodological references |
 
-## الإفصاح
+## Disclosures
 
-- استُعين بأداة مساعدة برمجية قائمة على الذكاء الاصطناعي في كتابة السكربتات وفي قراءة بصرية أولية لصفحات المراجعة العمياء، تحت إشراف الباحث ومراجعته، مع بقاء جميع القرارات المنهجية للباحث.
-- قاعدة التضاريس (الخطوة 38) أُضيفت بعد التحقق من تنبؤ 2025، ويُفصح عن أثرها: ارتفع FoM للتحقق من 0.217 إلى 0.223.
-- قاعدة اعتماد النموذج بالمحركات الطبيعية (الخطوة 63) قاعدة لاحقة للتحقق أيضاً (يُعتمد المرشح الأعلى في FoM لتنبؤ 2025 إذا تجاوز M0)، وكذلك اختبار حساسية الطلب الصافي (التعديل ب)؛ وكلاهما مُعلن في ‎`Revision_TerrainDrivers/preregistration_terrain_drivers.md`‎.
+- An AI coding assistant helped write scripts and provided an initial visual reading of blind-review sheets. The researcher supervised and reviewed this work and made all methodological decisions.
+- The terrain rule (Step 38) was introduced after the 2025 prediction was validated. Validation FoM rose from 0.217 to 0.223.
+- The physical-driver selection rule (Step 63) was also defined after validation. It selects the candidate with the highest 2025 FoM if it exceeds M0. This rule and the net-demand sensitivity test (Amendment B) are disclosed in `Revision_TerrainDrivers/preregistration_terrain_drivers.md`.
 
-## الاستشهاد والترخيص
+## Citation and licensing
 
-- طريقة الاستشهاد بالمستودع في [‎`CITATION.cff`‎](CITATION.cff)، ويعرضها GitHub في زر Cite this repository.
-- حقوق النشر محفوظة للباحث حتى مناقشة الرسالة. عند جعل المستودع عاماً يُقترح ترخيص MIT للأكواد و CC BY 4.0 للتوثيق والجداول.
+GitHub's **Cite this repository** option uses [`CITATION.cff`](CITATION.cff). The researcher reserves all rights until the thesis defense. Suggested licenses for a public release are MIT for code and CC BY 4.0 for documentation and tables.
 
-## قبل جعل المستودع عاماً
+## Before public release
 
-المستودع **خاص** حالياً. وقد أُنجز قبل رفعه ما يلي:
+The repository was prepared as a private research archive. The special-use mask coordinates were moved into `local/restricted_area.json`, which is excluded by `.gitignore` and read by `scripts/local_config.py`. The mask is neither displayed nor exported as a layer. The repository was created from a clean copy to keep those coordinates out of Git history.
 
-1. نُقلت إحداثيات قناع المنطقة ذات الاستخدام الخاص من السكربتات إلى ملف محلي غير مرفوع ‎`local/restricted_area.json`‎ (مستثنى في ‎`.gitignore`‎)، تقرؤه السكربتات عبر ‎`scripts/local_config.py`‎؛ فالقناع داخلي لا يُعرض ولا يُصدَّر طبقةً.
-2. أُنشئ المستودع من نسخة نظيفة، فلا يحتوي سجل Git على أي إحداثيات للقناع.
-
-ويبقى قبل تحويله إلى عام:
-
-1. مراجعة معرّف مشروع Google Earth Engine الوارد في السكربتات (غير سري، لكنه خاص بالباحث).
-2. اختيار الترخيص (يُقترح MIT للأكواد و CC BY 4.0 للتوثيق والجداول).
-
-</div>
+Before publication, review the researcher's Google Earth Engine project identifier in the scripts and choose licenses for the code, documentation and tables. The project identifier is specific to the researcher but is not a secret.

@@ -1,75 +1,75 @@
-# دليل تسمية النقط: إعادة تصنيف العمران في سفاجا (2003 / 2014 / 2025)
+# Point labeling guide: Reclassifying built-up land in Safaga (2003 / 2014 / 2025)
 
-الدليل ده مأخوذ من البروتوكول المسجّل مسبقاً ([00_protocol.md](../00_protocol.md)، القسم 4.4). لو حصل أي اختلاف بينهم، البروتوكول هو المرجع.
+This guide follows the preregistered protocol ([00_protocol.md](../00_protocol.md), section 4.4). If instructions differ, the protocol takes precedence.
 
 ---
 
-## 1) الوحدة وقاعدة الـ 30 متر
+## 1) Unit and rule for 30 meters
 
-- كل نقطة ليها **مربع أصفر 30 × 30 م**، وده الـ pixel بتاع Landsat على شبكة المشروع.
-- **بنحكم على اللي جوه المربع بس**، مش على الحي اللي حواليه.
-- **قاعدة الأغلبية:** لو المباني والأسطح المرصوفة مع بعض بتغطي **أكتر من 50%** من مساحة المربع، تبقى النقطة **U**. ولو أقل، تبقى **N**.
-- صور Google Earth ممكن تكون مزاحة كام متر عن شبكة Landsat. **سمِّ المربع زي ما هو مرسوم بالظبط** ومتحاولش تصحّح مكانه.
+- Each point has a **yellow square 30 × 30 m**, representing the pixel for Landsat on the project grid.
+- **Assess only the square's contents**, exclude the surrounding neighborhood.
+- **Majority rule:** When buildings and paved surfaces together cover **more than 50%** of the square, label the point **U**. If less, label it **N**.
+- Google Earth imagery may be offset several meters from the Landsat grid. **Label the square exactly as drawn**. Do not reposition it.
 
-## 2) الفئات
+## 2) Classes
 
-### U: عمران (built-up + paved > 50%)
-الحاجات اللي **بتتحسب** ضمن الـ 50%:
-- **المباني من أي نوع:** بيوت، عمارات، فنادق ومباني منتجعات، مساجد، مدارس، محلات، مصانع، مخازن، هناجر، مباني الميناء والمناطق الصناعية.
-- **منشآت مبنية:** خزانات، حمامات سباحة، أسقف وبلاطات خرسانية، هياكل مباني وحيطان قايمة تحت الإنشاء.
-- **أسطح مرصوفة:** شوارع أسفلت أو خرسانة، مواقف عربيات، ميادين، أحواش وساحات مرصوفة، ملاعب مرصوفة، أرصفة الميناء وساحاته.
+### U: built-up (built-up + paved > 50%)
+Features that **count** toward 50%:
+- **Buildings of any type:** houses, apartment blocks, hotels and resort buildings, mosques, schools, shops, factories, warehouses, hangars, port and industrial buildings.
+- **Built structures:** tanks, swimming pools, concrete roofs and slabs, unfinished building frames and standing walls.
+- **Paved surfaces:** asphalt or concrete streets, car parks, public squares, paved courtyards and plazas, paved sports courts, port quays and yards.
 
-### N: غير عمران
-أي حاجة غير اللي فوق، **ومنها**:
-- رمل وصحراء، سهل حصى، صخر وجبال، بطون الوديان، سبخة وأرض ملحية، شاطئ.
-- نباتات: حدايق، نجيل، مزارع، نخيل، صفوف شجر، **حتى لو كانت جوه المدينة أو جوه منتجع**.
-- مية: بحر، بحيرات، برك.
-- أرض مسوّاة أو محفورة من غير منشآت، وحفر أساسات مفيش فوقها حاجة، ومدقات ترابية، وأحواش ومواقف مش مرصوفة.
-- **سور حوالين قطعة أرض فاضية**، وأكوام مواد على أرض مش مرصوفة، زي أكوام الفوسفات.
+### N: non-built-up
+Everything else, **including**:
+- Sand and desert, gravel plains, rocks and mountains, wadi beds, sabkhas and saline ground, beaches.
+- Vegetation: gardens, lawns, farms, palms, tree rows, **including within cities or resorts**.
+- Water: sea, lakes, ponds.
+- Leveled or excavated land without structures, bare foundation pits, dirt tracks, unpaved yards and parking lots.
+- **walls enclosing vacant lots**, stockpiles on unpaved land, such as phosphate piles.
 
-### X: مش متأكد (النقطة بتتشال من التدريب ومن حساب الدقة)
-- النسبة قريبة من 50% (تقريباً من 40 لـ 60%) ومش قادر تحسم.
-- الصورة مش واضحة: غبش، أو شبورة، أو سحاب، أو خط لزق بين صورتين بيعدّي من جوه المربع.
-- مفيش صورة Google Earth من نفس السنة، وصورة Landsat مش كفاية عشان تحسم.
+### X: Uncertain (exclude the point from training and accuracy assessment)
+- Coverage close to 50% (roughly from 40 to 60%) with no clear decision.
+- Poor image quality: blur, haze, cloud, or a mosaic seam crossing the square.
+- No same-year Google Earth image, and imagery from Landsat is inconclusive.
 
-> **X أحسن من تسمية غلط.** النقطة اللي اتسمّت غلط بتعلّم النموذج الغلط.
+> **X is preferable to a wrong label.** Incorrect labels mislead the model.
 
-## 3) حالات بتتكرر كتير
+## 3) Common cases
 
-| الحالة | التسمية |
+| Case | Label |
 |---|---|
-| طريق صحراوي (عرض الأسفلت عادةً 8–15 م) بيعدّي في مربع 30 م | **N**، إلا لو الطريق + مباني جنبه عدّوا 50% |
-| شارع جوه الكتلة العمرانية والمباني حواليه في نفس المربع | غالباً **U** |
-| أرض متقسّمة وشبكة شوارع من غير مباني | **N**، إلا لو الشوارع المرصوفة لوحدها عدّت 50% من المربع |
-| منتجع: مباني + حمامات سباحة + ممرات مرصوفة | تتحسب. النجيل والحدايق والشاطئ **ما تتحسبش** |
-| مباني تحت الإنشاء | **U** لو الأسقف أو الهياكل أو الحيطان مغطية أكتر من 50%. أرض مسوّاة أو محفورة بس = **N** |
-| رصيف ميناء مرصوف | **U**. وأكوام فوسفات على أرض ترابية = **N** |
-| مربع على حدود كتلة عمرانية والنسبة حوالي النص | **X** |
-| نقطة في البحر | **N** |
+| Desert road (typical paved width 8–15 m) crossing a square of 30 m | **N**, unless the road + adjacent buildings exceed 50% |
+| Urban street with adjacent buildings within the square | usually **U** |
+| Subdivided land with streets but no buildings | **N**, unless paved roads alone exceed 50% of the square |
+| Resort: buildings + swimming pools + paved paths | count toward coverage. lawns, gardens and beaches **are excluded** |
+| Buildings under construction | **U** if roofs, frames or walls cover more than 50%. Leveled or excavated land only = **N** |
+| Paved port quay | **U**. phosphate stockpiles on bare soil = **N** |
+| Urban edge with roughly half coverage | **X** |
+| Point at sea | **N** |
 
-## 4) الصورة من نفس السنة بس
+## 4) Same-year imagery only
 
-- اعمل التسمية من **صورة Google Earth تاريخية تاريخها جوه نفس السنة** (مثلاً من 1 يناير لـ 31 ديسمبر 2003 لملف 2003).
-- **ممنوع تبص على صورة من سنة تانية** للنقطة نفسها، ولا حتى للمقارنة.
-- لو مفيش صورة من نفس السنة عند النقطة، استخدم صورة Landsat الملونة من نفس السنة (ملف KMZ)، واكتب المصدر **Landsat**.
+- Assign labels using **image Google Earth historical imagery from the same year** (for example from 1 January to 31 December 2003 for file 2003).
+- **Never inspect imagery from a different year** for the same point, even for comparison.
+- If same-year imagery is unavailable at a point, use the image from Landsat in color for the same year (file KMZ), record the source **Landsat**.
 
-## 5) لما ترجع لـ Landsat: احكم بالشكل والنسيج، مش باللون
+## 5) When using Landsat: judge by shape and texture, independently of color
 
-صورة Landsat فيها كل pixel = المربع كله، فإنت بتشوف **لون واحد مخلوط** للمربع. وألوان الصور كمان **بتختلف بين السنين والأقمار**: صورة 2003 (Landsat 5) أفتح شوية ومايلة للأزرق عن 2014 و2025. والصخر الداكن ممكن يبقى لونه زي لون العمران. عشان كده:
+image Landsat each pixel = entire square, so you see **one mixed color** for the square. Image colors also **vary between years and satellites**: image 2003 (Landsat 5) slightly brighter and bluer than 2014 and 2025. dark rock may resemble built-up land. Therefore:
 
-- **النسيج والشكل هما الأساس:**
-  - العمران نسيجه **مبقّع وناعم ومنتظم**: بلوكات وشوارع متقاطعة، وحدود مستقيمة، وزوايا قايمة.
-  - سهل الحصى والرمل **ناعم ومتجانس** ومن غير نمط.
-  - الجبال والوديان **فيها نمط متفرع وغير منتظم**، وظلال تضاريس.
-  - السبخة **لامعة وناعمة ومسطّحة** وقريبة من الساحل.
-  - المية **غامقة وناعمة**.
-- **الشكل الخطي الرفيع اللي بيعدّي أرض فاضية** = طريق، يبقى **N**.
-- **الموقع:** هل المربع جوه كتلة منتظمة متصلة بالمدينة، ولا لوحده في أرض فاضية؟ اتوجّه بالمعالم الثابتة زي الطريق الرئيسي والميناء.
-- **ما تحكمش باللون لوحده أبداً.** ولو فضلت شاكك، اختار **X**.
+- **rely primarily on texture and shape:**
+  - Built-up texture **mottled, fine and regular**: blocks and intersecting streets, straight edges, right angles.
+  - Gravel and sand plains **smooth and homogeneous** without a pattern.
+  - Mountains and wadis **irregular branching patterns**, terrain shadows.
+  - Sabkha **bright, smooth and flat** near the coast.
+  - Water **dark and smooth**.
+- **A thin line crossing vacant land** = road, therefore **N**.
+- **Location:** Is the square part of a regular block connected to the city, or isolated on vacant land? Use permanent landmarks such as the main road and port.
+- **Never rely on color alone.** If still uncertain, select **X**.
 
-## 6) قواعد عامة
+## 6) General rules
 
-- سمِّ كل سنة من صور السنة دي بس، وخلّص ملف سنة واحدة قبل ما تبدأ اللي بعده.
-- **ما تفتحش فولدر `Samples/keys/`**، لأن فيه نوع كل نقطة. افتحه بس بعد ما تسلّم التسميات.
-- اقفل أي طبقة تانية في Google Earth، وخصوصاً أي خريطة عمران قديمة أو طبقة طرق.
-- **فحص الثبات (intra-rater):** بعد ما تسلّم كل ملف بـ 3 أيام على الأقل، هجهّز لك 10% من نقط الملف بأكواد جديدة عشان تسمّيهم تاني من غير ما تبص على تسميتك الأولى. والفحص ده للتقرير بس، وما بيغيّرش أي تسمية.
+- Use only imagery from the target year, finish each year's file before starting the next.
+- **Do not open folder `Samples/keys/`**, because it reveals point types. Open it only after submitting labels.
+- Disable other layers in Google Earth, especially earlier built-up maps and roads.
+- **Consistency check (intra-rater):** After submission allow 3 days at minimum. The researcher will prepare 10% of the points with new codes for relabeling without seeing the original answers. This check is for reporting only, and does not change labels.

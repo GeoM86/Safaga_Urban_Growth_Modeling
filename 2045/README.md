@@ -1,15 +1,15 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# نتائج عام 2045
+# Results for 2045
 
-| الملف | المحتوى |
+| File | Contents |
 |---|---|
-| ‎`2045_scenarios_M2_final.csv`‎ | **الأرقام المعتمدة في الرسالة** (النموذج M2، جدول 5-14): مساحة العمران المدني لكل سيناريو وتوزيعها على المناطق، والنمو في النطاقات المقيدة، ومعها نتيجة حساسية الطلب الصافي |
-| ‎`preregistration_2045.md`‎ | التسجيل المسبق لخطوة 2045 المتسلسلة (14 نوفمبر 2026) |
-| ‎`55_scenarios_2045.csv`‎، ‎`55_run_log.txt`‎، ‎`56_fig_5_9_counts.csv`‎ | النسخة الأولى من 2045 على سلسلة الخطوة 38 (النموذج M0)، **حلت محلها** نتائج الخطوة 63؛ تُبقى للتوثيق |
+| `2045_scenarios_M2_final.csv` | **Results adopted in the thesis** (model M2, table 5-14): civilian built-up area by scenario and zone, and growth in restricted zones, and the net-demand sensitivity result |
+| `preregistration_2045.md` | Preregistration for Step 2045 in the sequential simulation (14 November 2026) |
+| `55_scenarios_2045.csv`, `55_run_log.txt`, `56_fig_5_9_counts.csv` | First version of 2045 based on Step 38 (model M0), **superseded by** results from Step 63, retained for reference |
 
-- العمران المدني 2045: **26.64 كم²** في السيناريوهات الثلاثة (6,480 خلية لكل عقد)، أو 21.11 كم² بالطلب الصافي.
-- الشكل: ‎`docs/figures/ch5/Fig_5-09_scenarios_2035_2045.png`‎ (شكل 5-9).
-- المصدر الكامل: ‎`Revision_TerrainDrivers/63_numbers_M2.json`‎ (المفتاح ‎`ind45`‎).
+- Civilian built-up area 2045: **26.64 km²** across all three scenarios (6,480 cells per decade), or 21.11 km² under net demand.
+- Figure: `docs/figures/ch5/Fig_5-09_scenarios_2035_2045.png` (Figure 5-9).
+- Full source: `Revision_TerrainDrivers/63_numbers_M2.json` (key `ind45`).
 
 </div>

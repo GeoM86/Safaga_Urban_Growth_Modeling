@@ -1,145 +1,145 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# النتائج الرئيسة
+# Key results
 
-كل الأرقام هنا هي أرقام الفصل في نسخته v3 (بعد قاعدة التضاريس، الخطوة 38)، إلا ما وُصف بأنه "أصلي". المساحة = عدد الخلايا × 0.0009 كم². الملف الكامل للأرقام: ‎`Revision_TerrainRule/38_terrain_rule_numbers.json`‎.
+These figures correspond to chapter version v3 (after the terrain rule, Step 38), except entries labeled "original". Area = cell count × 0.0009 km². Complete numerical results: `Revision_TerrainRule/38_terrain_rule_numbers.json`.
 
-> **الأرقام المعتمدة في الرسالة الآن** هي أرقام النموذج M2 بالمحركات الطبيعية والجيولوجيا (الخطوة 63): انظر [القسم 9](#9-النتائج-المعتمدة-بعد-المحركات-الطبيعية-والجيولوجيا-الخطوة-63) و‎`Revision_TerrainDrivers/63_numbers_M2.json`‎. أرقام خرائط العمران والنمو المرصود (الأقسام 1–4) لم تتغير.
+> **Figures currently adopted in the thesis** come from model M2 with terrain and geology (Step 63): see [section 9](#9-adopted-results-with-terrain-and-geology-step-63) and `Revision_TerrainDrivers/63_numbers_M2.json`. Built-up maps and observed growth estimates (sections 1–4) remain unchanged.
 
-## 1. دقة خرائط العمران (التحقق المكاني المتقاطع، لم تتأثر بقاعدة التضاريس)
+## 1. Built-up map accuracy (spatial cross-validation, unaffected by the terrain rule)
 
-| المؤشر | 2003 | 2014 | 2025 |
+| Metric | 2003 | 2014 | 2025 |
 |---|---|---|---|
-| عدد عينات التقييم | 437 | 446 | 486 |
-| الدقة الكلية OA | ‎0.847 ± 0.069 | ‎0.848 ± 0.058 | ‎0.824 ± 0.070 |
-| معامل كابا | ‎0.657 ± 0.165 | ‎0.666 ± 0.115 | ‎0.636 ± 0.140 |
-| F1 للعمران | ‎0.771 ± 0.117 | ‎0.776 ± 0.078 | ‎0.783 ± 0.078 |
-| IoU للعمران | ‎0.639 ± 0.151 | ‎0.639 ± 0.101 | ‎0.648 ± 0.099 |
+| Evaluation sample count | 437 | 446 | 486 |
+| Overall accuracy OA | 0.847 ± 0.069 | 0.848 ± 0.058 | 0.824 ± 0.070 |
+| Kappa coefficient | 0.657 ± 0.165 | 0.666 ± 0.115 | 0.636 ± 0.140 |
+| F1 for built-up land | 0.771 ± 0.117 | 0.776 ± 0.078 | 0.783 ± 0.078 |
+| IoU for built-up land | 0.639 ± 0.151 | 0.639 ± 0.101 | 0.648 ± 0.099 |
 
-التحقق المكاني أداة لاختيار النموذج، وليس تقديراً غير متحيز لدقة الخرائط.
+Spatial validation supports model selection, and does not provide unbiased map accuracy estimates.
 
-## 2. المساحة العمرانية (كم²)
+## 2. Built-up area (km²)
 
-| البيان | 2003 | 2014 | 2025 |
+| Measure | 2003 | 2014 | 2025 |
 |---|---|---|---|
-| العمران الإجمالي (الخرائط المجمدة) | 11.85 | 15.94 | 17.18 |
-| العمران المدني في الخرائط المجمدة | 10.78 | 12.68 | 15.42 |
-| منه عمران زائف على الكتل الجبلية والتلال | 0.57 | 1.08 | 0.44 |
-| **العمران المدني المعتمد** | **10.22** | **11.60** | **14.98** |
-| الجنوب | 1.80 | 1.72 | 2.15 |
-| المدينة | 6.59 | 6.87 | 9.68 |
-| الشمال والمنتجعات | 1.83 | 3.01 | 3.14 |
+| Total built-up area (frozen maps) | 11.85 | 15.94 | 17.18 |
+| Civilian built-up area in frozen maps | 10.78 | 12.68 | 15.42 |
+| of which false positives on mountains and hills | 0.57 | 1.08 | 0.44 |
+| **Adopted civilian built-up area** | **10.22** | **11.60** | **14.98** |
+| South | 1.80 | 1.72 | 2.15 |
+| City | 6.59 | 6.87 | 9.68 |
+| North and resorts | 1.83 | 3.01 | 3.14 |
 
-قناع التضاريس 30.79 كم² (الكتل الجبلية 26.76، والتلال 4.03).
+Terrain mask 30.79 km² (Mountain massifs 26.76, and hills 4.03).
 
-## 3. النمو العمراني
+## 3. Urban growth
 
-| المكون | 2003–2014 | 2014–2025 |
+| Component | 2003–2014 | 2014–2025 |
 |---|---|---|
-| صافي التغير | ‎+1.38 كم² (+13.5%) | ‎+3.38 كم² (+29.1%) |
-| خلايا جديدة | 5.14 | 6.71 |
-| منها مستبعد (طرق، ومياه في الفترة الثانية) | 0.40 | 0.29 |
-| **النمو المعتمد** | **4.74 كم² (5,265 خلية)** | **6.42 كم² (7,128 خلية)** |
-| المعدل السنوي | 0.43 كم² (478.6 خلية) | 0.58 كم² (648.0 خلية) |
-| خلايا غير متسقة | 3.76 | 3.33 |
+| Net change | +1.38 km² (+13.5%) | +3.38 km² (+29.1%) |
+| New cells | 5.14 | 6.71 |
+| Excluded cells (roads, and water in the second period) | 0.40 | 0.29 |
+| **Adopted growth** | **4.74 km² (5,265 cells)** | **6.42 km² (7,128 cells)** |
+| Annual rate | 0.43 km² (478.6 cells) | 0.58 km² (648.0 cells) |
+| Inconsistent cells | 3.76 | 3.33 |
 
-- نطاق المعايرة 85.88 كم² (النمو 5.52% منه)، والتسارع الظاهري نحو 35%.
-- منطقة التقاطع الغربي: 1,223 خلية (1.10 كم²) من نمو الفترة الثانية؛ وباستبعادها يصبح النمو 5,905 خلية (5.31 كم²) والتسارع نحو 12% فقط.
-- توزيع النمو حسب المناطق (الجنوب / المدينة / الشمال): الفترة الأولى 14.1% / 46.9% / 39.1%، والثانية 17.4% / 62.3% / 20.2%.
-- النمو القافز (لا عمران في نافذة 3 × 3 / 5 × 5 / 7 × 7): الفترة الأولى 17.2% / 10.2% / 8.6%، والثانية 23.4% / 13.5% / 11.7%.
+- Calibration domain 85.88 km² (growth 5.52% of which), apparent acceleration approximately 35%.
+- Western junction: 1,223 cells (1.10 km²) of second-period growth, excluding this area brings growth to 5,905 cells (5.31 km²) and acceleration to approximately 12% only.
+- Growth by zone (South / City / North): first period 14.1% / 46.9% / 39.1%, second period 17.4% / 62.3% / 20.2%.
+- Leapfrog growth (no built-up land within a window of 3 × 3 / 5 × 5 / 7 × 7): first period 17.2% / 10.2% / 8.6%, second period 23.4% / 13.5% / 11.7%.
 
-## 4. محركات النمو (أهمية التبديل: انخفاض AUC)
+## 4. Growth drivers (Permutation importance: decrease in AUC)
 
-| المحرك | 2003–2014 | 2014–2025 |
+| Driver | 2003–2014 | 2014–2025 |
 |---|---|---|
-| المسافة إلى العمران | ‎0.165 ± 0.027 | ‎0.124 ± 0.021 |
-| الانحدار | 0.032 | ‎0.053 ± 0.014 |
-| المسافة إلى الميناء | 0.017 | 0.032 |
-| المسافة إلى الساحل | 0.019 | 0.017 |
-| المسافة إلى الطرق | ‎0.010 ± 0.006 | 0.011 |
-| AUC للنموذج | ‎0.831 ± 0.024 | ‎0.863 ± 0.022 |
+| distance to built-up land | 0.165 ± 0.027 | 0.124 ± 0.021 |
+| slope | 0.032 | 0.053 ± 0.014 |
+| Distance to port | 0.017 | 0.032 |
+| Distance to coast | 0.019 | 0.017 |
+| Distance to roads | 0.010 ± 0.006 | 0.011 |
+| AUC for model | 0.831 ± 0.024 | 0.863 ± 0.022 |
 
-أعلى ارتباط سبيرمان بين المحركات المستخدمة 0.77 (المسافة إلى العمران والمسافة إلى الطرق)، والارتباط بين المسافة إلى مركز المدينة والمسافة إلى الميناء 0.971 (سبب استبعاد الأولى)؛ ويحسبهما ‎`thesis_figures/driver_correlations.py`‎.
+Highest Spearman correlation among retained drivers 0.77 (built-up and road distances), Correlation between city-center and port distances 0.971 (reason for excluding the former), both computed by `thesis_figures/driver_correlations.py`.
 
-## 5. معايرة الخلايا الذاتية 2003–2014 (متوسط FoM)
+## 5. Cellular automata calibration 2003–2014 (mean FoM)
 
-| الجوار | α = 0 | α = 0.5 | α = 1 |
+| neighborhood | α = 0 | α = 0.5 | α = 1 |
 |---|---|---|---|
 | 3 × 3 | 0.2866 | 0.2827 | 0.2679 |
 | 5 × 5 | 0.2866 | 0.2834 | 0.2772 |
 | 7 × 7 | 0.2834 | 0.2826 | 0.2778 |
 
-- اختيرت 3 × 3 دون عشوائية (تساوت مع 5 × 5 عند المنزلة الرابعة)؛ 2,332 إصابة، و2,933 إخفاقاً، و2,873 إنذاراً كاذباً.
-- ε = 0.1 أعطت نتائج مطابقة لـ ε = 0 في كل التركيبات.
-- الاحتمالية وحدها: FoM = 0.305 داخل العينة (أعلى من الخلايا الذاتية).
-- الطلب الإقليمي: انخفاض 0.0041 (من 0.2866 إلى 0.2825)، فاحتُفظ بالطلب الموحد.
+- Selected 3 × 3 deterministic (tied with 5 × 5 at four decimal places), 2,332 hits, and 2,933 misses, and 2,873 false alarms.
+- ε = 0.1 produced results identical to ε = 0 across all combinations.
+- Probability alone: FoM = 0.305 in-sample (higher than the CA model).
+- Regional demand: decrease in 0.0041 (from 0.2866 to 0.2825), so pooled demand was retained.
 
-## 6. التحقق من تنبؤ 2025
+## 6. Validating the prediction for 2025
 
-| المؤشر | RF–CA | الاحتمالية وحدها | بلا تغيير |
+| Metric | RF–CA | probability alone | no change |
 |---|---|---|---|
-| النمو المتنبأ به داخل النطاق (خلية) | 5,221 | 5,198 | 0 |
-| الإصابات / الإخفاقات / الإنذارات الكاذبة | 2,255 / 4,873 / 2,966 | 1,981 / 5,147 / 3,217 | 0 / 7,128 / 0 |
+| Predicted growth within domain (cells) | 5,221 | 5,198 | 0 |
+| Hits / Misses / false alarms | 2,255 / 4,873 / 2,966 | 1,981 / 5,147 / 3,217 | 0 / 7,128 / 0 |
 | **FoM** | **0.223** | 0.191 | 0.000 |
-| F1 للنمو | 0.365 | 0.321 | 0.000 |
-| الدقة الكلية OA | 0.917 | 0.911 | 0.924 |
-| كابا | 0.322 | 0.275 | 0.000 |
-| خطأ الكمية / التخصيص (%) | 2.03 / 6.31 | 2.05 / 6.85 | 7.59 / 0.00 |
-| FoM دون منطقة التقاطع الغربي | 0.245 | 0.205 | 0.000 |
+| F1 for growth | 0.365 | 0.321 | 0.000 |
+| Overall accuracy OA | 0.917 | 0.911 | 0.924 |
+| Kappa | 0.322 | 0.275 | 0.000 |
+| quantity disagreement / Allocation (%) | 2.03 / 6.31 | 2.05 / 6.85 | 7.59 / 0.00 |
+| FoM excluding the western junction | 0.245 | 0.205 | 0.000 |
 
-- نطاق التقييم 93,962 خلية، والنمو المرصود 7,128 خلية (7.6%).
-- التطابق متعدد الدقات لنموذج RF–CA: 91.66% و92.13% و92.56% عند 30 و90 و150 م، مقابل 92.41% للنموذج الصفري، أي أن دقة التعادل بين 90 و150 م.
-- حسب المناطق (FoM لنموذج RF–CA / الاحتمالية وحدها): الجنوب 0.213 / 0.166، والمدينة 0.254 / 0.227، والمدينة دون التقاطع 0.304 / 0.263، والشمال 0.161 / 0.125.
+- Evaluation domain 93,962 cells, and observed growth 7,128 cells (7.6%).
+- Multiresolution agreement for model RF–CA: 91.66% and 92.13% and 92.56% at 30, 90 and 150 m, versus 92.41% null model, placing the resolution of agreement between 90 and 150 m.
+- By zone (FoM for model RF–CA / probability alone): South 0.213 / 0.166, City 0.254 / 0.227, City excluding the junction 0.304 / 0.263, and North 0.161 / 0.125.
 
-## 7. إعادة المعايرة ورؤية 2035
+## 7. Recalibration and projections for 2035
 
-- إعادة المعايرة (2014–2025): AUC = ‎0.863 ± 0.022، وF1 = ‎0.797 ± 0.032، والتركيبة المختارة 5 × 5 دون عشوائية بمؤشر FoM = 0.287 (الاحتمالية وحدها 0.340 داخل العينة).
-- الطلب 2025–2035: 6,480 خلية (5.83 كم²)، وقد يكون مبالغاً فيه بما يصل إلى نحو 1,112 خلية بسبب منطقة التقاطع الغربي.
+- Recalibration (2014–2025): AUC = 0.863 ± 0.022, and F1 = 0.797 ± 0.032, selected combination 5 × 5 deterministic with score FoM = 0.287 (probability alone 0.340 in-sample).
+- Demand 2025–2035: 6,480 cells (5.83 km²), potential overestimate of up to approximately 1,112 cells due to the western junction.
 
-| المؤشر | استمرار الاتجاه | النمو المدمج | النمو المخطط |
+| Metric | business as usual | Compact growth | Planned growth |
 |---|---|---|---|
-| العمران المدني 2035 (كم²) | 20.81 | 20.81 | 20.81 |
-| الجنوب / المدينة / الشمال (كم²) | 3.04 / 13.38 / 4.39 | 3.09 / 13.35 / 4.37 | 3.14 / 13.61 / 4.06 |
-| التطابق مع نمو استمرار الاتجاه (%) | 100.0 | 88.9 | 59.5 |
-| النمو في نطاق الأودية والسيول (خلية / كم²) | 2,454 / 2.21 | 2,573 / 2.32 | 0 / 0.00 |
-| النمو في حرم الشاطئ 200 م (خلية / كم²) | 538 / 0.48 | 621 / 0.56 | 0 / 0.00 |
-| النمو على انحدار > 8.08° (خلية) | 17 | 34 | 0 |
-| البعد عن عمران 2025: المئين 90 / الأقصى (م) | 42 / 95 | 42 / 95 | 60 / 175 |
-| عدد البقع الجديدة (متوسط حجمها) | 638 (10.2) | 616 (10.5) | 374 (17.3) |
-| النمو في خلايا الملء الداخلي (%) | 43.3 | 45.2 | 24.6 |
-| الخلايا المؤهلة | 90,520 | 90,520 | 40,970 |
+| civilian built-up area 2035 (km²) | 20.81 | 20.81 | 20.81 |
+| South / City / North (km²) | 3.04 / 13.38 / 4.39 | 3.09 / 13.35 / 4.37 | 3.14 / 13.61 / 4.06 |
+| Overlap with business-as-usual growth (%) | 100.0 | 88.9 | 59.5 |
+| Growth in wadi and flood corridors (cells / km²) | 2,454 / 2.21 | 2,573 / 2.32 | 0 / 0.00 |
+| Growth in coastal setback 200 m (cells / km²) | 538 / 0.48 | 621 / 0.56 | 0 / 0.00 |
+| Growth on slopes > 8.08° (cells) | 17 | 34 | 0 |
+| Distance from built-up land in 2025: percentile 90 / Maximum (m) | 42 / 95 | 42 / 95 | 60 / 175 |
+| New patch count (Mean patch size) | 638 (10.2) | 616 (10.5) | 374 (17.3) |
+| Growth in infill cells (%) | 43.3 | 45.2 | 24.6 |
+| Eligible cells | 90,520 | 90,520 | 40,970 |
 
-## 8. المقارنة بالنتائج قبل قاعدة التضاريس
+## 8. Comparison with pre-terrain-rule results
 
-| البند | الأصلي | بعد القاعدة |
+| Item | Original | After rule |
 |---|---|---|
-| العمران المدني 2003 / 2014 / 2025 (كم²) | 10.78 / 12.68 / 15.42 | 10.22 / 11.60 / 14.98 |
-| النمو 2003–2014 / 2014–2025 (خلية) | 6,125 / 7,356 | 5,265 / 7,128 |
-| AUC للفترتين | 0.790 / 0.846 | 0.831 / 0.863 |
-| المحرك الأهم 2014–2025 | الانحدار | المسافة إلى العمران |
-| FoM المعايرة (الاحتمالية وحدها) | 0.272 (0.274) | 0.287 (0.305) |
-| FoM التحقق (الاحتمالية وحدها) | 0.217 (0.168) | 0.223 (0.191) |
-| خطأ الكمية / التخصيص (%) | 1.40 / 7.92 | 2.03 / 6.31 |
-| دقة التعادل | أكبر من 150 م | بين 90 و150 م |
-| الطلب 2025–2035 (خلية) | 6,687 | 6,480 |
-| العمران المدني 2035 (كم²) | 21.43 | 20.81 |
+| civilian built-up area 2003 / 2014 / 2025 (km²) | 10.78 / 12.68 / 15.42 | 10.22 / 11.60 / 14.98 |
+| growth 2003–2014 / 2014–2025 (cells) | 6,125 / 7,356 | 5,265 / 7,128 |
+| AUC for both periods | 0.790 / 0.846 | 0.831 / 0.863 |
+| Most important driver 2014–2025 | slope | distance to built-up land |
+| FoM Calibration (probability alone) | 0.272 (0.274) | 0.287 (0.305) |
+| FoM Validation (probability alone) | 0.217 (0.168) | 0.223 (0.191) |
+| quantity disagreement / Allocation (%) | 1.40 / 7.92 | 2.03 / 6.31 |
+| Resolution of agreement | greater than 150 m | between 90 and 150 m |
+| demand 2025–2035 (cells) | 6,687 | 6,480 |
+| civilian built-up area 2035 (km²) | 21.43 | 20.81 |
 
-## 9. النتائج المعتمدة بعد المحركات الطبيعية والجيولوجيا (الخطوة 63)
+## 9. Adopted results with terrain and geology (Step 63)
 
-| المؤشر | M0 (5 محركات) | M1 (+ التضاريس) | M2 (+ الجيولوجيا) — المعتمد |
+| Metric | M0 (5 drivers) | M1 (+ Terrain) | M2 (+ geology) — selected |
 |---|---|---|---|
-| FoM التحقق 2025 | 0.2234 | 0.2253 | **0.2285** |
-| FoM التحقق دون منطقة التقاطع الغربي | 0.2448 | 0.2488 | 0.2588 |
+| FoM Validation 2025 | 0.2234 | 0.2253 | **0.2285** |
+| FoM Validation excluding the western junction | 0.2448 | 0.2488 | 0.2588 |
 
-**النموذج M2:** AUC للمعايرة 0.833 ± 0.018 (جوار 7 × 7، α = 0، ε = 0، FoM = 0.2855)؛ وإعادة المعايرة AUC 0.873 ± 0.017 (جوار 5 × 5، FoM = 0.2907)؛ والتحقق من 2025: 2,301 إصابة، و4,827 إخفاقاً، و2,943 إنذاراً كاذباً؛ وخطأ الكمية 2.01% والتخصيص 6.26%؛ والاحتمالية وحدها FoM = 0.200.
+**Model M2:** AUC for calibration 0.833 ± 0.018 (neighborhood 7 × 7, α = 0, ε = 0, FoM = 0.2855), recalibration AUC 0.873 ± 0.017 (neighborhood 5 × 5, FoM = 0.2907), validation for 2025: 2,301 hits, and 4,827 misses, and 2,943 false alarms, quantity disagreement 2.01% and allocation disagreement 6.26%, probability alone FoM = 0.200.
 
-| الإسقاط | الطلب الإجمالي | الطلب الصافي (حساسية) |
+| Projection | gross demand | Net demand (sensitivity) |
 |---|---|---|
-| العمران المدني 2035 | 20.81 كم² | 18.04 كم² |
-| العمران المدني 2045 | 26.64 كم² | 21.11 كم² |
-| الجنوب 2045 (استمرار الاتجاه) | 3.74 كم² | 3.12 كم² |
+| civilian built-up area 2035 | 20.81 km² | 18.04 km² |
+| civilian built-up area 2045 | 26.64 km² | 21.11 km² |
+| South 2045 (business as usual) | 3.74 km² | 3.12 km² |
 
-- 91.8% من العمران المدني 2025 قائم على الرواسب الساحلية ورواسب الأودية (G1 + G2)، وهي 60.3% من منطقة الدراسة.
-- نحو 38% من نمو سيناريو استمرار الاتجاه في كل عقد داخل نطاق الأودية والسيول.
+- 91.8% of civilian built-up land in 2025 lies on coastal and wadi deposits (G1 + G2), which cover 60.3% of the study area.
+- Approximately 38% of business-as-usual growth per decade falls within wadi and flood corridors.
 
 </div>

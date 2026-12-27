@@ -1,90 +1,90 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# المنهجية والمعادلات
+# Methods and equations
 
-## 1. المعالجة المسبقة للمرئيات
+## 1. Image preprocessing
 
-- **الانعكاسية السطحية:** ‎`ρ = DN × 0.0000275 − 0.2`‎ (منتجات Landsat Collection 2, Level 2).
-- **الإخفاء:** QA_PIXEL بت 1 (سحاب موسع) و3 (سحاب) و4 (ظل سحاب)، وQA_RADSAT ≠ 0، واشتراط قيم صالحة في النطاقات الست. لم يُستخدم بت السحب الرقيقة في OLI حفاظاً على تطابق القواعد مع TM.
-- **النافذة الموسمية:** بُحث عن مرئيات 2003 في السنة كاملة، فانحصرت كل مرئيات TM المتاحة بين 23 يونيو و13 أكتوبر؛ ولذلك قُيِّدت نافذتا 2014 و2025 بالفترة من 1 يونيو إلى 31 أكتوبر، فاقتصرت مرئيات التواريخ الثلاثة على يونيو–أكتوبر (تجانس موسمي في الإضاءة وحالة الغطاء).
-- **مشاهدة واحدة لكل تاريخ:** دمج مشاهد التاريخ الواحد في فسيفساء يتصدرها الأكبر تغطية، ثم الوسيط لكل خلية.
-- **توحيد النطاقات:** أسماء نطاقات OLI ‏(B2–B7) أُعيدت إلى أسماء TM ‏(SR_B1 … SR_B7) دون معاملات تحويل بين المستشعرين، لأن كل تاريخ له مصنِّف وعينات مستقلة.
+- **Surface reflectance:** `ρ = DN × 0.0000275 − 0.2` (products Landsat Collection 2, Level 2).
+- **Masking:** QA_PIXEL bit 1 (dilated cloud) and 3 (cloud) and 4 (cloud shadow), and QA_RADSAT ≠ 0, require valid values in all six bands. The cirrus bit was omitted for OLI to maintain consistency with TM.
+- **Seasonal window:** Search for imagery from 2003 across the full year, all imagery from TM was available between 23 June and 13 October. The two search windows for 2014 and 2025 were therefore limited to 1 June to 31 October, restricting imagery across years to June–October (consistent illumination and land cover seasonality).
+- **One observation per date:** Mosaic each date, prioritizing the scene with greatest coverage, then compute per-cell medians.
+- **Band harmonization:** Band names for OLI (B2–B7) were mapped back to TM (SR_B1 … SR_B7) without inter-sensor conversion coefficients, because each year has independent training samples and a separate classifier.
 
-## 2. المؤشرات الطيفية
+## 2. Spectral indices
 
-| المؤشر | المعادلة (بأسماء النطاقات الموحدة) | المرجع |
+| Metric | Equation (using standardized band names) | Reference |
 |---|---|---|
-| NDVI | ‎(SR_B4 − SR_B3) / (SR_B4 + SR_B3)‎ | Rouse et al. (1974) |
-| NDBI | ‎(SR_B5 − SR_B4) / (SR_B5 + SR_B4)‎ | Zha et al. (2003) |
-| MNDWI | ‎(SR_B2 − SR_B5) / (SR_B2 + SR_B5)‎ | Xu (2006) |
-| BSI | ‎((SR_B5 + SR_B3) − (SR_B4 + SR_B1)) / ((SR_B5 + SR_B3) + (SR_B4 + SR_B1))‎ | Rikimaru et al. (2002) |
+| NDVI | (SR_B4 − SR_B3) / (SR_B4 + SR_B3) | Rouse et al. (1974) |
+| NDBI | (SR_B5 − SR_B4) / (SR_B5 + SR_B4) | Zha et al. (2003) |
+| MNDWI | (SR_B2 − SR_B5) / (SR_B2 + SR_B5) | Xu (2006) |
+| BSI | ((SR_B5 + SR_B3) − (SR_B4 + SR_B1)) / ((SR_B5 + SR_B3) + (SR_B4 + SR_B1)) | Rikimaru et al. (2002) |
 
-والانحدار (بالدرجات) من SRTM محسوباً في إسقاطه الأصلي ثم منقولاً إلى الشبكة بالاستيفاء الثنائي الخطي. مكدس التصنيف النهائي: 6 نطاقات + 4 مؤشرات + الانحدار = 11 متغيراً (استُبعد الارتفاع بقاعدة الخطوة 06).
+slope (in degrees) from SRTM computed in the native projection and bilinearly resampled to the reference grid. Final classification stack: 6 bands + 4 metrics + slope = 11 predictors (Elevation excluded under the rule in Step 06).
 
-## 3. العتبات (محسوبة لكل سنة من بياناتها)
+## 3. Thresholds (calculated separately from each year's data)
 
-| العتبة | التعريف | 2003 | 2014 | 2025 |
+| Threshold | Definition | 2003 | 2014 | 2025 |
 |---|---|---|---|---|
-| ‎`T_ghsl`‎ | عتبة أوتسو لنسبة المسطح المبني الثابت في GHSL | 0.203 | 0.198 | 0.204 |
-| ‎`T_s`‎ | المئين 99 لانحدار خلايا العمران الثابت (°) | 8.63 | 8.38 | 8.08 |
-| ‎`T_v`‎ | أقصى NDVI على السفوح الجرداء | 0.140 | 0.195 | 0.179 |
-| ‎`T_w`‎ | أقصى MNDWI على السفوح الجرداء | 0.103 | 0.048 | 0.037 |
-| ‎`E_sea`‎ | أقصى منسوب لمياه منطقة الدراسة من SRTM (م) | 5.95 | 7.45 | 7.45 |
+| `T_ghsl` | Otsu threshold for the persistent built-up fraction in GHSL | 0.203 | 0.198 | 0.204 |
+| `T_s` | 99th percentile of slope on persistent built-up cells (°) | 8.63 | 8.38 | 8.08 |
+| `T_v` | maximum NDVI on bare slopes | 0.140 | 0.195 | 0.179 |
+| `T_w` | maximum MNDWI on bare slopes | 0.103 | 0.048 | 0.037 |
+| `E_sea` | maximum study-area water elevation from SRTM (m) | 5.95 | 7.45 | 7.45 |
 
-وقيم ثابتة مبررة هندسياً: هامش 15 م داخل خلايا GHSL (≥ خطأ التسجيل الهندسي للاندسات)، ومسافة 100 م بين عينات غير العمران وأي بناء، ونقاء 3 × 3 للحدائق والمياه، وتباعد 90 م بين العينات.
+Fixed values based on geometry: buffer of 15 m inside cells of GHSL (≥ Landsat registration error), distance of 100 m between non-built-up samples and any development, purity of 3 × 3 for gardens and water, spacing of 90 m between samples.
 
-## 4. تصنيف العمران
+## 4. Built-up classification
 
-- **التعريف:** العمران = الغطاء المبني (المباني والأسطح المرصوفة)؛ والخلية عمرانية إذا غطاها أكثر من 50% (قاعدة الأغلبية على مستوى خلية 30 م).
-- **المصنِّف:** ‎`ee.Classifier.smileRandomForest(numberOfTrees=700, minLeafPopulation=2, bagFraction=0.7, seed=42)`‎، والتصنيف بالتصويت بالأغلبية دون عتبة احتمالية أو مرشح مكاني لاحق.
-- **الموازنة (A3b):** خفض عشوائي لعينات غير العمران إلى عدد عينات العمران، موزعاً على الطبقات بالتناسب (أكبر الباقي، وعينة على الأقل لكل طبقة).
-- **التحقق المكاني:** تجميع العينات في بلوكات 1 كم²، وتوزيع البلوكات على خمس طيات (‎`StratifiedGroupKFold`‎، البذرة 42)، والتنبؤ بكل طية بنموذج مدرب على الطيات الأخرى؛ والمؤشرات:
-  - ‎`Precision = TP / (TP + FP)`‎، ‎`Recall = TP / (TP + FN)`‎، ‎`F1 = 2PR / (P + R)`‎، ‎`IoU = TP / (TP + FP + FN)`‎، وOA، وKappa.
-- **المساحة:** عدد الخلايا × 900 م².
+- **Definition:** built-up land = constructed surfaces (buildings and paved surfaces), classify a cell as built-up when coverage exceeds 50% (majority rule for a cell of 30 m).
+- **Classifier:** `ee.Classifier.smileRandomForest(numberOfTrees=700, minLeafPopulation=2, bagFraction=0.7, seed=42)`, majority voting without a probability threshold or subsequent spatial filter.
+- **Balancing (A3b):** Randomly reduce non-built-up samples to match the built-up count, allocated proportionally across strata (largest remainder, at least one sample per stratum).
+- **Spatial validation:** Group samples into blocks of 1 km², assign blocks to five folds (`StratifiedGroupKFold`, seed 42), predict each fold using a model trained on the other four, metrics:
+  - `Precision = TP / (TP + FP)`, `Recall = TP / (TP + FN)`, `F1 = 2PR / (P + R)`, `IoU = TP / (TP + FP + FN)`, and OA, and Kappa.
+- **Area:** cell count × 900 m ².
 
-## 5. قواعد التحليل
+## 5. Analysis rules
 
-- **ثبات العمران:** الخلية العمرانية في التاريخ الأول تُعامل عمراناً في الثاني؛ والخلايا العمرانية في الأول فقط مؤشر على عدم الاتساق بين التصنيفين، وتُستبعد من المعايرة والتحقق.
-- **الطرق الصحراوية:** ‎`R_t = U_t ∧ ¬opening₃ₓ₃(U_t) ∧ (قطر المستطيل المحيط بالمكون ≥ 300 م) ∧ (نسبة العمران في نافذة 7 × 7 ≤ 0.30)`‎.
-- **النطاق المدني:** استبعاد المنطقة ذات الاستخدام الخاص (قناع داخلي لا يُعرض).
-- **التضاريس (الخطوة 38):** ‎`M = massif ∪ hills`‎، حيث ‎`massif = size≥0.5 كم²(fill(closing₅ₓ₅(slope > T_s,2025)))`‎، وhills مستطيلان من التفسير البصري؛ و‎`U_t := F_t ∧ ¬M`‎ و‎`R_t := R_t ∧ ¬M`‎، حيث F الخريطة المجمدة.
-- **النمو:** ‎`G(t1→t2) = U_t2 ∧ ¬U_t1 ∧ ¬R_t2`‎ داخل النطاق المدني.
-- **النمو القافز:** نسبة خلايا النمو التي لا توجد خلية عمرانية (في بداية الفترة) في نافذة 3 × 3 أو 5 × 5 أو 7 × 7 حولها.
+- **Urban persistence:** Treat cells built up at the first date as built up at the second, Cells mapped as built-up only at the first date indicate classification inconsistency, exclude them from calibration and validation.
+- **Desert roads:** `R_t = U_t ∧ ¬opening₃ₓ₃(U_t) ∧ (component bounding box diagonal ≥ 300 m) ∧ (built-up share within a window of 7 × 7 ≤ 0.30)`.
+- **Civilian zone:** exclude the special-use area (internal mask withheld from display).
+- **Terrain (Step 38):** `M = massif ∪ hills`, where `massif = size≥0.5 km²(fill(closing₅ₓ₅(slope > T_s,2025)))`, and hills two visually delineated rectangles, and `U_t := F_t ∧ ¬M` and `R_t := R_t ∧ ¬M`, where F frozen map.
+- **Growth:** `G(t1→t2) = U_t2 ∧ ¬U_t1 ∧ ¬R_t2` within the civilian zone.
+- **Leapfrog growth:** share of growth cells without any built-up neighbor (at the start of the period) within a window of 3 × 3 or 5 × 5 or 7 × 7 around them.
 
-## 6. نموذج احتمالية النمو (RF)
+## 6. Growth probability model (RF)
 
-- **المحركات (من حالة بداية الفترة فقط):** المسافة إلى العمران المدني، والمسافة إلى الطرق، والمسافة إلى الساحل، والانحدار، والمسافة إلى الميناء الرئيس.
-- **العينات:** كل خلايا النمو بعد التباعد (90 م) وعدد مماثل عشوائي من خلايا عدم النمو بعد التباعد (البذرة 42).
-- **النموذج:** ‎`RandomForestClassifier(n_estimators=700, min_samples_leaf=2, max_samples=0.7, bootstrap=True, max_features="sqrt", random_state=42)`‎.
-- **التقييم:** تحقق مكاني بخمس طيات على بلوكات 1 كم²؛ AUC مؤشراً رئيساً، وF1 عند 0.5؛ وأهمية المتغيرات بالتبديل (انخفاض AUC، عشر تكرارات) على الطيات المحجوزة.
-- الموازنة بين الفئتين ترفع قيم الاحتمالية المطلقة، ولا تؤثر في النتائج لأن الخلايا الذاتية تخصص النمو بالترتيب.
+- **Drivers (using baseline conditions only):** distance to civilian built-up land, distance to roads, distance to the coast, slope, and distance to the main port.
+- **Samples:** all spatially thinned growth cells (90 m) and an equal random sample of thinned non-growth cells (seed 42).
+- **model:** `RandomForestClassifier(n_estimators=700, min_samples_leaf=2, max_samples=0.7, bootstrap=True, max_features="sqrt", random_state=42)`.
+- **Evaluation:** five-fold spatial validation using blocks of 1 km², AUC as the primary metric, and F1 at 0.5, and permutation importance (decrease in AUC, ten repetitions) on held-out folds.
+- Class balancing inflates absolute probability estimates, but allocation is unaffected because the CA uses ranks.
 
-## 7. نموذج الخلايا الذاتية (CA)
+## 7. Cellular automata model (CA)
 
-إمكانية التحول لكل خلية مؤهلة i:
+Transition potential of each eligible cell i:
 
-‎`TP_i = P_i × Ω′_i × C_i × V_i`‎
+`TP_i = P_i × Ω′_i × C_i × V_i`
 
-- ‎`P_i`‎: احتمالية النمو من الغابات العشوائية.
-- ‎`Ω_i`‎: نسبة الخلايا العمرانية في نافذة N × N حول الخلية (باستثناء الخلية نفسها، بأوزان متساوية)، و‎`Ω′ = max(Ω, ε)`‎.
-- ‎`C_i`‎: القيود (المنطقة ذات الاستخدام الخاص، والمياه، والعمران القائم) = 0 أو 1.
-- ‎`V_i = 1 + (−ln γ)^α`‎، حيث γ عدد عشوائي في (0, 1]؛ وعند α = 0 لا أثر للعشوائية.
+- `P_i`: RF growth probability.
+- `Ω_i`: share of built-up cells in a window of N × N around the cell (excluding the focal cell, with equal weights), and `Ω′ = max(Ω, ε)`.
+- `C_i`: Constraints (special-use area, and water, existing built-up land) = 0 or 1.
+- `V_i = 1 + (−ln γ)^α`, where γ is a random number in (0, 1], when α = 0 randomness has no effect.
 
-في كل سنة تتحول الخلايا الأعلى في ‎`TP`‎ بعدد يساوي الطلب السنوي ‎`k_t = round(D·t/T) − round(D·(t−1)/T)`‎، ويُكسر التعادل بترتيب الخلية، ثم تُحدَّث الخريطة وأثر الجوار.
+Each year convert cells with the highest `TP` until annual demand is met `k_t = round(D·t/T) − round(D·(t−1)/T)`, break ties by cell order, then update the map and neighborhood effects.
 
-شبكة المعايرة: ‎N ∈ {3, 5, 7}، α ∈ {0, 0.5, 1}، ε ∈ {0, 0.1}‎ (18 تركيبة)، وخمس محاكاة ببذور 42–46 عند α > 0.
+Calibration grid: N ∈ {3, 5, 7}, α ∈ {0, 0.5, 1}, ε ∈ {0, 0.1} (18 combinations), five simulations with seeds 42–46 at α > 0.
 
-## 8. مؤشرات التحقق
+## 8. Validation metrics
 
-- ‎`FoM = H / (H + M + F)`‎ (Pontius et al., 2008)، حيث H الإصابات وM الإخفاقات وF الإنذارات الكاذبة.
-- خطأ الكمية ‎`= |F − M| / N`‎، وخطأ التخصيص ‎`= 2·min(F, M) / N`‎ (Pontius & Millones, 2011)، حيث N عدد خلايا نطاق التقييم.
-- التطابق متعدد الدقات (Pontius et al., 2004): ‎`1 − Σ_blocks |obs − pred| / N`‎ على بلوكات 1 × 1 و3 × 3 و5 × 5 خلايا (30 و90 و150 م)، مقارنة بالنموذج الصفري "بلا تغيير"؛ ودقة التعادل هي أصغر دقة يتفوق عندها النموذج على النموذج الصفري.
+- `FoM = H / (H + M + F)` (Pontius et al., 2008), where H denotes hits, M misses and F false alarms.
+- Quantity disagreement `= |F − M| / N`, allocation disagreement `= 2·min(F, M) / N` (Pontius & Millones, 2011), where N is the number of cells in the evaluation domain.
+- Multiresolution agreement (Pontius et al., 2004): `1 − Σ_blocks |obs − pred| / N` over blocks of 1 × 1 and 3 × 3 and 5 × 5 cells (30, 90 and 150 m), relative to the null model "no change". The resolution of agreement is the smallest scale at which the model outperforms the null model.
 
-## 9. الطلب والسيناريوهات
+## 9. Demand and scenarios
 
-- **الطلب الخطي:** معدل النمو المرصود في الفترة السابقة × عدد سنوات المحاكاة؛ فطلب 2025–2035 = ‎`round(7,128 × 10 / 11)`‎ = 6,480‎ خلية.
-- **استمرار الاتجاه:** التخصيص بحسب إمكانية التحول داخل الأرض المؤهلة.
-- **النمو المدمج:** أولوية سنوية للخلايا التي ‎`Ω ≥ 0.5`‎، واستبعاد خلايا الطرق من مصدر أثر الجوار.
-- **النمو المخطط:** استبعاد ‎`slope > T_s(2025)`‎، والمسافة إلى البحر ≤ 200 م، ونطاق الأودية والسيول ‎(UPA ≥ 1 كم² أو HAND ≤ 5 م)‎ من MERIT Hydro.
+- **Linear demand:** observed growth rate during the preceding period × number of simulation years, demand for 2025–2035 = `round(7,128 × 10 / 11)` = 6,480 cells.
+- **Business as usual:** Allocate eligible land by transition potential.
+- **Compact growth:** prioritize cells each year where `Ω ≥ 0.5`, exclude road cells from neighborhood contributions.
+- **Planned growth:** exclude `slope > T_s(2025)`, distance to the sea ≤ 200 m, and wadi and flood corridors (UPA ≥ 1 km² or HAND ≤ 5 m) from MERIT Hydro.
 
 </div>

@@ -1,46 +1,46 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# بيئة العمل والمكتبات
+# Environment and libraries
 
-## 1. البيئتان المستخدمتان
+## 1. Computing environments
 
-نُفذ العمل في بيئتين متكاملتين:
+The analysis uses two complementary environments:
 
-1. **Google Earth Engine** (واجهة Python): استدعاء مرئيات لاندسات، وإخفاء السحب، وبناء المركبات الوسيطية، واشتقاق المؤشرات الطيفية، وتصنيف العمران بالغابات العشوائية (‎`ee.Classifier.smileRandomForest`‎) والتحقق المكاني منه، وتصدير الطبقات على الشبكة المرجعية بالدالة ‎`ee.data.computePixels`‎.
-2. **Python محلية** (توزيعة Anaconda، الإصدار 3.14): التحقق الآلي من الطبقات، واستخراج النمو، وحساب المحركات، ونموذج احتمالية النمو (scikit-learn)، ونموذج الخلايا الذاتية (NumPy / SciPy)، والجداول والأشكال المبدئية.
+1. **Google Earth Engine** (Python interface): Landsat imagery retrieval, cloud masking, median compositing, spectral index calculation, random forest classification of built-up land (`ee.Classifier.smileRandomForest`) spatial validation, and export to the reference grid using `ee.data.computePixels`.
+2. **Local Python** (Anaconda distribution, version 3.14): automated layer checks, growth detection, driver calculation, growth probability modeling (scikit-learn), cellular automata modeling (NumPy / SciPy), and preliminary tables and figures.
 
-أما الإخراج الكارتوجرافي النهائي للخرائط فيُنفَّذ في **ArcGIS Pro** من الطبقات التي تنتجها الخطوة 36 والخطوة 38 (انظر [الأشكال وطبقات ArcGIS Pro](10_figures.md)).
+Final cartographic production uses **ArcGIS Pro** with layers produced by Step 36 and Step 38 (see [Figures and layers for ArcGIS Pro](10_figures.md)).
 
-## 2. المكتبات ووظائفها
+## 2. Libraries and their roles
 
-| المكتبة | الإصدار المستخدم | الوظيفة في المشروع | الخطوات التي تستوردها مباشرة |
+| Library | Version used | Role in the project | Steps importing it directly |
 |---|---|---|---|
-| Python | 3.14 | بيئة التشغيل | كل الخطوات |
-| earthengine-api (‎`ee`‎) | 1.7.48 | الاتصال بمنصة Google Earth Engine: المرئيات، والمركبات، والتصنيف، والتصدير | 01–09، 11–20، 22، 23، 25، 28، 29a–29d، 30، 34، 35 |
-| NumPy | 2.4.6 | العمليات على المصفوفات، ومحاكاة الخلايا الذاتية | معظم الخطوات |
-| SciPy | 1.18.0 | العمليات المورفولوجية (قاعدتا الطرق والتضاريس)، والمسافات الإقليدية، والمرشحات، وتحديد المكونات المتصلة | 04، 05، 08، 10، 12، 20، 24، 25، 27، 28، 34، 35، 38 |
-| scikit-learn | 1.9.x (أعيد إنتاج النتائج بالإصدار 1.9.1) | نموذج احتمالية النمو (‎`RandomForestClassifier`‎)، والتقسيم المكاني للطيات (‎`StratifiedGroupKFold`‎)، ومؤشرات الدقة، وأهمية المتغيرات بالتبديل | 05، 26، 28، 33، 34، 38 |
-| rasterio | 1.5.2 | قراءة الطبقات الشبكية وكتابتها على الشبكة المرجعية، والتحقق الآلي منها | معظم الخطوات |
-| geopandas | 1.2.0 | قراءة حدود منطقة الدراسة وطبقات العينات (GeoPackage) | معظم الخطوات 01–35 |
-| shapely | 2.2.0 | العمليات الهندسية على المضلعات | معظم الخطوات 01–30 |
-| pyproj | 3.8.0 | تحويل الإحداثيات بين UTM وإسقاط Mollweide الخاص بطبقة GHSL، وحساب مساحة منطقة الدراسة على المجسم الإهليلجي | 01، 04، 07، 19 |
-| pyogrio | 0.13.0 | محرك قراءة الطبقات المتجهية وكتابتها (GeoPackage وShapefile) لمكتبة geopandas | عبر geopandas |
-| pandas | من توزيعة Anaconda | الجداول، وكتابة ‎`Final_Summary.xlsx`‎ | 06، 09، 11–15، 20–22، 29e، 30، 36، 37 |
-| openpyxl | من توزيعة Anaconda | محرك كتابة ملف Excel | 36 |
-| matplotlib | 3.11.0 | المعاينات، وصفحات المراجعة العمياء (PDF)، وخرائط أشكال الفصل | معظم الخطوات و‎`thesis_figures`‎ |
-| tifffile | من توزيعة Anaconda | قراءة وكتابة GeoTIFF عند غياب rasterio، وطبقات ArcGIS Pro | 38، ‎`thesis_figures`‎ |
-| Pillow | من توزيعة Anaconda | معالجة صورة الشكل 1 | ‎`thesis_figures`‎ |
-| Playwright + Chromium | 1.56 | رسم الأشكال البيانية العربية (SVG) بخط DejaVu Sans من اليمين إلى اليسار | ‎`thesis_figures`‎ |
-| Git | — | التحكم في الإصدارات وتوثيق القواعد المسجلة مسبقاً بتاريخها | كل الخطوات |
-| ArcGIS Pro | — | الإخراج الكارتوجرافي النهائي | بعد الخطوتين 36 و38 |
+| Python | 3.14 | Runtime | All steps |
+| earthengine-api (`ee`) | 1.7.48 | Connection to Google Earth Engine: imagery, composites, classification, and export | 01–09, 11–20, 22, 23, 25, 28, 29a–29d, 30, 34, 35 |
+| NumPy | 2.4.6 | Array operations, and cellular automata simulation | Most steps |
+| SciPy | 1.18.0 | Morphological operations (road and terrain rules), Euclidean distances, candidates, and connected-component labeling | 04, 05, 08, 10, 12, 20, 24, 25, 27, 28, 34, 35, 38 |
+| scikit-learn | 1.9.x (Results reproduced with version 1.9.1) | Growth probability model (`RandomForestClassifier`), spatial fold assignment (`StratifiedGroupKFold`), accuracy metrics, and permutation importance | 05, 26, 28, 33, 34, 38 |
+| rasterio | 1.5.2 | Reading and writing rasters on the reference grid, and verifying them automatically | Most steps |
+| geopandas | 1.2.0 | Reading study boundaries and sample layers (GeoPackage) | Most steps 01–35 |
+| shapely | 2.2.0 | Polygon geometry operations | Most steps 01–30 |
+| pyproj | 3.8.0 | Coordinate conversion between UTM and the projection Mollweide used by layer GHSL, and ellipsoidal area calculation | 01, 04, 07, 19 |
+| pyogrio | 0.13.0 | Vector layer input/output engine (GeoPackage and Shapefile) for geopandas | via geopandas |
+| pandas | from the Anaconda distribution | tables, and writing `Final_Summary.xlsx` | 06, 09, 11–15, 20–22, 29e, 30, 36, 37 |
+| openpyxl | from the Anaconda distribution | File writer for Excel | 36 |
+| matplotlib | 3.11.0 | Previews, blind-review sheets (PDF), and chapter maps | Most steps and `thesis_figures` |
+| tifffile | from the Anaconda distribution | Reading and writing GeoTIFF when unavailable rasterio, and layers for ArcGIS Pro | 38, `thesis_figures` |
+| Pillow | from the Anaconda distribution | Image processing for Figure 1 | `thesis_figures` |
+| Playwright + Chromium | 1.56 | Arabic charts (SVG) in the font DejaVu Sans from right to left | `thesis_figures` |
+| Git | — | Version control and dated records of preregistered rules | All steps |
+| ArcGIS Pro | — | Final map production | after Steps 36 and 38 |
 
-تعيد خطوات كثيرة استخدام دوال خطوات سابقة بتحميلها عبر ‎`importlib`‎ (مثلاً تستدعي الخطوة 20 دوال الخطوة 05 لتوزيع الطيات، والخطوة 32 قاعدة الطرق من الخطوة 24)، فتحتاج مكتبات تلك الخطوات أيضاً؛ ولذلك تُثبَّت المكتبات كلها معاً من ‎`environment.yml`‎.
+Many steps reuse earlier functions by loading them with `importlib` (For example, Step 20 functions from Step 05 for fold assignment, and Step 32 the road rule from Step 24), so they also require the earlier dependencies, Install all libraries together from `environment.yml`.
 
-السجل الكامل لكل حزم البيئة المستخدمة فعلاً (ناتج ‎`pip freeze`‎ لبيئة Anaconda) محفوظ في ‎`requirements_used.txt`‎، أما ‎`environment.yml`‎ و‎`requirements.txt`‎ فيقتصران على الحزم التي يحتاجها المشروع.
+The complete list of installed packages (output of `pip freeze` for environment Anaconda) is stored in `requirements_used.txt`, while `environment.yml` and `requirements.txt` list only required project packages.
 
-## 3. إعداد البيئة
+## 3. Environment setup
 
-### باستخدام conda (مستحسن)
+### using conda (recommended)
 
 <div dir="ltr">
 
@@ -51,7 +51,7 @@ conda activate safaga
 
 </div>
 
-### باستخدام pip
+### using pip
 
 <div dir="ltr">
 
@@ -65,11 +65,11 @@ pip install -r requirements.txt
 
 ### Google Earth Engine
 
-1. حساب مسجل في Google Earth Engine ومشروع على Google Cloud مفعّل فيه Earth Engine API.
-2. المصادقة مرة واحدة: ‎`earthengine authenticate`‎.
-3. تعريف المشروع في السكربتات بالمتغير ‎`EE_PROJECT`‎ (في السكربتات 01–16، وتستورده بقية السكربتات منها)؛ يُستبدل بمعرّف مشروعك إذا أُعيد التشغيل من حساب آخر.
+1. A registered account on Google Earth Engine and a project on Google Cloud with this service enabled Earth Engine API.
+2. One-time authentication: `earthengine authenticate`.
+3. Project identifier variable `EE_PROJECT` (in scripts 01–16, other scripts import it from these files), Replace it with your project ID when using another account.
 
-### الأشكال البيانية العربية (اختياري)
+### Arabic charts (optional)
 
 <div dir="ltr">
 
@@ -80,17 +80,17 @@ python -m playwright install chromium
 
 </div>
 
-## 4. ملاحظات على قابلية التكرار
+## 4. Reproducibility notes
 
-- البذرة العشوائية 42 مثبتة في كل العمليات العشوائية (اختيار العينات، وتوزيع الطيات، وتدريب الغابات العشوائية، والتباعد المكاني).
-- أعيد تشغيل سلسلة التحليل والنمذجة (الخطوات 24–35) في بيئة مستقلة (Linux، و NumPy 2.5.3، و SciPy 1.18.1، و scikit-learn 1.9.1) فأعطت الخرائط الأصلية نفسها خلية بخلية؛ ويُجري الخيار ‎`--check`‎ في الخطوة 38 هذا الفحص تلقائياً.
-- قد تُنتج إصدارات مختلفة جذرياً من scikit-learn أشجاراً مختلفة؛ ولذلك يُفضَّل الالتزام بالإصدارات المذكورة أعلاه.
-- مسار مفسر Python المكتوب في تعليمات تشغيل السكربتات (‎`C:/Users/DELL/anaconda3/python.exe`‎) هو مسار جهاز الباحث، ويكفي استخدام ‎`python`‎ من البيئة المفعّلة.
+- Random seed 42 fixed for all random operations (sample selection, fold assignment, random forest training, and spatial thinning).
+- The analysis and modeling workflow was rerun (Steps 24–35) in an independent environment (Linux, and NumPy 2.5.3, and SciPy 1.18.1, and scikit-learn 1.9.1) and reproduced the original maps cell for cell. The option `--check` in Step 38 performs this check automatically.
+- Substantially different versions of scikit-learn may produce different trees, so use the versions listed above.
+- The interpreter path for Python in the script instructions (`C:/Users/DELL/anaconda3/python.exe`) refers to the researcher's machine, you can simply use `python` from the active environment.
 
-## 5. التحديث: Google Colab وArcGIS Pro (نوفمبر 2026)
+## 5. Update: Google Colab and ArcGIS Pro (November 2026)
 
-- **Google Colab** أصبح بيئة التشغيل المعتمدة: الكراسة ‎`Safaga_Chapter5_Colab.ipynb`‎ تثبت المكتبات الناقصة، وتربط Google Drive، وتصادق على Earth Engine بمعرّف مشروع الباحث، وتشغّل السكربتات نفسها دون تعديل. وقد أُعيد تشغيل السلسلة في بيئة Linux بإصدارات أحدث فطابقت الخرائط خلية بخلية.
-- **ArcGIS Pro (Python المضمنة، ‎`arcpy`‎):** السكربتات 41–44 تُشغَّل من نافذة Python في ArcGIS Pro أو بالأمر ‎`"C:/Program Files/ArcGIS/Pro/bin/Python/Scripts/propy.bat" scripts/41_arcgis_pro_cleanup.py`‎، وتستخدم ‎`arcpy`‎ (قراءة الطبقات وكتابتها وإضافتها للخريطة) مع NumPy وSciPy (‎`label`‎، ‎`binary_opening`‎، ‎`distance_transform_edt`‎، ‎`uniform_filter`‎) لتنظيف طبقات عرض الكتلة العمرانية. والمسار ‎`ROOT`‎ في أعلى كل سكربت هو مسار جهاز الباحث ويُعدَّل عند التشغيل.
-- **مصادر جديدة للبيانات:** SRTM بدقة ثانية قوسية واحدة، وMERIT Hydro (الإصدار 1.0.1)، وشكل الوحدات الصخرية من الفصل الثاني.
+- **Google Colab** is now the standard runtime: The notebook `Safaga_Chapter5_Colab.ipynb` installs missing libraries, mounts Google Drive, authenticates with Earth Engine using the researcher's project ID, and runs the scripts unchanged. The workflow was also rerun on Linux with newer versions and reproduced the maps cell for cell.
+- **ArcGIS Pro (Python bundled, `arcpy`):** scripts 41–44 run from the console in Python in ArcGIS Pro or with the command `"C:/Program Files/ArcGIS/Pro/bin/Python/Scripts/propy.bat" scripts/41_arcgis_pro_cleanup.py`, and use `arcpy` (reading, writing and adding layers to the map) with NumPy and SciPy (`label`, `binary_opening`, `distance_transform_edt`, `uniform_filter`) to clean built-up display layers. The path `ROOT` at the top of each script refers to the researcher's computer and must be adjusted.
+- **New data sources:** SRTM at one arc-second resolution, and MERIT Hydro (version 1.0.1), and the Chapter 2 lithological map.
 
 </div>

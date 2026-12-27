@@ -1,74 +1,74 @@
-<div dir="rtl">
+<div dir="ltr">
 
-# البيانات ومصادرها
+# Data sources
 
-## 1. منطقة الدراسة والشبكة المرجعية
+## 1. Study area and reference grid
 
-- **منطقة الدراسة:** مدينة سفاجا وظهيرها على ساحل البحر الأحمر، من ملف ‎`AOI/Safaga_AOI.shp`‎ بنظام EPSG:32636، ونسخته المدمجة ‎`AOI/Safaga_AOI_dissolved_32636.gpkg`‎ (الخطوة 01).
-- **الشبكة المرجعية (Master Grid):** معرّفة في ‎`Model/grid_config.json`‎:
-  - نظام الإحداثيات WGS 1984 / UTM Zone 36N ‏(EPSG:32636).
-  - خلية 30 م، و258 عموداً × 628 صفاً، والركن الشمالي الغربي عند ‎(587565, 2969835)‎.
-  - حواف الخلايا عند إزاحة 15 م من مضاعفات الثلاثين متراً، أي أنها منطبقة على الشبكة الأصلية لمنتجات لاندسات من المجموعة الثانية، فتُقرأ المرئيات بقيمها الأصلية دون إعادة اعتيان.
-  - تُصدَّر كل طبقة بتحديد ‎`crs`‎ و‎`crsTransform`‎ والأبعاد صراحةً، ثم تُفحص آلياً (النظام، وحجم الخلية، والأبعاد، ونقطة الأصل، وقيم NoData خارج منطقة الدراسة).
-- **المناطق التحليلية:** حسب الإحداثي الشمالي لمركز الخلية: الجنوب (أقل من 2,956 كم)، والمدينة (2,956–2,962 كم)، والشمال والمنتجعات (2,962 كم فأكثر).
+- **Study area:** Safaga and its hinterland on the Red Sea coast, from `AOI/Safaga_AOI.shp` in EPSG:32636, and its dissolved counterpart `AOI/Safaga_AOI_dissolved_32636.gpkg` (Step 01).
+- **Reference grid (Master Grid):** defined in `Model/grid_config.json`:
+  - coordinate system WGS 1984 / UTM Zone 36N (EPSG:32636).
+  - 30 m cells, 258 columns × 628 rows, with the northwest corner at (587565, 2969835).
+  - Cell edges are offset by 15 m from multiples of 30 m, aligning the grid with native Landsat Collection 2 products, so the original pixel values are read without resampling.
+  - Each layer is exported with explicit `crs` and `crsTransform` and dimensions. Automated checks then verify (the coordinate system, cell size, dimensions, origin, and values of NoData outside the study area).
+- **Analysis zones:** by cell-center northing: South (below 2,956 km), City (2,956–2,962 km), and North–resorts (2,962 km or more).
 
-## 2. مصادر البيانات
+## 2. Data sources
 
-| المصدر | المعرّف في Google Earth Engine | الفترة | الاستخدام |
+| Source | Identifier in Google Earth Engine | Period | Use |
 |---|---|---|---|
-| Landsat 5 TM ‏(C2 L2, Tier 1) | ‎`LANDSAT/LT05/C02/T1_L2`‎ | 23 يونيو – 13 أكتوبر 2003 (نافذة البحث السنة كاملة) | مركبة 2003 وخريطة العمران |
-| Landsat 8 OLI ‏(C2 L2, Tier 1) | ‎`LANDSAT/LC08/C02/T1_L2`‎ | 5 يونيو – 27 أكتوبر 2014 (نافذة البحث 1 يونيو – 31 أكتوبر) | مركبة 2014 وخريطة العمران |
-| Landsat 8 OLI + Landsat 9 OLI-2 | ‎`LANDSAT/LC08/C02/T1_L2`‎ + ‎`LANDSAT/LC09/C02/T1_L2`‎ | 3 يونيو – 25 أكتوبر 2025 (نافذة البحث 1 يونيو – 31 أكتوبر) | مركبة 2025 والخريطة المرصودة |
-| SRTM ‏(1 ثانية قوسية، الإصدار 3) | ‎`USGS/SRTMGL1_003`‎ | فبراير 2000 | الانحدار (متغير تصنيف، ومحرك نمو، وقاعدة التضاريس، وقيد) والارتفاع (لاختبار الحساسية ولقناع المياه) |
-| GHS-BUILT-S R2023A | ‎`JRC/GHSL/P2023A/GHS_BUILT_S`‎ | حقب 2000/2005 و2010/2015 و2015/2020 | بذور مرشحة لعينات تدريب العمران فقط |
-| MERIT Hydro v1.0.1 | ‎`MERIT/Hydro/v1_0_1`‎ | — | نطاق استرشادي للأودية والسيول في سيناريو النمو المخطط |
-| المعرفة الميدانية للباحث | — | — | مفتاح التفسير، وتسميات المراجعة العمياء، وموقع الميناء، والمنطقة ذات الاستخدام الخاص، وتلال الشمال الغربي |
+| Landsat 5 TM (C2 L2, Tier 1) | `LANDSAT/LT05/C02/T1_L2` | 23 June – 13 October 2003 (search window spans the full year) | composite 2003 and built-up map |
+| Landsat 8 OLI (C2 L2, Tier 1) | `LANDSAT/LC08/C02/T1_L2` | 5 June – 27 October 2014 (search window 1 June – 31 October) | 2014 composite and built-up map |
+| Landsat 8 OLI + Landsat 9 OLI-2 | `LANDSAT/LC08/C02/T1_L2` + `LANDSAT/LC09/C02/T1_L2` | 3 June – 25 October 2025 (search window 1 June – 31 October) | composite 2025 and observed map |
+| SRTM (1 arc-seconds, version 3) | `USGS/SRTMGL1_003` | February 2000 | slope (classification predictor, growth driver, terrain rule, and constraint for) and elevation (for sensitivity testing and the water mask) |
+| GHS-BUILT-S R2023A | `JRC/GHSL/P2023A/GHS_BUILT_S` | epochs 2000/2005 and 2010/2015 and 2015/2020 | candidate seeds for built-up training samples only |
+| MERIT Hydro v1.0.1 | `MERIT/Hydro/v1_0_1` | — | indicative wadi and flood corridors for planned growth |
+| Researcher's field knowledge | — | — | interpretation key, blind-review labels, port location, special-use area, and northwestern hills |
 
-ملاحظات:
+Notes:
 
-- تقع منطقة الدراسة في نطاق التداخل بين الصفين 041 و042 على المسار 174 (WRS-2). مشاهد التاريخ الواحد تُدمج في فسيفساء واحدة (مشاهدة واحدة لكل تاريخ التقاط)، ولا يُستبعد أي مشهد.
-- لم تُستخدم حقبتا GHSL لعامي 2025 و2030 لأنهما استقراء زمني لا رصد.
-- لم تُستخدم خرائط OpenStreetMap أو أي بيانات لاحقة لسنة البداية في محركات أي فترة.
+- The study area lies in the overlap between rows 041 and 042 on path 174 (WRS-2). Scenes from the same date form one mosaic (one observation per acquisition date), no scene is discarded.
+- The two epochs excluded from GHSL for the years 2025 and 2030 represent temporal extrapolations rather than observations.
+- Drivers exclude maps from OpenStreetMap and any data later than the start of each period.
 
-### مصادر أُضيفت في نوفمبر 2026 (المحركات الطبيعية)
+### Sources added in November 2026 (Physical drivers)
 
-- **SRTM** بدقة ثانية قوسية واحدة: الارتفاع، وموقع الخلية في التضاريس (TPI بنافذة 330 م)، وخطوط الكنتور كل 50 م للعرض.
-- **MERIT Hydro** (الإصدار 1.0.1): نطاق الأودية والسيول (مساحة مساهمة ≥ 1 كم² أو HAND ≤ 5 م)، ومنه البعد عن نطاق الأودية.
-- **خريطة الوحدات الصخرية:** الشكل (2-2) من الفصل الثاني (‎`Revision_TerrainDrivers/source/Fig_2-2_rock_units.png`‎)، منقولة إلى الشبكة المرجعية بالخطوة 63a، ومجمعة في أربع مجموعات.
+- **SRTM** at one arc-second resolution: elevation, topographic position (TPI using a window of 330 m), and contours every 50 m for display.
+- **MERIT Hydro** (version 1.0.1): Wadi and flood corridors (contributing area ≥ 1 km² or HAND ≤ 5 m), used to calculate distance to wadis.
+- **Lithological map:** Figure (2-2) from Chapter 2 (`Revision_TerrainDrivers/source/Fig_2-2_rock_units.png`), transferred to the reference grid in Step 63a, and aggregated into four groups.
 
-## 3. ما يتضمنه المستودع
+## 3. Included files
 
-| المجلد / الملف | المحتوى |
+| Folder / File | Contents |
 |---|---|
-| ‎`scripts/`‎ | كل سكربتات الخطوات 01–38 كما استُخدمت |
-| ‎`Tables/`‎ | جداول نتائج كل خطوة (105 ملفات CSV) و‎`Final_Summary.xlsx`‎ |
-| ‎`AOI/`‎ | حدود منطقة الدراسة |
-| ‎`Model/grid_config.json`‎ | تعريف الشبكة المرجعية |
-| ‎`2003/labelling/`‎, ‎`2014/labelling/`‎, ‎`2025/labelling/`‎ | تسميات الباحث في المراجعة البصرية العمياء، وملفات المفاتيح، وبروتوكول التسمية لعام 2003 |
-| ‎`2003/methodology_notes_2003.md`‎ | تسلسل قرارات نموذج 2003 |
-| ‎`Final_Products/checksums.csv`‎ | بصمات SHA-256 للخرائط النهائية |
-| ‎`Revision_TerrainRule/`‎ | ملخص وأرقام الخطوة 38، ودليل طبقات ArcGIS Pro |
-| ‎`thesis_figures/`‎ | أكواد أشكال الفصل وطبقات ArcGIS Pro |
+| `scripts/` | All scripts for Steps 01–38 as used |
+| `Tables/` | Stepwise results tables (105 files CSV) and `Final_Summary.xlsx` |
+| `AOI/` | Study area boundary |
+| `Model/grid_config.json` | Reference grid specification |
+| `2003/labelling/`, `2014/labelling/`, `2025/labelling/` | Researcher's blind visual review labels, key files, and the labeling protocol for 2003 |
+| `2003/methodology_notes_2003.md` | Model decision history for 2003 |
+| `Final_Products/checksums.csv` | checksums SHA-256 for the final maps |
+| `Revision_TerrainRule/` | Summary and numerical results of Step 38, and layer guide for ArcGIS Pro |
+| `thesis_figures/` | Chapter figure scripts and layers for ArcGIS Pro |
 
-## 4. ما لا يتضمنه المستودع
+## 4. Excluded files
 
-الملفات الآتية كبيرة أو قابلة لإعادة الإنتاج، وتبقى عند الباحث:
+The following files are large or reproducible, and remain with the researcher:
 
-| المجلد | المحتوى | طريقة الحصول عليه |
+| Folder | Contents | How to obtain them |
 |---|---|---|
-| ‎`2003/`‎, ‎`2014/`‎, ‎`2025/`‎ | المركبات (‎`Safaga_feat<year>.tif`‎)، وخرائط العمران، وطبقات العينات، والمرشحات، وصفحات المراجعة (PDF)، والمعاينات | الخطوات 03–31 (تتطلب Google Earth Engine) |
-| ‎`Drivers/`‎ | المحركات وطبقات الطرق | الخطوات 24 و25 و28 و32 و34 |
-| ‎`Model/*.tif`‎ | طبقات النمو، والنطاقات، والاحتمالات، والمحاكاة، والقيود | الخطوات 24–35 |
-| ‎`2035/`‎, ‎`Final_Products/*.tif`‎ | خرائط 2035 والمنتجات النهائية | الخطوات 34–36 |
-| ‎`Revision_TerrainRule/*.tif`‎, ‎`ArcGIS_Layers/`‎ | طبقات قاعدة التضاريس وطبقات الإخراج | الخطوة 38 و‎`thesis_figures/build_arcgis_layers.py`‎ |
-| ‎`Thesis/`‎ | ملفات الرسالة | — |
+| `2003/`, `2014/`, `2025/` | composites (`Safaga_feat<year>.tif`), built-up maps, sample layers, candidates, review sheets (PDF), and previews | Steps 03–31 (require Google Earth Engine) |
+| `Drivers/` | Drivers and road layers | Steps 24 and 25 and 28 and 32 and 34 |
+| `Model/*.tif` | Growth layers, zones, probabilities, simulations, and constraints | Steps 24–35 |
+| `2035/`, `Final_Products/*.tif` | maps 2035 and final products | Steps 34–36 |
+| `Revision_TerrainRule/*.tif`, `ArcGIS_Layers/` | Terrain rule and cartographic layers | Step 38 and `thesis_figures/build_arcgis_layers.py` |
+| `Thesis/` | Thesis files | — |
 
-تسميات المراجعة العمياء مدخلات من الباحث ولا يمكن إعادة توليدها آلياً، ولذلك أُدرجت في المستودع.
+Blind-review labels are researcher inputs that cannot be regenerated automatically, so the repository includes them.
 
-## 5. ترميز الخرائط
+## 5. Map encoding
 
-- خرائط العمران: ‎`0`‎ = غير عمران، ‎`1`‎ = عمران، ‎`255`‎ = NoData خارج منطقة الدراسة.
-- خرائط الاحتمالية والمحركات: ‎`float32`‎، و‎`-9999`‎ = NoData.
-- المساحة = عدد الخلايا × 900 م² (مستوية في EPSG:32636، مطابقة لحساب ArcGIS Pro)، مع حساب المساحة الجيوديسية في Google Earth Engine للمقارنة.
+- Built-up maps: `0` = non-built-up, `1` = built-up, `255` = NoData outside the study area.
+- Probability and driver maps: `float32`, and `-9999` = NoData.
+- Area = cell count × 900 m ² (planar in EPSG:32636, consistent with ArcGIS Pro), Geodesic area is also computed in Google Earth Engine for comparison.
 
 </div>
