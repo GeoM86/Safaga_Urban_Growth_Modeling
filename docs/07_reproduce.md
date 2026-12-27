@@ -2,6 +2,8 @@
 
 # Reproducing the results
 
+For a public demonstration, [open the atlas](https://geom86.github.io/Safaga_Urban_Growth_Modeling/) or run `python explorer/check.py` from the repository root. These options use published outputs. The instructions below cover the full research workflow.
+
 ## 1. Requirements
 
 - Python environment with the libraries listed in [Environment](02_environment.md).

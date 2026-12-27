@@ -2,12 +2,13 @@ cff-version: 1.2.0
 message: "If you use this code or documentation, please cite it as below."
 title: "Spatial Modeling and Future Vision of Urban Growth in Safaga City, Red Sea, Egypt (2003-2045): code and documentation"
 type: software
+url: "https://geom86.github.io/Safaga_Urban_Growth_Modeling/"
 authors:
   - given-names: "Mohamed"
     family-names: "Abdelraheem"
     affiliation: "Department of Geography and Geographic Information Systems, Faculty of Arts, Qena University"
-version: "1.1.0"
-date-released: "2026-11-26"
+version: "1.2.0"
+date-released: "2026-12-27"
 keywords:
   - urban growth
   - Random Forest

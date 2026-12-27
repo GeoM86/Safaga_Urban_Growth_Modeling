@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safaga • Urban growth atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#102f39;background:#f5f4ee}
+main,header,footer{max-width:1230px;margin:auto;padding:0 4%}header,footer,.row,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-top:23px;padding-bottom:18px}header b{font:700 14px monospace;letter-spacing:1px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(34px,4.3vw,64px)/1.06 Georgia;letter-spacing:-1.8px}
+h2{font:normal 30px Georgia}h3{font-size:16px}p{color:#45606a;max-width:75ch}a{color:inherit;text-underline-offset:4px}
+.sub,small,figcaption{font-size:13px;color:#526b72}.eyebrow{font:700 12px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase;color:#09675f}
+.intro{padding:23px 0 25px;border-top:1px solid #becac9} .intro p{margin-top:10px}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:24px;align-items:start}
+.card{background:white;border:1px solid #d4ddda;border-radius:14px;padding:22px;min-width:0}
+.maps{background:#0a2431;color:white;overflow:hidden;padding:0;border:none}
+.pair{display:grid;grid-template-columns:1fr 1fr}figure{margin:0;min-width:0;text-align:center}figure+figure{border-left:1px solid #35515d}
+select,button{font:600 14px "Segoe UI",sans-serif;color:inherit;background:#fff;padding:9px 11px;cursor:pointer;border:1px solid #cad6d2;border-radius:7px;min-height:39px}
+select{max-width:100%;background:#163a48;border-color:#496672;color:white}option{background:#163a48}
+figcaption{padding:15px 4px 8px;color:#bbd7df}figcaption span{display:block;margin-top:5px}
+canvas{display:block;width:100%;aspect-ratio: .55;max-height:clamp(400px,62vh,660px);cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.mapfoot{padding:14px 18px;background:#102f3d;font-size:12px;color:#dae6e7}
+.legend{justify-content:flex-start;margin-bottom:10px}.dot{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+.mapfoot button{background:#1e4151;border-color:#46616b;padding:6px 11px;min-height:34px}
+button:hover{border-color:#019887}button[aria-pressed=true]{color:white;background:#10645e;border-color:#10645e}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #eb954c;outline-offset:-3px}
+nav{gap:6px;justify-content:flex-start;margin:14px 0}nav button{flex:auto;padding:9px 6px}
+#total{font:normal 48px/1.1 Georgia;letter-spacing:-1px}#total small{font:20px Georgia}
+.rule{border-top:1px solid #d7dfdb;margin:17px 0}.chart{display:flex;gap:10px;align-items:end;height:156px;margin:10px 0}
+.year{height:100%;display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:center;border:0;padding:0;min-width:0;gap:3px;font:600 13px/1.4 monospace}
+.year i{display:block;background:#14756f;width:75%;border-radius:4px 4px 0 0}.year.future i{background:#c96932}.year:hover i{opacity:.74}.year.chosen{box-shadow:0 3px #183c46}
+.zone{display:flex;justify-content:space-between;gap:5px;text-align:center;margin:10px 0}.zone strong{display:block;font-size:20px}
+.tint{background:#e7f1ed;border-radius:8px;padding:13px;font-size:14px;margin-top:15px;color:#204d49}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td,th{padding:10px 9px;border-bottom:1px solid #d9e2de}td:first-child,th:first-child{text-align:left}
+th{color:#466068;font-size:13px}tr.active{background:#e4f2ed}
+section{margin-top:24px}.scroll{overflow:auto;margin:12px 0}section p{margin:10px 0}
+.hbar{display:grid;grid-template-columns:minmax(110px,1fr) 1fr 58px;gap:8px;align-items:center;margin:10px 0;font-size:13px}
+.hbar i{height:10px;border-radius:2px;background:#128178}.hbar span:last-child{text-align:right;font:13px monospace}
+footer{padding-top:25px;padding-bottom:30px;font-size:13px}summary{cursor:pointer;font-weight:600}
+@media(max-width:880px){.grid{grid-template-columns:1fr;gap:14px}main,header,footer{padding-left:3%;padding-right:3%}.card:not(.maps){padding:16px}.maps{max-width:630px;width:100%;margin:auto}canvas{max-height:560px}section{margin-top:14px}}
+@media(max-width:510px){select{font-size:12px;padding:6px 3px}figcaption{font-size:11px}.mapfoot{padding:10px}.legend{gap:7px}h1{letter-spacing:-1px}.chart{gap:4px}.hbar{font-size:12px}header b{font-size:12px}}
+</style></head>
+<body><header><b>SAFAGA &nbsp; / &nbsp; RED SEA, EGYPT</b><a href="https://github.com/GeoM86/Safaga_Urban_Growth_Modeling">Research repository ↗</a></header>
+<main><div class="intro"><h1>Where could Safaga grow?</h1>
+<p>Compare three Landsat observations with six RF–CA projections. Each future scenario allocates the same amount of growth to different locations.</p></div>
+<div class="grid"><div class="card maps">
+<div class="pair">
+<figure><figcaption><select id="left" aria-label="Left map"></select><span id="leftlabel"></span></figcaption><canvas id="a" tabindex="0" aria-label="Left map. Arrow keys to pan, plus or minus to zoom."></canvas></figure>
+<figure><figcaption><select id="right" aria-label="Right map"></select><span id="rightlabel"></span></figcaption><canvas id="b" tabindex="0" aria-label="Right map. Arrow keys to pan, plus or minus to zoom."></canvas></figure></div>
+<div class="mapfoot">
+<div class="legend"><span><i class="dot" style="background:#6de1d2"></i>Mapped built-up</span><span><i class="dot" style="background:#ffce76"></i>Added by 2035</span><span><i class="dot" style="background:#ff8065"></i>Added 2035–45</span></div>
+<div class="row"><span><button id="out" aria-label="Zoom out">−</button> <button id="in" aria-label="Zoom in">+</button> <button id="city">City</button> <button id="fit">Fit</button></span><span>↑ N &nbsp; 30 m grid · UTM 36N</span></div>
+<div id="pos" style="margin-top:8px">Drag either map to pan both. Zoom for a closer look.</div>
+</div></div>
+<div class="card">
+<div class="eyebrow">Civilian built-up area · Right map</div>
+<div class="row" style="margin-top:8px"><strong id="total" aria-live="polite"></strong><b id="delta"></b></div>
+<p class="sub" id="comparison"></p>
+<div id="trend" class="chart"></div>
+<p class="sub">Select a year to change the right map. Teal shows mapped area. Orange shows projections under gross demand.</p>
+<div class="rule"></div><h3>Projection scenario</h3>
+<nav id="scenarios" aria-label="Right map scenario"></nav>
+<p id="desc"></p><div class="rule"></div>
+<h3 id="zonehead"></h3><div class="zone" id="zones"></div>
+<div class="sub">Areas are rounded independently.</div>
+<div id="note" class="tint"></div>
+</div></div>
+<section class="card"><div class="row"><h2>Where does new growth fall?</h2><nav id="decades" aria-label="Scenario decade"></nav></div>
+<p id="decadeInfo"></p><div class="scroll"><table><thead><tr><th>Scenario</th><th>Wadi zone</th><th>Coastal setback</th><th>Slope &gt; 8.08°</th><th>New patches</th><th>Infill</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="sub">The first three columns count newly allocated cells. Zones can overlap. The coastal setback extends 200 m inland. The wadi layer is a screening proxy, not a flood hazard assessment.</p>
+<button id="download">Download scenario table (CSV)</button></section>
+<section class="grid"><div class="card"><h2>Which drivers mattered?</h2>
+<nav id="periods" aria-label="Driver period"></nav><div id="bars"></div>
+<p class="sub">Mean decrease in held-out ROC AUC after permuting one driver. A larger decrease indicates greater predictive importance for this model. It does not establish causation.</p></div>
+<div class="card"><h2>Testing against 2025</h2><p>The model used 2003–2014 to predict change to 2025. The figure of merit (FoM) measures overlap between predicted and mapped growth.</p>
+<div id="scores"></div><div class="rule"></div><div id="conf" class="zone"></div>
+<p id="formula" class="tint"></p><p>Terrain corrections and selection of M2 followed examination of the 2025 results. A separate test period would be needed for an independent assessment of the selected model.</p>
+<p class="sub">Classification cross-validation used high-confidence samples. Mapped areas have no independent error adjustment or confidence intervals.</p></div></section>
+<section class="card"><details><summary>Sources, definitions and limits</summary>
+<p>Maps use the civilian display layers from Step 66. The same shaded Landsat 2025 backdrop appears under every year for orientation. Colors show mapped extent in 2003, 2014 and 2025, then simulated additions to the 2025 baseline. No internal mask is displayed.</p>
+<p>Areas use 0.0009 km² per 30 m cell. Differences between mapped years show net change, while future allocations use gross demand. Net demand is a separate sensitivity test shown only as totals. The two estimates do not define a statistical prediction interval.</p>
+<p>Sources include USGS Landsat Collection 2, GHSL, SRTM, MERIT Hydro and the Chapter 2 geology map. See <a href="https://github.com/GeoM86/Safaga_Urban_Growth_Modeling/blob/main/docs/06_results.md">results</a> and <a href="https://github.com/GeoM86/Safaga_Urban_Growth_Modeling/blob/main/docs/08_limitations.md">limitations</a>.</p></details></section>
+</main><footer>Mohamed Abdelraheem · Qena University · Geography &amp; GIS <a href="https://github.com/GeoM86/Safaga_Urban_Growth_Modeling/blob/main/CITATION.cff">Cite the study</a></footer>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id), maps=data.maps, keys=Object.keys(maps);
+const names={BAU:'Business as usual',Compact:'Compact',Planned:'Planned'};
+const desc={BAU:'Ranks eligible cells by transition potential under the recent trend.',Compact:'Prioritizes cells where built-up land occupies at least half the neighborhood. Roads do not contribute to this effect.',Planned:'Excludes the coastal setback, steep slopes and mapped wadi corridors.'};
+const colors=[[109,225,210],[255,206,118],[255,128,101]];
+const label=k=>k.slice(0,4)+(k.length>4?' · '+k.slice(4):' · Mapped');
+const km=n=>((Math.sign(n)*Math.floor((Math.abs(n)*9+50)/100))/100).toFixed(2);
+const area=k=>km(maps[k].cells);
+let sc='BAU',year='2045',period=1,cx=129,cy=314,z=1,ready=false;
+const layers={},sides=['left','right'],canvases=[$('a'),$('b')];
+for(const id of sides){
+  for(const k of keys)$(id).add(new Option(label(k),k));
+  $(id).onchange=update;
+}
+$('left').value='2025';$('right').value='2045BAU';
+function load(src){return new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=bad;i.src=src})}
+async function init(){
+ const bg=await load(data.backdrop);
+ for(const k of keys){
+  const im=await load(maps[k].image),c=document.createElement('canvas');
+  c.width=258;c.height=628;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(im,0,0);
+  const values=ctx.getImageData(0,0,258,628).data;
+  ctx.drawImage(bg,0,0);
+  const img=ctx.getImageData(0,0,258,628);
+  for(let i=0;i<values.length;i+=4)if(values[i])img.data.set(colors[values[i]-1],i);
+  ctx.putImageData(img,0,0);layers[k]=c;
+ }
+ ready=true;update();
+}
+function draw(){
+ if(!ready)return;
+ for(const [i,c] of canvases.entries()){
+  const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
+  if(!w||!h)continue;
+  c.width=w*dpr;c.height=h*dpr;
+  const g=c.getContext('2d'),s=Math.min(w/258,h/628)*z;
+  cx=Math.min(258,Math.max(0,cx));cy=Math.min(628,Math.max(0,cy));
+  c.scale=s;g.scale(dpr,dpr);g.imageSmoothingEnabled=z<1.6;
+  g.drawImage(layers[$(sides[i]).value],w/2-cx*s,h/2-cy*s,258*s,628*s);
+  const m=s>5?300:s>2?600:1500,px=m*s/30;
+  g.fillStyle='#0a2431df';g.fillRect(6,h-35,px+18,31);g.fillStyle='white';g.font='12px Arial';g.fillText(m>=1000?'1.5 km':m+' m',14,h-18);g.fillRect(14,h-13,px,2);
+ }
+}
+function zoom(f){z=Math.max(1,Math.min(8,z*f));if(z===1){cx=129;cy=314}draw()}
+$('fit').onclick=()=>zoom(.01);$('city').onclick=()=>{cx=146;cy=337;z=2.8;draw()};
+$('in').onclick=()=>zoom(1.45);$('out').onclick=()=>zoom(1/1.45);
+for(const c of canvases){
+ let drag=null;
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]};
+ c.onlostpointercapture=()=>drag=null;
+ c.onpointermove=e=>{
+  if(!ready)return;
+  if(drag&&z>1){cx=drag[2]-(e.clientX-drag[0])/c.scale;cy=drag[3]-(e.clientY-drag[1])/c.scale;draw()}
+  const x=Math.floor(cx+(e.offsetX-c.clientWidth/2)/c.scale),y=Math.floor(cy+(e.offsetY-c.clientHeight/2)/c.scale);
+  if(x>=0&&x<258&&y>=0&&y<628)$('pos').textContent='Cell center · '+(587580+30*x)+' m E · '+(2969820-30*y)+' m N';
+ };
+ c.onkeydown=e=>{
+  const offsets={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+  if(e.key==='+'||e.key==='=')zoom(1.45);
+  else if(e.key==='-')zoom(1/1.45);
+  else if(offsets[e.key]){e.preventDefault();cx+=offsets[e.key][0]*40/z;cy+=offsets[e.key][1]*40/z;draw()}
+ };
+}
+window.addEventListener('resize',draw);
+function buttons(id,items,action){
+ for(const [key,text] of Object.entries(items)){
+  const b=document.createElement('button');b.textContent=text;b.dataset.key=key;b.onclick=()=>action(key);$(id).append(b);
+ }
+}
+function select(id,key){for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.key===String(key)))}
+function choose(k){$('right').value=k;update()}
+buttons('scenarios',names,k=>choose(year+k));
+buttons('decades',{2035:'2025–2035',2045:'2035–2045'},k=>choose(k+sc));
+buttons('periods',{0:'2003–2014',1:'2014–2025'},k=>{period=+k;drivers()});
+const titles=['Built-up distance','Road distance','Coast distance','Slope','Port distance','Elevation','Topographic position','Wadi distance','Coastal deposits','Wadi deposits','Sedimentary rocks','Basement rocks'];
+function bars(items){
+ const max=Math.max(...items.map(x=>Math.abs(x[1])));
+ return items.map(([name,val])=>'<div class="hbar"><span>'+name+'</span><i style="width:'+Math.abs(val)/max*100+'%;background:'+(val<0?'#be643b':'#128178')+'"></i><span>'+val.toFixed(4)+'</span></div>').join('');
+}
+function drivers(){
+ select('periods',period);
+ $('bars').innerHTML=bars(Object.values(data.importance[period]).map((v,i)=>[titles[i],v[0]]).sort((a,b)=>b[1]-a[1]));
+}
+const stat=(value,text)=>'<div><strong>'+value+'</strong><small>'+text+'</small></div>';
+function update(){
+ const k=$('right').value,l=$('left').value,r=maps[k],future=k.length>4;
+ if(future){sc=k.slice(4);year=k.slice(0,4)}
+ for(const id of sides)$(id+'label').textContent=area($(id).value)+' km²';
+ $('total').innerHTML=area(k)+' <small>km²</small>';
+ const diff=r.cells-maps[l].cells;
+ $('delta').textContent=(diff>0?'+':'')+km(diff)+' km²';
+ $('comparison').textContent='Right minus left · '+label(k)+' compared with '+label(l);
+ $('trend').replaceChildren();
+ for(const y of [2003,2014,2025,2035,2045]){
+  const id=String(y)+(y>2025?sc:''),b=document.createElement('button');
+  b.className='year'+(y>2025?' future':'')+(id===k?' chosen':'');
+  b.innerHTML=area(id)+'<i style="height:'+area(id)*2.5+'%"></i>'+y;b.onclick=()=>choose(id);$('trend').append(b)
+ }
+ select('scenarios',sc);select('decades',year);
+ $('desc').textContent=desc[sc]+(future?'':' Select a scenario to view the projection for '+year+'.');
+ $('zonehead').textContent=k.slice(0,4)+' by zone (km²)';
+ $('zones').innerHTML=r.zones.map((v,i)=>stat(v.toFixed(2),['South','City','North & resorts'][i])).join('');
+ $('note').textContent=future?'Under net demand, the '+year+' total falls to '+r.net.toFixed(2)+' km². Maps show gross demand.':'This map represents a Landsat classification after terrain correction. It is subject to classification error.';
+ $('decadeInfo').textContent='Each scenario adds '+maps[year+sc].growth.toLocaleString('en-US')+' cells in '+(Number(year)-10)+'–'+year+'. Choose a row to see its map on the right.';
+ $('stats').replaceChildren();
+ for(const key of Object.keys(names)){
+  const a=maps[year+key],row=$('stats').insertRow();
+  row.className=sc===key?'active':'';row.style.cursor='pointer';
+  row.insertCell().innerHTML='<button>'+names[key]+'</button>';
+  for(const v of [a.wadi,a.coast,a.slope,a.patches,a.infill+'%'])row.insertCell().textContent=v;
+  row.onclick=()=>choose(year+key);
+ }
+ draw();
+}
+$('download').onclick=()=>{
+ const lines=['year,scenario,civilian_km2,net_km2,added_cells,wadi_cells,coastal_setback_cells,steep_cells,new_patches,infill_pct'];
+ for(const k of keys.filter(k=>k.length>4)){
+  const a=maps[k];lines.push([k.slice(0,4),k.slice(4),area(k),a.net,a.growth,a.wadi,a.coast,a.slope,a.patches,a.infill].join(','));
+ }
+ const link=document.createElement('a');link.download='Safaga_M2_scenarios.csv';
+ link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+$('scores').innerHTML=bars(data.scores.map((s,i)=>[['M0 · Five drivers','M1 · Add terrain','M2 · Add geology'][i],s]));
+const v=data.validation;
+$('conf').innerHTML=stat(v.hits,'Hits')+stat(v.misses,'Misses')+stat(v.false_alarms,'False alarms');
+$('formula').textContent='M2 FoM = '+v.hits+' / ('+v.hits+' + '+v.misses+' + '+v.false_alarms+') = '+v.FoM.toFixed(4);
+drivers();init().catch(e=>{$('pos').textContent='Unable to load maps. Download the complete HTML file.';console.error(e)});
+</script></body></html>

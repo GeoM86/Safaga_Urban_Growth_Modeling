@@ -2,6 +2,10 @@
 
 # Key results
 
+[Explore the maps](https://geom86.github.io/Safaga_Urban_Growth_Modeling/) · [Check the published numbers](../explorer/README.md)
+
+The original forecast preceded the 2025 imagery. M2 was subsequently selected using the 2025 comparison. Its score is not an independent estimate of performance on an unseen period.
+
 These figures correspond to chapter version v3 (after the terrain rule, Step 38), except entries labeled "original". Area = cell count × 0.0009 km². Complete numerical results: `Revision_TerrainRule/38_terrain_rule_numbers.json`.
 
 > **Figures currently adopted in the thesis** come from model M2 with terrain and geology (Step 63): see [section 9](#9-adopted-results-with-terrain-and-geology-step-63) and `Revision_TerrainDrivers/63_numbers_M2.json`. Built-up maps and observed growth estimates (sections 1–4) remain unchanged.
@@ -72,7 +76,7 @@ Highest Spearman correlation among retained drivers 0.77 (built-up and road dist
 - Selected 3 × 3 deterministic (tied with 5 × 5 at four decimal places), 2,332 hits, and 2,933 misses, and 2,873 false alarms.
 - ε = 0.1 produced results identical to ε = 0 across all combinations.
 - Probability alone: FoM = 0.305 in-sample (higher than the CA model).
-- Regional demand: decrease in 0.0041 (from 0.2866 to 0.2825), so pooled demand was retained.
+- Regional demand: decrease of 0.0041 (from 0.2866 to 0.2825), so pooled demand was retained.
 
 ## 6. Validating the prediction for 2025
 
